@@ -10,19 +10,19 @@
 * расписание — schedule; читальный зал — reading room; вернуть — to return; ящик — box; возврат — return; отдел — section, department; переехать — to move; здание — building
 ? [infer] A reader comes at five in the afternoon on a Wednesday in July. What can they do?
 + Borrow and return books, but not sit in the reading room. // The library is open until 18:00, the reading room only until 16:00.
-~ Return books through the box at the entrance, which takes them at any hour. // True, but the library itself is still open, so the reader can borrow books too.
+~ Borrow a book and use the reading room until six. // The lending desk stays open until six. Access to the reading room ends at four.
 - Only put books in the returns box, because the library has closed. // On weekdays it is open until 18:00; the box is there for any hour.
 x Nothing: the library is closed on Wednesdays. // It is closed on Saturday and Sunday.
 ^ с понедельника по пятницу с 10:00 до 18:00 | Читальный зал на втором этаже летом открыт только до 16:00
 ? [num] On a weekday this summer, for how many hours is the reading room open?
 + Six. // From 10:00, when the library opens, until 16:00.
-~ For two hours less than the rest of the library. // True, but the hours themselves can be counted: six.
+~ Seven. // The reading room runs from ten to four. Counting both endpoints adds an hour.
 - Eight. // That is how long the library itself is open, from 10:00 to 18:00.
 x None: the reading room is closed for the summer. // It is open, but only until 16:00.
 ^ с понедельника по пятницу с 10:00 до 18:00 | Читальный зал на втором этаже летом открыт только до 16:00
 ? [detail] Where is the children's section now?
 + In the building next door, with its entrance from the courtyard. // «Переехал в соседнее здание, вход со двора».
-~ No longer in the main building. // True, but the notice says where it went.
+~ Next door, through the street entrance. // The move is correct. The notice directs readers to the courtyard entrance.
 - On the second floor, beside the reading room. // The second floor is where the reading room is; the children's section has left the building.
 x Closed for the summer. // It has moved, not closed.
 ^ детский отдел переехал в соседнее здание, вход со двора
@@ -36,20 +36,20 @@ x Closed for the summer. // It has moved, not closed.
 = One more thing: I am bringing a big present for Grandma, so some space needs clearing in my old room. I have keys.
 * рейс — flight; перенести — to reschedule; успеть — to manage in time; освободить — to clear, free; подарок — present; торт — cake
 ? [cause] Why does the brother ask Anya to buy the cake?
-+ He lands too late: the stores close at six. // He lands at 16:40 and still has a bus ride; «магазины у вас закрываются в шесть».
-~ Mom asked him to, but he won't be back in time. // True, but the messages say why: he lands at 16:40, and the stores close at six.
++ He cannot reach the stores before they close. // He lands at 16:40 and still has a bus ride; «магазины у вас закрываются в шесть».
+~ The stores close at his new landing time. // He lands at 16:40 and the stores close at 18:00. He needs time to get there.
 - He doesn't know which cakes Dad may eat, so Anya should choose. // He knows exactly: not a chocolate one.
 x Mom asked Anya to buy it, not him. // «Мама просила» him; he is passing the job on.
 ^ Я не успею, магазины у вас закрываются в шесть | Я завтра прилетаю не в 14:20, а в 16:40
 ? [detail] What kind of cake should Anya buy?
 + Any kind but a chocolate one. // «Только не шоколадный».
-~ One their father can eat. // True, but the one kind to avoid is named.
+~ A cake with just a little chocolate. // Anya is to avoid chocolate altogether because of Dad.
 - A small one, as Dad can't eat sweets. // Only chocolate is ruled out; size and sweetness are not mentioned.
 x A chocolate one. // That is exactly the kind he may not have.
 ^ только не шоколадный — папе его нельзя
 ? [detail] What should Anya do about her brother's arrival?
-+ Not meet him, but clear space in his old room. // «Встречать меня не надо»; «нужно освободить место».
-~ Clear space in his old room for Grandma's big present. // True, but he also tells her not to meet him.
++ Clear space in his room and let him come on his own. // «Встречать меня не надо»; «нужно освободить место».
+~ Make space in the room, then meet him at the bus stop. // He has keys and plans to get there by bus on his own.
 - Meet him at the airport at 16:40. // He says there is no need to meet him; he will take the bus.
 x Leave the keys with the neighbors. // He has his own keys.
 ^ Встречать меня не надо, доеду на автобусе | в моей старой комнате нужно освободить место
@@ -66,19 +66,19 @@ x Leave the keys with the neighbors. // He has his own keys.
 * пересадка — change (of planes); выдать — to give out; сотрудница — employee; действительно — indeed; сломанный — broken; колесо — wheel; свадьба — wedding; срочно — urgently; оплатить — to pay for; чек — receipt; прилагать — to enclose; заказ — order; чемодан — suitcase
 ? [main] What does the writer want from the airline?
 + Payment for the new dress and for the suitcase repair. // «Прошу вернуть мне деньги за платье и оплатить ремонт чемодана».
-~ Her money back for the dress she had to buy in a hurry. // True, but that is one of her two requests; she also wants the repair paid for.
+~ The price of the new dress and a replacement suitcase. // She asks for the cost of a repair to her luggage. Only the dress is a new purchase.
 - A new suitcase, and the price of her plane ticket refunded. // She asks for a repair, not a replacement, and the ticket is mentioned only to identify her order.
 x Her suitcase, which still has not been found. // It was delivered four days later.
 ^ Прошу вернуть мне деньги за платье и оплатить ремонт чемодана
 ? [detail] What two things went wrong with the delivery of her suitcase?
-+ It came four days late, and with a broken wheel. // Promised «на следующий день», delivered «только через четыре дня и со сломанным колесом».
-~ It came back with a broken wheel that needs repair. // True, but that is one of the two; it also came four days late.
++ It took four days and one wheel was broken. // Promised «на следующий день», delivered «только через четыре дня и со сломанным колесом».
+~ It arrived the next day with a broken wheel. // The next day was the promise. Actual delivery took four days.
 - The dress inside had been ruined, so she bought another. // The dress simply was not there in time for the wedding; nothing says it was damaged.
 x Nothing: it came the next day, as promised. // «Но только через четыре дня».
 ^ но только через четыре дня и со сломанным колесом
 ? [cause] Why did she have to buy a dress?
-+ The one for her sister's wedding was in the suitcase that had not come. // «Платье лежало в чемодане».
-~ She had nothing to wear to the wedding. // True, but the letter says why.
++ Her dress for her sister's wedding was in the missing suitcase. // «Платье лежало в чемодане».
+~ She needed a dress for her own wedding before the case arrived. // The suitcase was delayed, but her sister was getting married.
 - The dress in the suitcase had been damaged, like the wheel. // Only the wheel is said to be broken; the dress arrived too late.
 x She had forgotten to pack one. // She had packed it; the suitcase did not arrive.
 ^ Я приехала на свадьбу сестры, и платье лежало в чемодане
@@ -90,20 +90,20 @@ x She had forgotten to pack one. // She had packed it; the suitcase did not arri
 = The organizers warn that if the temperature rises above zero, the festival will be closed earlier than planned. Last year, because of a thaw, it ran for only nine days instead of three weeks. Those who want to see the sculptures are therefore advised not to put off their walk until the end of January.
 * фестиваль — festival; скульптор — sculptor; замок — castle; лёд — ice; каток — skating rink; платный — charged for; организатор — organizer; предупреждать — to warn; планировалось — had been planned; оттепель — thaw; откладывать — to put off; скульптура — sculpture; фигура — figure
 ? [detail] What does a visitor have to pay for?
-+ The big rink, except for children under seven. // «Вход на большой каток… платный», «для детей до семи лет — бесплатно».
-~ Skating on the big rink, at two hundred rubles. // True, but small children skate free.
++ Skating on the big rink from age seven. // «Вход на большой каток… платный», «для детей до семи лет — бесплатно».
+~ The big rink, starting at age eight. // Children under seven skate free. A seven-year-old would already pay.
 - Entry to the festival: two hundred rubles for adults. // Two hundred rubles is the price of the rink; the sculptures can be seen free.
 x Nothing: everything at the festival is free. // The rink is charged for this year.
 ^ вход на большой каток в этом году платный | для детей до семи лет — бесплатно
 ? [num] How long have the sculptors been at work in the park by the opening?
 + A week. // «Скульпторы… уже неделю строят здесь замки».
-~ For some days before the opening. // True, but the report gives the time: a week.
+~ Six days. // Six counts the countries represented. The sculptors have worked for a week.
 - Three weeks. // Three weeks is how long last year's festival was meant to run.
 x Nine days. // Nine days is how long last year's festival actually lasted.
 ^ Скульпторы из шести стран уже неделю строят здесь замки и фигуры из льда
 ? [infer] Why do the organizers advise people to come soon?
 + A thaw could close the festival before the end of January. // A thaw may close it early, as happened last year.
-~ Last year the festival ran only nine days instead of three weeks. // True, but that is the example; the advice is about what could happen this year.
+~ A thaw has already cut this year's festival short. // The early closure happened last year. This time it depends on the weather.
 - Admission will cost more at the end of January. // No change of price is mentioned.
 x The festival always lasts only nine days. // Nine days was last year's early closure; three weeks had been planned.
 ^ советуют не откладывать прогулку до конца января | В прошлом году из-за оттепели он работал всего девять дней вместо трёх недель
@@ -116,19 +116,19 @@ x The festival always lasts only nine days. // Nine days was last year's early c
 * крыша — roof; улей — beehive; шеф-повар — head chef; скучать — to miss; администрация — management; пчела — bee; жалить — to sting; жалоба — complaint; нектар — nectar; ботанический сад — botanical garden; спускаться — to come down; пасека — apiary; тяжёлые металлы — heavy metals; анализ — analysis, test; сорт — kind, variety; обрабатывать — to treat; химия — chemicals; эколог — ecologist; постоянный — regular; мёд — honey; чище — cleaner
 ? [main] What is the report mainly about?
 + Hives on a hotel roof that have proved a success. // No complaints in three years, about a hundred kilograms of honey a season, and clean test results.
-~ Why a chef who grew up in a village keeps bees. // True, but that is how it began; the report is about how the hives have worked out.
+~ A hotel trying rooftop beekeeping for the first time. // The hives are already in their third year and producing honey.
 - Ecologists' warnings about honey from the city center. // Ecologists take city apiaries calmly; they only advise testing.
 x A hotel that sells its rooftop honey. // «Его не продают».
 ^ На крыше гостиницы «Центральная» третий год стоят шесть ульев | Но за три года не было ни одной жалобы
 ? [detail] What happens to the honey?
 + The kitchen uses it, and regulars get it as gifts. // «Он идёт на кухню ресторана и на подарки постоянным гостям».
-~ None of it is sold; the hotel keeps it for its own use. // True, but its two uses are named: the kitchen and presents.
+~ The kitchen uses some, and every guest gets a gift. // The gifts are earmarked for regular guests.
 - It is sold to guests in the hotel restaurant. // «Его не продают».
 x It is thrown away because of heavy metals. // The analyses show it is clean.
 ^ Его не продают: он идёт на кухню ресторана и на подарки постоянным гостям
 ? [cause] How does Vlasov explain why his honey is cleaner than much store-bought honey?
 + No fields are treated with chemicals in the city. // «В городе… нет полей, которые обрабатывают химией».
-~ It is tested every year, and the results bear him out. // True, but that is the evidence; his explanation is the lack of treated fields.
+~ The hotel uses no chemicals on its roof. // Vlasov's comparison concerns nearby fields and what the bees collect there.
 - His bees keep away from the street and its pollution. // They do avoid the street, but the reason he gives is the absence of chemicals.
 x City honey does not need to be tested for metals. // Ecologists say it must be, and he tests his every year.
 ^ в городе, объясняет он, нет полей, которые обрабатывают химией
@@ -143,19 +143,19 @@ x City honey does not need to be tested for metals. // Ecologists say it must be
 * дума — (city) council, duma; бюджет — budget; проект — draft; депутат — deputy, council member; проголосовали — voted; голосование — the vote; принятия — passing (of the budget); голос — vote; перенести — to postpone, move; микрорайон — district, neighborhood; мэрия — mayor's office; отложить — to put off; стройка — construction; сэкономленные средства — the money saved; направить — to put toward; нуждаться — to need; возражать — to object; смена — shift; плакат — sign, placard; председатель — chairman; заседание — session, meeting; компромисс — compromise; вариант — option
 ? [main] What is the report about?
 + A budget vote that failed over money for a new school. // The budget fell two votes short, and the dispute is over the school.
-~ Residents protesting outside the duma with "Children first" signs. // True, but the protest is one part of the story; the report is about the failed vote and its cause.
+~ A budget passed after a fight over school funds. // The dispute led to another vote being scheduled. The draft fell short.
 - The duma choosing roads over the school. // Nothing was chosen: the budget was not passed.
 x The opening of a new school in Severny. // The school has not been built; whether to build it now is the dispute.
 ^ Городская дума во вторник так и не приняла бюджет на следующий год | Спор идёт о деньгах на строительство новой школы
 ? [num] How many more votes did the budget need to pass?
 + Two. // Fourteen voted for it; at least sixteen are needed.
-~ A few more than it got. // True, but the figures give the number.
+~ One. // Fifteen would still fall short of the required sixteen.
 - Sixteen. // Sixteen is the total needed, not the number missing.
 x Thirty. // Thirty is the number of deputies.
 ^ За проект проголосовали четырнадцать депутатов из тридцати, а для принятия нужно не меньше шестнадцати голосов
 ? [cause] Why do the deputies from Severny oppose the mayor's office's plan?
 + The district's one school is so crowded that children study in shifts. // «Одна школа на две тысячи учеников и дети учатся в две смены».
-~ They want the new school built now, not in two years. // True, but the question is why: the one school is overcrowded.
+~ The plan would force the school to start teaching in shifts. // Children already attend in shifts. The deputies want to relieve that pressure.
 - They say the district's own roads need no repair. // They talk only about the school; nothing is said of their roads.
 x They want the money spent on the roads first. // That is the mayor's office's plan.
 ^ Депутаты от Северного возражают, что в районе одна школа на две тысячи учеников и дети учатся в две смены
@@ -170,37 +170,37 @@ x They want the money spent on the roads first. // That is the mayor's office's 
 * оценка — grade, mark; эксперимент — experiment; привычный — familiar; сторонник — supporter; ради — for the sake of; пятёрка — a five, the top grade; подтверждать — to confirm; тревожность — anxiety; противник — opponent; возражать — to object; похвала — praise; тревога — alarm; переход — transition; болезненный — painful; вредный — harmful; тройка — a three, a bare pass; опрос — survey; отменять — to abolish; выяснить — to find out; заменить — to replace; вовсе — at all; психолог — psychologist; снизиться — to fall; стараться — to try hard; комментарий — comment; судя по — judging by; полезный — useful
 ? [main] What is the columnist's own position?
 + What counts is the feedback behind a grade, and that it is read. // «Всё зависит от того, что за ней стоит»; a third of the parents never open the comments.
-~ Before dropping grades citywide, the city should find out what will replace them. // True, but that is the advice the column ends with; the position behind it is about what stands behind a grade.
+~ Teachers should replace marks with comments once parents read them. // The columnist questions the focus on format. A grade can also carry useful feedback.
 - Grades should be kept, because comments do not work. // The columnist calls a grade neither harmful nor useful and asks only what would replace it.
 x The experiment should be extended to every school in the city at once. // The last sentence advises finding things out first.
 ^ всё зависит от того, что за ней стоит | обе стороны спорят не о том
 ? [detail] What do the first results of the experiment show?
 + Anxiety among the younger students has fallen noticeably. // «Тревожность у младших школьников заметно снизилась».
-~ The children feel better at school. // True, but the finding is specifically about anxiety.
+~ Younger students worry less and now earn better results. // Reduced anxiety is the early finding. Improved attainment has yet to be established.
 - The students have begun to learn better without grades. // Only anxiety is reported; nothing is said about results in learning.
 x Nothing has changed so far. // A noticeable fall in anxiety is reported.
 ^ тревожность у младших школьников заметно снизилась
 ? [purpose] Why is the comment about Masha quoted?
 + To show how vague a comment can be for parents. // It can be read «и как похвалу, и как сигнал тревоги».
-~ To give an example of what teachers write instead of grades. // True, but the example is chosen for its ambiguity.
+~ To illustrate an assessment that misleads the child. // The difficulty is the parent's inability to tell what the description means.
 - To show that teachers write their comments carelessly. // The trouble shown is ambiguity for the reader, not carelessness.
 x To show that comments tell parents far more than grades. // The example shows the opposite.
 ^ можно прочитать и как похвалу, и как сигнал тревоги
 ? [infer] What does the survey figure suggest?
 + A comment helps only if read, and many go unread. // «Комментарии не открывает вовсе» follows the remark about a comment «который никто не прочитал».
-~ A third of the parents in the experimental classes never open the comments. // True, but that is the figure itself; the question is what the columnist draws from it.
+~ Parents read the comments, yet misunderstand most of them. // The survey measures how often comments are read. Interpretation is a separate issue.
 - Most parents oppose the experiment and refuse to read the comments. // The survey is about opening the comments, not about opinions of the experiment.
 x Parents pay more attention to written comments than to grades. // A third do not open them at all.
 ^ треть родителей в экспериментальных классах комментарии не открывает вовсе
 ? [tone] How does the columnist treat the two sides of the debate?
 + Politely skeptical: both are heard, then told they miss the point. // «Мне кажется, обе стороны спорят не о том».
-~ Even-handed: both sides are heard, with a fair account of each. // True, but the writer then sets both aside.
+~ Even-handed at first, then convinced by the objections. // The writer questions the premise shared by both camps.
 - Sympathetic to the opponents: the writer, too, worries about fourth grade. // The writer adopts neither side's argument and defends no return to grades.
 x Openly supportive: after hearing both sides, the writer backs the experiment. // The writer doubts it is ready to be extended.
 ^ Мне кажется, обе стороны спорят не о том
 ? [detail] What do the opponents expect to happen in fourth grade?
-+ Children will struggle with the switch to grades in fourth grade. // «В четвёртом классе оценки всё равно появятся, и переход… окажется болезненным».
-~ Children will start receiving grades for their work at school. // True, but they also predict how hard the change will be.
++ The transition to grades will be hard on children. // «В четвёртом классе оценки всё равно появятся, и переход… окажется болезненным».
+~ Returning to grades will undo a proven gain in achievement. // They fear a difficult adjustment. The experiment has yet to show a gain in learning.
 - Children will continue with the same experiment in fourth grade. // Nothing says so; grades «всё равно появятся».
 x The children will at last stop fearing mistakes. // That is what supporters expect of the experiment itself.
 ^ К тому же в четвёртом классе оценки всё равно появятся
@@ -217,37 +217,37 @@ x The children will at last stop fearing mistakes. // That is what supporters ex
 * тишина — silence; глушь — backwoods; наказание — punishment; доплата — surcharge; рекламировать — to advertise; проспект — avenue; даром — for nothing; избыток — excess; товар — commodity; стук — knock; связь — signal, connection; полагаться — to rely; воля — will; тонкость — subtlety; обходить — to skirt; отсутствие — absence; способность — ability; выносить — to bear; наедине — alone with; обнаруживать — to discover; покой — peace; убегать — to run away; пароль — password; курорт — resort; тщательно — thoroughly; рассвет — dawn; дыхание — breathing; водопад — waterfall; дозировать — to dose; тропинка — path; спрос — demand; побаиваться — to be a little afraid of; убеждать — to persuade; удовольствие — pleasure; горожанин — townsman; превратиться — to turn into; номер — hotel room; спокойнее — easier, more comfortable; по-прежнему — still, as before; лесной — forest (adjective)
 ? [main] What is the essay's central idea?
 + Silence can be bought, but not the ability to bear it. // «Превратилось в товар»; «купить можно отсутствие звука, но не способность выносить тишину».
-~ Silence, once free, has become an expensive commodity. // True, but that is where the essay starts; its point is what the purchase cannot give.
+~ When people pay for quiet, they learn to tolerate it. // The guest's return to the phone shows the limits of what the payment secures.
 - Cities have grown so noisy that only money buys silence. // The essay calls noise «лишь половина дела» and notes that free silence still exists.
 x People today prize silence and seek it wherever they can. // The free kind «спросом не пользуется», and the buyer gives up on the third day.
 ^ Купить можно отсутствие звука, но не способность выносить тишину | превратилось в товар, причём не из дешёвых
 ? [infer] Why, according to the essay, does a quiet car forbid calls rather than conversation?
 + The phone lets the outside world in at any moment. // «Телефон в кармане — это улица, которая… может войти без стука».
-~ Because phones are what disturbs people on a train. // True, but the essay explains what sets the phone apart from talk.
+~ Calls are harder to tune out because strangers speak louder. // The author focuses on a constant link to the world outside the carriage.
 - Because quiet talk between neighbors disturbs nobody. // The essay does not weigh how loud talk is; its point is where the noise comes from.
 x Because noise from outside the train is the main problem. // The essay's point is that we bring the noise in ourselves.
 ^ Телефон в кармане — это улица, которая всегда рядом и в любую минуту может войти без стука
 ? [vocab] What does «полагаться на собственную волю никто не решается» tell us?
 + People don't trust their own will to resist the phone. // It explains why they go «туда, где нет связи».
-~ People go where there is no signal for a digital detox. // True, but that is what they do; the phrase says why: they do not trust their own will.
+~ Guests distrust other people's ability to stay off their phones. // «Собственную» makes it their own self-control that they doubt.
 - Detox rules forbid phones there. // They choose places without a signal precisely because no rule of their own would hold.
 x In this matter people have plenty of will-power. // Nobody dares rely on it.
 ^ полагаться на собственную волю никто не решается
 ? [infer] What does the guest who asks for the wifi password on the third day show?
 + Paid-for silence leaves him alone with the thoughts he fled. // «Он обнаруживает собственные мысли, от которых… и убегал».
-~ That he could not do without the internet. // True on the surface, but the essay names what the restlessness covers.
+~ He misses the noise because the hotel offers too little to do. // The discomfort comes from confronting his own thoughts.
 - That the silence hotels sell is never really silent. // The silence is real; it is the guest who cannot bear it.
 x That three days of silence are enough for a proper rest. // The request shows he could not go on.
 ^ Он обнаруживает собственные мысли, от которых, как выясняется, и убегал
 ? [purpose] Why does the author list yoga at dawn, a lecture and a walk to a waterfall?
 + To show that even there silence comes in small doses. // «Тишину там не столько дают, сколько дозируют, как сильное лекарство».
-~ To describe a typical day at an expensive quiet resort. // True, but the list serves a point about dosing silence.
+~ To show how activity prepares guests for long stretches of silence. // The packed schedule keeps the stretches of quiet brief.
 - To show that such resorts cheat guests of the rest they paid for. // No cheating is alleged; the full day is presented as deliberate care.
 x To recommend these resorts to the reader. // The tone throughout is ironic, not promotional.
 ^ Тишину там не столько дают, сколько дозируют, как сильное лекарство
 ? [tone] What is the tone of the last sentence, about the receipt?
 + Ironic: paying lets us call what we fear a pleasure. // «Чек убеждает, что это было удовольствие».
-~ Skeptical: would anyone really pay for such a rest? // True, but it misses the form: irony aimed at the buyer's self-deception.
+~ Wry relief that a purchase helps people overcome their fear. // The receipt changes how people describe the experience. The fear remains.
 - Indignant: companies are making a profit from silence. // The companies are not blamed; the remark is about the buyers.
 x Admiring: some people can afford the luxury of silence. // Nothing is admired; the buyers are gently mocked.
 ^ чек убеждает, что это было удовольствие

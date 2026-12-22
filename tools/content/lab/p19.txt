@@ -12,31 +12,31 @@
 * зато — but then, on the other hand; тихо — quiet; даже — even; одно — one thing; наш — our; полторы — one and a half; по-моему — I think, in my opinion
 ? [cause] Why did they travel by train?
 + Plane tickets cost too much. // «Билеты на самолёт стоили слишком дорого, и мы поехали на поезде»: the price is the reason given.
-~ They gave up the idea of flying. // True, but it says what happened, not why.
+~ Rail fares had just gone down. // The explanation is the expense of flying. A change in rail fares is never given.
 - They wanted to see the country from north to south. // Seeing the country is the consolation («зато»), not the reason for the choice.
 x There were no flights to Sochi. // They could have flown; it was a question of price.
 ^ билеты на самолёт стоили слишком дорого
 ? [tone] How does Lena feel about the hotel being far from the center?
 + She likes the peace and the short walk to the beach. // «По-моему, это даже лучше» and the two reasons after the colon.
-~ She is comfortable staying outside the center. // True, but she goes further: she says it is better.
+~ She likes the quiet despite the long walk to the beach. // Only the center is far away.
 - She is annoyed that the center is hard to reach. // No complaint is made; she praises the place.
 x She wishes the hotel were farther from the noisy beach. // The short walk to the beach is one of the things she likes.
 ^ По-моему, это даже лучше
 ? [seq] Which outing is behind them, and which is still to come?
 + They took the boat trip and will visit the mountains tomorrow. // «Вчера мы плавали на теплоходе, а завтра поедем в горы.»
-~ They have already been out on a ship on the sea. // True, but the question asks about both outings.
+~ The boat trip is over and the mountain trip is today. // They go to the mountains tomorrow.
 - They went to the mountains yesterday and will go on a ship tomorrow. // The two are the other way around.
 x Both trips still lie ahead because they have stayed at the hotel. // They swim, lie on the beach and have been on a ship.
 ^ Вчера мы плавали на теплоходе, а завтра поедем в горы
 ? [infer] What makes Lena write «Отпуска всегда мало!»?
 + The vacation ends soon, and Oleg leaves straight after. // Both facts stand in the sentence just before the exclamation.
-~ The vacation is nearly over. // True, but it leaves out Oleg's trip, which is half of her complaint.
+~ Oleg must leave before their holiday ends. // He leaves immediately afterward.
 - They have had only four days of vacation, all of them rainy. // Four days is what is left; they have been there a week and a half.
 x Oleg has to work during the vacation. // His trip begins on Monday, after they go home.
 ^ через четыре дня нам надо ехать домой
 ? [num] About how long will their stay in Sochi be in all?
 + About two weeks. // A week and a half so far and four more days.
-~ More than a week and a half. // True, but the text lets you add it up.
+~ About three weeks. // The elapsed and remaining days add up to approximately a fortnight.
 - A week and a half. // That is how long they have been there, with four days still to come.
 x Four days. // Four days is only what remains.
 ^ Мы здесь уже полторы недели | через четыре дня
@@ -53,31 +53,31 @@ x Four days. // Four days is only what remains.
 * причал — pier; отходить — to leave, depart; опаздывать — to be late; следующий — next; группа — group; взять — to take; даже — even; полтора — one and a half; наш — our
 ? [num] When does the group reach the island?
 + About half past nine. // The ship leaves at eight and the crossing takes an hour and a half.
-~ Some time in the morning. // True, but the two figures give the time exactly.
+~ At a quarter past nine. // The crossing puts them there at about 9:30.
 - At eight in the morning. // Eight is when the ship leaves the pier.
 x At five in the evening. // Five is when the stay on the island ends.
 ^ в восемь часов утра | Плыть до острова полтора часа
 ? [infer] What happens to someone who misses the eight o'clock ship?
 + A three-hour wait, and much of the day lost. // The next ship goes «только через три часа».
-~ They have to wait for the next ship from the pier. // True, but the notice says how long, and that is the warning.
+~ Two hours until the next sailing. // The next departure is at eleven, three hours later.
 - They cannot get to the island that day. // There is a later ship.
 x They can take another ship from that pier half an hour later. // The wait is three hours.
 ^ следующий теплоход пойдёт только через три часа
 ? [detail] What has to be done today?
 + Pay 500 rubles for lunch at the restaurant door. // Sum, purpose and place are all in the last paragraph.
-~ Pay for lunch. // True, but it leaves out how much and where.
+~ Pay the guide 500 rubles for lunch. // The amount is correct. Payment is at the restaurant door.
 - Buy a ship ticket at the pier and give it to the guide. // No ticket is mentioned; the money is for lunch.
 x Have lunch in the hotel restaurant. // The restaurant entrance is where one pays; lunch is on the island.
 ^ платить надо сегодня у входа в ресторан гостиницы
 ? [cause] Why is a warm jacket advised?
 + On the water it is cold in the morning whatever the season. // «На воде утром холодно, даже летом.»
-~ It may be cold during the trip. // True, but the notice says where and when.
+~ Summer evenings are cold on the boat. // The warning covers mornings on the water in any season.
 - It will be cold on the island in the evening. // The cold is on the water, in the morning.
 x The trip takes place in winter. // «Даже летом» shows it is summer.
 ^ на воде утром холодно, даже летом
 ? [seq] What is planned on the island before lunch?
 + A walk through the forest to a church. // «Сначала пойдём пешком через лес к старой церкви».
-~ A walk, before lunch and the beach. // True, but the text gives where to and how far.
+~ A walk to the church along the beach. // They approach through the forest.
 - Free time on the beach. // The beach comes after lunch.
 x A ride right around the island by ship, with a stop to swim. // Nothing of the kind is planned.
 ^ Сначала пойдём пешком через лес к старой церкви
@@ -92,31 +92,31 @@ x A ride right around the island by ship, with a stop to swim. // Nothing of the
 * пешком — on foot; номер — hotel room; выходить на — to look onto; стена — wall; зря — for nothing, a mistake; молчать — to be silent; показаться — to appear; подниматься — to climb; наверху — at the top; вниз — down; причина — reason; хозяйка — landlady; свободен — free, vacant
 ? [main] How does Igor's opinion of the trip change?
 + From regret to wanting to return. // «Зря мы сюда поехали» on day one; asking about August on day three.
-~ He comes to like the place. // True, and the diary shows both ends of the change.
+~ He regrets coming but wants to stay another night. // His change of heart extends to making another trip.
 - He goes on complaining to the very end of the third day. // On day three he has stopped.
 x He liked it from the first day. // On day one he thought the trip a mistake.
 ^ Игорь говорит, что зря мы сюда поехали | спрашивает у хозяйки, свободен ли наш номер в августе
 ? [infer] What is the «другая причина» for their silence on the way down?
 + The view replaced the first day's gloom with awe. // The first silence followed a complaint; the second, a view so fine that he forgot his camera.
-~ The view had made a deep impression on them. // True, and the phrase sets it against the first day's mood.
+~ They were relieved the difficult climb was over. // It was the sight from above that left them speechless.
 - An argument at the top had upset them all. // Nothing suggests a quarrel.
 x The climb had left them too tired to speak. // Tiredness is not mentioned; beauty is.
 ^ Наверху было так красиво, что Игорь забыл сфотографировать | Вниз шли молча, но уже по другой причине
 ? [cause] Why did they walk to the hotel?
 + They had missed the bus. // «Потому что автобус уже ушёл».
-~ There was no transport when they arrived. // True, and the diary says why.
+~ The bus stopped short of the hotel. // They never caught the bus.
 - The hotel is next to the station. // It was an hour's walk.
 x They wanted to see the town. // They walked because they had to.
 ^ шли пешком целый час, потому что автобус уже ушёл
 ? [infer] What does «из-за стены показалась гора» tell us about the first day?
 + Rain had hidden the mountain from view. // Only the wall could be seen until the sun came out.
-~ The view from the window is better than it first seemed. // True, and the reason it first seemed poor was the weather.
+~ Mist hid the hotel from the mountain. // The mountain itself had been invisible through the rain.
 - Someone took down the wall during the night. // The wall is still there on day three.
 x They moved to a room with a different view. // It is the same room they ask about for August.
 ^ Утром вышло солнце, и из-за стены показалась гора
 ? [tone] What is the narrator's attitude to Igor?
 + Quietly amused. // «Я молчу», and the dry last sentence: she lets his changing words speak for themselves.
-~ Patient. // True, and there is gentle irony in it too.
+~ Quietly disapproving. // The understated ending finds humor in his reversal.
 - Angry with him throughout. // She never reproaches him.
 x Indifferent. // She watches him closely.
 ^ Про стену за окном он больше не говорит

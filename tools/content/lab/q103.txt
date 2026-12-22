@@ -2,7 +2,7 @@
 = The lake's area is thirty thousand square kilometers, and its depth reaches a kilometer and a half. It holds a fifth of the fresh water in all the planet's lakes.
 ? What share of the fresh water in the world's lakes is in this one?
 + Twenty percent.
-~ A large part of it.
+~ Twenty-five percent.
 - Five percent.
 x Thirty percent.
 ! «Пятая часть» is one fifth, twenty percent. Five confuses «пятая» with the percentage; thirty comes from the area.
@@ -11,7 +11,7 @@ x Thirty percent.
 = The island is small, and only birds live on it. But whoever owns the island gains the right to the sea around it, and gas has been found on the bed of that sea.
 ? Why does the island matter?
 + Owning it brings rights to the gas under the surrounding sea.
-~ It has value beyond its size.
+~ It secures rights to gas beneath the island alone.
 - Its birds are rare and valuable, and scientists from both countries study them.
 x It has a large population.
 ! «Но» turns from the worthless island to what comes with it: the sea, and the gas beneath it.
@@ -20,7 +20,7 @@ x It has a large population.
 = The northern port does not freeze, although it lies beyond the Arctic Circle. The reason is a warm current that comes here from the Atlantic.
 ? Why does the port stay free of ice?
 + A warm current from the Atlantic.
-~ The sea there is warmer than expected.
+~ A current from the Pacific.
 - It lies a long way south of the Arctic Circle.
 x Icebreakers keep it open.
 ! «Причина — тёплое течение». It is beyond the Arctic Circle, so its position cannot be the explanation.
@@ -29,7 +29,7 @@ x Icebreakers keep it open.
 = The country borders on five states by land and on another two by sea only.
 ? How many neighboring states does the country have in all?
 + Seven.
-~ More than five.
+~ Six.
 - Five.
 x Two maritime neighbors.
 ! «Ещё с двумя» adds two to the five. Five counts only the land borders.
@@ -38,7 +38,7 @@ x Two maritime neighbors.
 = On the maps of both countries these mountains are colored in each one's own color. The map-makers, it seems, are the only people who have already settled this dispute, and twice over at that.
 ? What is the tone of the second sentence?
 + Ironic: each side's map settles the dispute only in its own favor.
-~ Skeptical: the maps cast doubt on any claim of a settlement.
+~ Ironic because both sides have printed the same boundary.
 - Approving: the map-makers have found a solution.
 x Neutral: the writer describes what the maps show.
 ! «Причём дважды» is the joke: two opposite solutions amount to none.
@@ -47,7 +47,7 @@ x Neutral: the writer describes what the maps show.
 = The river divides the city into two parts: on the right bank the old center, on the left the factories.
 ? What does «делит» say about the river and the city?
 + It runs through the city and splits it in two.
-~ The city lies on both banks.
+~ It cuts the city into three parts.
 - The river flows all the way around the whole city.
 x The city shares the river fairly with a neighboring city downstream.
 ! «Делит… на две части» is to divide in two; the colon then names the halves.
@@ -56,7 +56,7 @@ x The city shares the river fairly with a neighboring city downstream.
 = It is commonly thought that a country rich in mineral resources is bound to be rich. History shows otherwise: where the economy lives on the extraction of raw materials alone, the other sectors develop more slowly. Oil can be sold once; knowledge can be sold many times.
 ? What is the main point?
 + Natural resources do not guarantee prosperity and can hold back the rest of the economy.
-~ Resource wealth is not everything.
+~ Resource wealth slows other industries only when supplies run low.
 - A country with rich natural resources is always rich, whatever its government does with them.
 x Countries should stop extracting oil.
 ! «Принято думать… История показывает другое» overturns the common view. No call to stop extraction is made.
@@ -65,7 +65,7 @@ x Countries should stop extracting oil.
 = The plane left Moscow at eight in the morning Moscow time and flew for nine hours. When it landed in Vladivostok, it was already midnight there.
 ? How many hours ahead of Moscow is Vladivostok?
 + Seven.
-~ Several.
+~ Eight.
 - Nine hours.
 x Seventeen.
 ! Eight plus nine is five in the afternoon in Moscow, and midnight in Vladivostok is seven hours later. Nine is the length of the flight; seventeen is the Moscow time at landing.

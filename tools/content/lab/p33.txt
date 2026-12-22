@@ -10,31 +10,31 @@
 * остановка — stop; вокзал — railway station; пенсионерка — (female) pensioner; ожидавшая — who was waiting; трогать — to touch; площадь — square; запасной выход — emergency exit; специалист — specialist; установить — to establish; спортивная форма — sports clothes; кроссовки — sneakers; хозяин — owner; найтись — to turn up; возмущаться — to be indignant; забывчивость — forgetfulness; зря — for nothing; представитель — spokesman; управление — department; штрафовать — to fine; пропустить — to miss; чужой — someone else's
 ? [main] What is the report about?
 + A false alarm and the argument it caused. // The harmless bag, the public anger, and «лучше сто раз приехать зря».
-~ A bag at the station that turned out to hold sports clothes. // True, but the report gives equal space to the argument about the reaction.
+~ An evacuation after a real threat and the debate it provoked. // The disruption was real. The alarm proved false.
 - A bomb found at the station and made safe. // The bag held sports clothes.
 x A student fined for causing panic. // The police say they will not fine him.
 ^ в сумке были только спортивная форма и кроссовки | Нам лучше сто раз приехать зря, чем один раз не приехать
 ? [infer] How do the police regard the woman's call?
 + As the right thing to do, false alarm or not. // «Женщина всё сделала правильно».
-~ As something they had to respond to. // True, but they go further: she did everything right.
+~ Sensible only if the bag turned out to be dangerous. // The police endorse reporting the bag regardless of the outcome.
 - As right, though she should have moved the bag away. // The police say she did everything right, and she did not touch the bag.
 x As a waste of police time. // «Нам лучше сто раз приехать зря, чем один раз не приехать».
 ^ Женщина всё сделала правильно
 ? [tone] What is the tone of the spokesman's last remark about the train?
 + Gently humorous. // «Штрафовать студента мы не будем, но поезд он, кажется, всё-таки пропустил»: missing the train is punishment enough.
-~ Lenient: the student will not be fined. // True, but the leniency comes as a joke.
+~ A dry reprimand. // The reference to the train softens the message with humor.
 - Mocking: the student is a fool. // The joke is gentle; he calls no one names.
 x Angry: the student will be prosecuted. // No fine is to be imposed.
 ^ но поезд он, кажется, всё-таки пропустил
 ? [cause] Why are people angry on social media?
 + One person's forgetfulness made thousands late for work. // «Из-за чужой забывчивости тысячи людей опоздали на работу».
-~ Public transportation in the center stopped for two hours. // True, but they name what they blame: someone's forgetfulness.
+~ The police kept the station closed after the bag was cleared. // The anger focuses on the disruption caused by a forgotten bag.
 - The police arrived too late. // The square was closed within ten minutes.
 x The woman picked the bag up and looked inside. // She did not touch it.
 ^ из-за чужой забывчивости тысячи людей опоздали на работу
 ? [seq] What happened within ten minutes of the call?
 + The square was closed and the station emptied. // «Через десять минут площадь закрыли, а пассажиров вокзала вывели через запасной выход».
-~ The station's passengers were led out by the emergency exit. // True, but the square was also closed.
+~ The station was emptied but the square remained open. // The square was also closed within that interval.
 - The bag was opened and found harmless. // That was established later by specialists.
 x The owner came back for his bag. // He turned up afterwards.
 ^ Через десять минут площадь закрыли, а пассажиров вокзала вывели через запасной выход
@@ -55,31 +55,31 @@ x The owner came back for his bag. // He turned up afterwards.
 * майор — major; вести переговоры — to conduct negotiations; захватить — to take, seize; заложник — hostage; угрожать — to threaten; переговорщик — negotiator; на самом деле — in fact; оружие — weapon; фраза — sentence; обманывать — to deceive; доверие — trust; единственный — the only; сторона — side; уставать — to get tired; злость — anger; начальство — superiors, bosses; час — hour; когда-нибудь — ever; покончить с собой — to take one's own life
 ? [main] What is Ryabov's method, in essence?
 + He listens patiently and keeps his promises. // Silence, no deception, «время на моей стороне».
-~ To be honest and never promise what he can't deliver. // True, but it leaves out the listening he puts first, and the time.
+~ He waits patiently before making promises he can revise. // His method depends on following through exactly.
 - He persuades people with eloquent speeches. // That is the popular idea he rejects.
 x He tries to resolve every incident quickly. // He asks his superiors for more time.
 ^ Самое трудное — молчать | Доверие — единственное, что у меня есть | Время на моей стороне
 ? [cause] Why does he not lie to the people he negotiates with?
 + It would cost him their trust. // «Доверие — единственное, что у меня есть».
-~ Because lying does not work. // True, but he says why it doesn't: trust is all he has.
+~ A lie could shorten the time available to negotiate. // He is protecting his credibility with the person involved.
 - Because lying is wrong and it does not work. // He says «не потому, что это плохо»: the moral reason is not his.
 x Because his superiors forbid it. // His superiors appear only as people who want speed.
 ^ Не потому, что это плохо, а потому, что это не работает | Доверие — единственное, что у меня есть
 ? [infer] What does he mean by «давно никто не давал закончить фразу»?
 + Such a person badly needs to be heard. // It explains why he speaks little.
-~ People like that are used to being cut off. // True, but that is only the literal sense; he says it to explain why he talks little.
+~ Such a person wants to end the conversation. // Being allowed to finish speaking is itself a need.
 - Armed people speak too slowly. // The point is that others did not let them speak.
 x He himself interrupts them to save time. // He does the opposite.
 ^ На самом деле я говорю мало | давно никто не давал закончить фразу
 ? [infer] Why does he ask for «ещё час» when told to hurry?
 + Another hour tires the person and cools the anger. // «Через шесть часов любой человек устаёт… Злость проходит».
-~ Because the person will soon want to eat and sleep. // True, but it leaves out the main point: the anger passes.
+~ Time helps him prepare a stronger argument. // He relies on the other person's fatigue and fading anger.
 - Because he himself is tired. // It is the other person's tiredness he counts on.
 x Because the superiors work in one-hour shifts. // Nothing of the kind is said.
 ^ Через шесть часов любой человек устаёт, хочет есть и спать
 ? [detail] What example does he give of keeping a promise?
 + Water within five minutes. // «Если я пообещал воду, вода должна быть через пять минут».
-~ He doesn't promise what he can't deliver. // True, but that is a rule, not the example he gives.
+~ Water in fifteen minutes. // He uses five minutes as the test of reliability.
 - Water, if the hostages are released. // He attaches no condition to the water.
 x A plane ready within six hours. // Six hours is when people tire.
 ^ Если я пообещал воду, вода должна быть через пять минут

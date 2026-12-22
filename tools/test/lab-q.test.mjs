@@ -11,13 +11,15 @@ const A = '\u0301', V = /[аеёиоуыэюя]/gi;
 let fail = 0; const ok = (c, m) => { if (!c) { fail++; console.log('FAIL', m); } };
 
 // ----- sources: one block per item, as build_quick reads them
-const items = [];
-for (const f of readdirSync(SRC).filter(f => /^q\d+[a-z]?\.txt$/.test(f))) {
+const items = [], byFile = new Map();
+for (const f of readdirSync(SRC).filter(f => /^q\d+[a-z]?\.txt$/.test(f)).sort()) {
+  const out = f.match(/^q\d+/)[0] + '.json';
+  if (!byFile.has(out)) byFile.set(out, []);
   const lines = readFileSync(join(SRC, f), 'utf8').split(/\r?\n/); let cur = null;
   lines.forEach((raw, i) => {
     const l = raw.trim(); if (l.startsWith('//')) return;
     if (!l) { cur = null; return; }
-    if (!cur) { cur = { where: f + ':' + (i + 1), head: l, ch: [null, null, null, null], why: [], q: [] }; items.push(cur); return; }
+    if (!cur) { cur = { where: f + ':' + (i + 1), head: l, ch: [null, null, null, null], why: [], q: [] }; items.push(cur); byFile.get(out).push(cur); return; }
     const c = l[0], rest = l.slice(1).trim();
     if (c in ROLE && l[1] === ' ') cur.ch[ROLE[c]] = rest; else if (c === '!') cur.why.push(rest); else if (c === '?') cur.q.push(rest);
   });
@@ -27,12 +29,13 @@ for (const it of items) {
   const m = it.head.match(/^\[(\w+)\]\s*(.+)/);
   ok(m && TYPES.includes(m[1]), it.where + ': first line must be [type] Russian text');
   ok(!it.ch.includes(null) && it.q.length === 1 && it.why.length, it.where + ': needs one ?, the four answers + ~ - x, and !');
+  ok(new Set(it.ch.map(t => t?.toLowerCase().replace(/[.!?]$/, ''))).size === 4, it.where + ': two choices have the same text');
   // the app shuffles the choices, so an explanation must never name one by its place
   for (const w of it.why) ok(!/\b(first|second|third|fourth|last)\s+(choice|answer|option)/i.test(w), it.where + ': "!" names a choice by its place: ' + w.slice(0, 80));
 }
 
 // ----- answer patterns a test-wise learner could use without reading the Russian
-// (lab_lengths.py checks length alone; this also catches a weaker answer that is a vaguer copy of the best one)
+// (lab_lengths.py checks length alone; this also catches a predictable length difference between two similar choices)
 const STOP = new Set('the a an of to and in is it on at he she they for'.split(' '));
 const words = s => new Set((s.toLowerCase().match(/[a-z']+/g) || []).filter(w => !STOP.has(w)));
 let longest = 0, blind = 0, n = 0;
@@ -46,7 +49,7 @@ for (const it of items) {
   if ((L[best[1]] >= L[best[2]] ? best[1] : best[2]) === 0) blind++;
 }
 ok(longest / n <= .35, `the best answer is the longest choice in ${longest} of ${n} items; keep it near one in four`);
-ok(blind / n <= .35, `"pick the longer of the two most alike choices" gets ${blind} of ${n} right without reading; make ~ a true point of its own, not a vaguer copy of +`);
+ok(blind / n <= .35, `"pick the longer of the two most alike choices" gets ${blind} of ${n} right without reading; vary which of the two close choices is more concise`);
 
 // ----- shipped data: stress marks
 const TRAPS = [ // homographs the dictionary gets wrong in these texts; mark them in the source with an apostrophe
@@ -57,7 +60,13 @@ const qfiles = existsSync(OUT) ? readdirSync(OUT).filter(f => /^q\d+\.json$/.tes
 ok(qfiles.length >= 40, 'built quick-read files: ' + qfiles.length);
 let shipped = 0;
 for (const f of qfiles) {
-  for (const it of JSON.parse(readFileSync(join(OUT, f), 'utf8')).items) {
+  const rows = JSON.parse(readFileSync(join(OUT, f), 'utf8')).items;
+  const source = byFile.get(f) || [];
+  ok(source.length === rows.length, f + ': quick read count differs from source');
+  for (const [i, it] of rows.entries()) {
+    const q = source[i];
+    ok(q && JSON.stringify(it.slice(4, 7)) === JSON.stringify([q.q[0], q.ch, q.why.join(' ')]),
+      f + ' ' + it[0] + ': prompt, choices or review differ from source');
     shipped++; const ru = it[2];
     ok(Array.isArray(it[5]) && it[5].length === 4 && it[5].every(c => c), f + ' ' + it[0] + ': four answers');
     for (const [re, right] of TRAPS) ok(!re.test(ru), `${f} ${it[0]}: wrong stress, should be ${right}: ${ru.slice(0, 90)}`);
@@ -70,5 +79,6 @@ for (const f of qfiles) {
     });
   }
 }
+ok(shipped === items.length, 'some quick reads are missing from the offline bank');
 console.log(fail ? fail + ' quick-read check(s) failed' : `${items.length} quick reads in the sources and ${shipped} shipped pass (best answer longest ${Math.round(100 * longest / n)}%, text-blind rule ${Math.round(100 * blind / n)}%)`);
 process.exit(fail ? 1 : 0);

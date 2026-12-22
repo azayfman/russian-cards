@@ -12,31 +12,31 @@
 * подъезд — entrance, stairwell; повернуть — to turn; одинаковый — identical; детская площадка — playground; звонок — doorbell; стучать — to knock; коврик — doormat; испечь — to bake; увидеть — to see
 ? [detail] How can Sasha tell the right building from its twin?
 + By the old tree standing in front of it. // «Наш — тот, перед которым стоит старое дерево.»
-~ By something that stands right outside it. // True, but the note says what.
+~ An old tree behind the building. // The tree stands in front.
 - By the children's playground right in front of it. // The playground is between the two buildings, so it marks neither.
 x By the store next to it. // The store comes earlier on the way.
 ^ наш — тот, перед которым стоит старое дерево
 ? [infer] Why should he keep away from number 36?
 + It is below theirs, and a grumpy neighbor lives there. // «Под нами» and «сердитая соседка».
-~ It is the wrong apartment. // True, but the note says where it is and who is in it.
+~ It's next door on the same floor and the neighbor gets annoyed. // The neighbor lives one level down.
 - It is one floor above theirs, and the owners do not like to be disturbed. // It is below: «под нами».
 x Nobody lives there. // A neighbor does.
 ^ Номер 36, который под нами, — это не мы
 ? [seq] What does he do just after passing the store?
 + Turn right. // «За магазином поверни направо.»
-~ Change direction. // True, but the note says which way.
+~ Turn left. // The next turn after the store is right.
 - Go straight on to the playground. // The straight stretch ends at the store.
 x Go in at the second entrance. // That comes after he has found the building.
 ^ За магазином поверни направо
 ? [detail] What should he do when he reaches the door?
 + Knock on the door because the bell is broken. // «Звонок не работает, стучи.»
-~ Let them know he is there somehow. // True, but the note says how.
+~ Ring first, then knock if no one answers. // The broken bell means he should knock straight away.
 - Take the key from under the doormat. // The key is left for the grandmother.
 x Ring the doorbell to tell them he has arrived. // The bell does not work.
 ^ Звонок не работает, стучи
 ? [cause] What is he asked not to bring, and why?
 + A cake: Masha has baked a pie. // The reason follows the colon in the last line.
-~ Something sweet: the note mentions dessert. // True, but the note is exact.
+~ A pie, since Masha baked a cake. // Masha made the pie. A bought cake would be redundant.
 - Flowers: Masha already has a bouquet. // Flowers are not mentioned.
 x Any gift: Masha has asked everyone to come empty-handed. // Only the cake is ruled out.
 ^ не покупай торт: Маша уже испекла пирог
@@ -53,31 +53,31 @@ x Any gift: Masha has asked everyone to come empty-handed. // Only the cake is r
 * ёлка — New Year tree; мандарин — tangerine; провожать — to see off; выступать — to speak (in public); президент — president; бить — to strike; башня — tower; полночь — midnight; пустой — empty; ложиться — to lie down, go to bed; салат — salad; Кремль — the Kremlin
 ? [seq] What do people do at the table before midnight?
 + They start bidding the old year farewell around ten. // «Садятся часов в десять вечера — сначала „провожают“ старый год.»
-~ They sit down together for a meal at the table. // True, but the text gives the occasion a name and a time.
+~ At ten they begin welcoming the new year. // This first part is a farewell to the outgoing year.
 - They wish each other happiness and open the champagne. // That happens at midnight itself.
 x They open the gifts they have for each other. // Presents are only said to lie under the tree.
 ^ сначала «провожают» старый год
 ? [detail] When exactly do people exchange good wishes?
 + At midnight, as the clock strikes. // «Ровно в полночь… В эту минуту все желают друг другу счастья.»
-~ Around midnight, right after the speech. // True, but the text is exact to the minute.
+~ Just after the final stroke. // The wishes accompany the chimes themselves.
 - At five to twelve, during the president's speech. // The speech comes first; the wishes follow the clock.
 x On the morning of the first. // By then everyone is asleep.
 ^ В эту минуту все желают друг другу счастья
 ? [cause] Why are the towns empty on the first of January?
 + People are asleep after the night of celebrating. // The colon gives the reason: «вся страна спит».
-~ People are staying at home. // True, but the text says what they are doing there.
+~ Most people are preparing for the night's celebration. // The celebration was the night before.
 - People have gone away to the country for the long holidays. // No one is said to leave town.
 x Everyone is at work. // The country is asleep.
 ^ Спать ложатся под утро | вся страна спит
 ? [main] What is the text mainly about?
 + How a Russian New Year celebration unfolds. // After the first sentence, every paragraph follows the order of the celebration.
-~ The best-loved holiday in Russia and its customs. // True, but that is only the opening statement.
+~ The preparations leading up to midnight. // The account follows the celebration well into the following morning.
 - Why New Year matters more than all the other holidays. // No reasons and no other holidays are given.
 x How to cook the New Year dishes. // The dishes are listed, not explained.
 ^ Перед праздником в каждом доме ставят ёлку | За стол садятся часов в десять вечера | После полуночи многие выходят на улицу
 ? [vocab] What does «спать ложатся под утро» suggest about the night?
 + They celebrate almost until morning. // «Под утро» means toward morning.
-~ People go to bed late. // True, but far later than "late" suggests.
+~ They sleep through most of the night. // They only go to bed toward dawn.
 - People get up early in the morning. // They go to bed then; they do not get up.
 x People go to bed straight after midnight. // After midnight they go outside and visiting.
 ^ Спать ложатся под утро

@@ -10,25 +10,25 @@
 * занят — busy; обычно — usually; собака — dog; рядом — alongside; уметь — to know how; бухгалтерия — bookkeeping
 ? [detail] What does Sasha do when asked about the hospital?
 + He says «As always» and talks about his dog. // «Как всегда» — и рассказывает о своей собаке.
-~ He avoids the subject of the hospital. // True, but the text shows how.
+~ He says little about work and asks about the narrator's dog. // The dog he starts talking about is his own.
 - He tells funny stories about his patients. // He does not like talking about work.
 x He gets angry. // He is «очень добрый» and simply changes the subject.
 ^ он отвечает: «Как всегда» — и рассказывает о своей собаке
 ? [cause] Why do they not walk far?
 + Sasha's dog is old and slow. // «Она старая и ходит медленно, поэтому…»
-~ Because of the dog. // True, but the text says what about the dog.
+~ The dog is still too young. // The slow pace comes with the dog's age.
 - Sasha is always busy at the hospital. // He is busy at work, but on Saturday they walk.
 x The narrator does not like walking. // Nothing suggests it.
 ^ Она старая и ходит медленно, поэтому мы гуляем недалеко
 ? [infer] Why does the narrator think Sasha is a good doctor?
 + Because he listens even when the subject is boring. // «Он умеет слушать. Даже когда я рассказываю о бухгалтерии».
-~ Because of the kind of person he is. // True, but the text names the quality: he listens.
+~ He makes dull stories sound interesting. // The narrator values his ability to listen to them.
 - Because he talks a great deal about medicine at home. // He avoids talking about work.
 x Because he sees patients at work on Saturdays. // On Saturdays he goes for a walk.
 ^ Он умеет слушать
 ? [tone] What is the tone of Sasha's remark about who is taking the walk?
 + Fond humor about the old dog. // «Это она гуляет, а мы только ходим рядом».
-~ Joking, about who leads whom. // True, and the joke shows his fondness for the dog.
+~ Affectionate worry about getting lost. // The reversal of who walks whom is a joke.
 - Complaining about the dog. // He loves it very much.
 x Serious instruction. // It is a joke.
 ^ Саша говорит, что это она гуляет, а мы только ходим рядом

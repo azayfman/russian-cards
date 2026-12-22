@@ -12,31 +12,31 @@
 * городской совет — city council; проезд — passage; платный — subject to a charge; высказаться — to speak, declare oneself; сторонник — supporter; в кредит — on credit; расплачиваться — to pay off; расчёт — calculation; плата — charge; долг — debt; повышать — to raise; налог — tax; противник — opponent; соединять — to link; небогатый — not well-off; скидка — discount; размер — size; порядок — procedure; определён — determined; в ближайшее время — in the near future; наблюдатель — observer; выборы — elections; избиратель — voter; заречный — across the river; депутат — council member; построен — was built; поддержавший — who supported; отмечать — to note
 ? [main] What is the report about?
 + A close vote on a bridge toll to pay down debt at commuters' expense. // The vote, the two cases, and the political risk.
-~ A decision to start charging drivers to cross the new bridge. // True, but the report is about the argument around it.
+~ A narrow vote to finance a new bridge with commuter fares. // The toll is meant to service existing debt.
 - The opening of a new bridge that commuters can cross for free. // The new bridge is to be tolled; the free one is closed.
 x A city council vote that defeated the mayor's plan for the bridge. // The mayor's side won.
 ^ «За» высказались четырнадцать депутатов, «против» — одиннадцать | мост построен в кредит | Платить будут те, кто ездит каждый день
 ? [infer] Why do the observers mention the elections?
 + The toll may cost votes where a third of voters live. // Eight months to elections; a third of voters in the affected district.
-~ To place the decision in its political setting. // True, but the two figures point to a specific risk.
+~ One third of the voters have promised to oppose the mayor. // A third live in the district. Their voting intentions remain open.
 - To show that the elections have been postponed. // Nothing says so.
 x To show the district's residents cannot vote in city elections. // They are a third of the voters.
 ^ до выборов в совет остаётся восемь месяцев, а в заречном районе живёт треть избирателей города
 ? [infer] How solid is the mayor's promise of a discount?
 + The amount and the procedure are still unclear. // Both «будут определены „в ближайшее время“».
-~ The mayor has promised a discount in the future. // True, but the text shows what exactly is missing.
+~ The rate is fixed but the application process is unsettled. // Neither the size nor the procedure has been settled.
 - The mayor has firmly promised a fifty percent discount. // No figure is given.
 x The mayor has withdrawn the promise altogether. // It has just been made.
 ^ Размер скидки и порядок её получения будут определены «в ближайшее время»
 ? [cause] Why, according to Zhdanov, is the toll especially hard on the district across the river?
 + Daily crossings and no free bridge. // Daily drivers, the least well-off, and the free bridge closed.
-~ Because they use the new bridge most often. // True, but he adds that they have no other way.
+~ They cross daily and only the return trip is free. // No free bridge is available to them.
 - Because they earn the most. // He calls them «самые небогатые».
 x Because only that district pays the toll. // The toll is general; a discount is promised to them.
 ^ Платить будут те, кто ездит каждый день, то есть самые небогатые | старый мост, бесплатный, закрыт на ремонт
 ? [num] By the supporters' estimate, in how many years would the debt be paid off with the toll?
 + Fourteen. // Twenty years, less six.
-~ Sooner than twenty. // True, but the figure can be worked out.
+~ Twelve years. // The supporters' calculation gives fourteen years.
 - Six. // Six is the number of years saved.
 x Twenty, as before. // That is without the toll.
 ^ позволит вернуть долг на шесть лет раньше

@@ -16,38 +16,38 @@
 = We are used to thinking that the dangerous events are the loud ones: crises, ultimatums, exercises near borders, harsh statements. But sometimes the most dangerous thing happens quietly, at the end of the broadcast, after the sports.
 * контроль над вооружениями — arms control; выпуск — (news) broadcast; делегация — delegation; ловить каждое слово — to hang on every word; подписание — signing; здравый смысл — common sense; стратегическая стабильность — strategic stability; тревожить — to trouble; ограничение вооружений — arms limitation; боеголовка — warhead; инспекция — inspection; уведомление — notification; ценность — value; подход — approach; устареть — to become out of date; сверхдержава — superpower; ядерное оружие — nuclear weapons; обладать — to possess; стол переговоров — negotiating table; отсутствие — absence; зонт — umbrella; на том основании — on the grounds; град — hail; поколение — generation; риторика — rhetoric; угроза — threat; договориться — to come to an agreement; ультиматум — ultimatum; ракета — missile; догадка — guesswork, guess; дожидаться — to wait for
 ? [main] What is the commentator's main concern?
-+ Arms control is dying quietly. // The treaties «один за другим перестают действовать», and almost no one is troubled.
-~ Arms control news gets little attention now. // True, but his concern is what is being lost, not the airtime.
++ Arms control agreements are lapsing with little public concern. // The treaties «один за другим перестают действовать», and almost no one is troubled.
+~ The public outcry as treaties lapse. // The striking feature is how little attention the losses attract.
 - The old treaties should be kept exactly as written. // He grants that they are out of date and asks for new ones.
 x Military parades are shown too often. // The parade is only a contrast with dull treaties.
 ^ один за другим перестают действовать, и это почти никого не тревожит
 ? [infer] Why does he call the treaties' dullness their main value?
-+ Fear made countable. // «Превращал то, что пугает, в то, что можно посчитать».
-~ Treaties are long and technical. // True, but that is the dullness, not its value.
++ They make a frightening threat measurable. // «Превращал то, что пугает, в то, что можно посчитать».
+~ Inspections remove the danger. // Counting and checking make uncertainty manageable without eliminating fear.
 - Dull treaties are easier to sign. // He says nothing about how easy they are to sign.
 x Boredom kept journalists away. // Journalists once hung on every word.
 ^ Договор превращал то, что пугает, в то, что можно посчитать, а посчитанное уже не так страшно
 ? [purpose] What point does the comparison with an umbrella and hail make?
 + A flawed tool is no reason to have none. // Old treaties miss new dangers, so new treaties are needed, not none.
-~ Old treaties cannot cover every new danger. // True, but the image says that is no reason to drop them.
+~ A damaged tool is worth keeping only until the storm begins. // The continued threat is precisely why incomplete protection matters.
 - New threats make all treaties useless. // That is the logic he calls «странная».
 x Diplomats should prepare for bad weather. // The image is a figure of speech.
 ^ Странная логика — отказываться от зонта на том основании, что он не защищает от града
 ? [detail] What argument do supporters of the "new approach" make?
-+ Two powers then; nine now. // The treaties were written «для мира двух сверхдержав», and nine states have nuclear weapons.
-~ The treaties date back to an earlier period in world politics. // True, but they say why that matters.
++ Two powers then, nine now. // The treaties were written «для мира двух сверхдержав», and nine states have nuclear weapons.
+~ Nine powers then, two now. // The argument starts with two and ends with nine.
 - Nuclear weapons no longer pose the danger they once did. // Nobody says that.
 x The cost of carrying out inspections has become too high. // Cost is not their argument.
 ^ они были написаны для мира двух сверхдержав, а сегодня ядерным оружием обладают девять государств
 ? [infer] What does he mean by «договариваться уже некому»?
-+ The experts will be gone. // «Это поколение уходит, а новому негде учиться».
-~ Diplomats are retiring now. // True, but the point is that no one is learning to replace them.
++ The next generation will lack trained negotiators. // «Это поколение уходит, а новому негде учиться».
+~ The negotiators are already gone. // The warning concerns a future shortage as today's specialists leave.
 - No country will want to talk again. // He allows that politicians may want to.
 x There will be no politicians left. // It is the experts who will be missing.
 ^ Это поколение уходит, а новому негде учиться
 ? [tone] What is the effect of ending with «в конце выпуска, после спорта»?
 + It closes with quiet irony. // The phrase from the opening returns: the real danger is the news nobody hears.
-~ It repeats an earlier phrase. // True, but the repetition has a point.
+~ It conveys subdued optimism. // The low priority given to the issue supplies the ironic sting.
 - It shows that he loves sports news. // The phrase is ironic.
 x It announces the sports report. // The commentary simply ends there.
 ^ иногда самое опасное происходит тихо, в конце выпуска, после спорта
@@ -73,38 +73,38 @@ x It announces the sports report. // The commentary simply ends there.
 = "Here we are, perhaps, almost in agreement. The difference is that, in my view, you first have to let an industry grow, and only then demand results from it. If you start demanding too early, there will be nothing left to grow. Look at medicines: ten years ago we hardly produced even the simplest drugs, and now most of them are made here."
 * импортозамещение — import substitution; ввозить — to import; станок — machine tool; программное обеспечение — software; вкладывать — to invest; оспаривать — to dispute; следовать — to follow; отечественный — domestic; посредник — middleman; замещение — substitution; поставщик — supplier; обходиться — to cost; отрасль — industry; поначалу — at first; догонять — to catch up; оговорка — reservation; конкуренция — competition; выдерживать — to stand up to; отнимать — to take away; конкурент — competitor; ставить условия — to set conditions; временный — temporary; в итоге — in the end; барьер — barrier; препарат — drug, medicine
 ? [main] What do the two economists mainly disagree about?
-+ What the facts add up to. // «Факты я не оспариваю… Я спорю с тем, что из них следует».
-~ The price of domestic machine tools. // True, it comes up, but it is part of a larger dispute.
++ What the data imply. // «Факты я не оспариваю… Я спорю с тем, что из них следует».
+~ The reliability of the figures. // The economists differ in how they interpret the facts they accept.
 - Whether domestic production exists at all. // «Производство действительно появилось».
 x Whether Korea makes good cars. // Korea is an example both accept.
 ^ Факты я не оспариваю | Я спорю с тем, что из них следует
 ? [detail] What does Mikhail Yefimovich say about the domestic machine tool?
 + It costs more, has a shorter life and gets half its parts from abroad. // «Дороже… служит меньше, а половина деталей… куплена за границей».
-~ Compared with the earlier machine, it costs more to buy. // True, but he adds two more faults.
+~ It wears out sooner and costs more, but half the parts are exported. // Half the components come from abroad.
 - It costs less, though it performs worse and wears out sooner. // He says it is «дороже».
 x Despite the domestic demand, the machine is already exported to Korea. // Exports are his demand for the future, not a fact about the tool.
 ^ Отечественный станок часто дороже прежнего импортного, служит меньше, а половина деталей в нём всё равно куплена за границей
 ? [purpose] Why does Elena Andreyevna bring up Korea and China?
-+ Every new industry is costly at first. // «Любая новая отрасль поначалу дороже. Так было везде».
-~ To compare countries. // True, but the comparison makes a point.
++ To show that new industries often start out more expensive. // «Любая новая отрасль поначалу дороже. Так было везде».
+~ High costs at first guarantee success. // An expensive start can be normal without guaranteeing the outcome.
 - To show Russia should copy their cars. // She speaks of stages of growth, not of copying cars.
 x To prove they never protected their markets. // He says Korea did protect its factories.
 ^ Любая новая отрасль поначалу дороже
 ? [infer] According to Mikhail Yefimovich, what did Korea have that Russia lacks?
-+ A test on the world market. // «У нас защита есть, а проверки мировым рынком нет».
-~ Pressure on firms to improve. // True in effect, but he names the mechanism: having to export.
++ Competition abroad. // «У нас защита есть, а проверки мировым рынком нет».
+~ A guaranteed export market. // Competing for exports forced firms to improve.
 - Protection from competition. // Russia has protection too: «у нас защита есть».
 x Cheaper machine tools for export. // Machine tools are his example for Russia.
 ^ У нас защита есть, а проверки мировым рынком нет
 ? [vocab] What does «незачем становиться лучше» mean?
 + It has no reason to improve. // Without competitors there is no motive.
-~ It does not improve. // True as a result, but he says why: there is no reason to.
+~ It has no way to improve. // «Незачем» questions the incentive to improve.
 - It cannot afford to improve. // The point is motive, not money.
 x It is already better than its rivals abroad. // It has no rivals to measure against.
 ^ Предприятию, у которого нет конкурентов, незачем становиться лучше
 ? [infer] Where do they still differ at the end?
 + On when to start demanding results. // She wants growth first, «а уже потом требовать».
-~ On details. // True, but the remaining difference is timing.
+~ On which results should count. // They disagree about when to demand performance.
 - On whether to give any support. // Both accept support.
 x On whether Korea's model worked. // Both treat Korea as a success.
 ^ сначала нужно дать отрасли вырасти, а уже потом требовать от неё результатов
@@ -125,37 +125,37 @@ x On whether Korea's model worked. // Both treat Korea as a success.
 * статистика — statistics; фельдшерский пункт — medical station (run by a physician assistant); графа — column; население — population; неизбежность — inevitability; прочный — firm; сценарий — script, scenario; подчиняться — to follow, obey; вологодский — Vologda (adj.); пенсионер — retiree; зарубежный — foreign; гончар — potter; гостевой дом — guesthouse; соблазнительно — tempting; возрождение — revival; торопиться — to rush; скотина — livestock; старожил — old-timer; раздражение — irritation; крайний дом — the last house; развитие села — rural development; оплакивать — to mourn; календарь — calendar; зависящий — dependent; вымирание — dying out; удалённо — remotely; трения — friction; гудеть — to rumble; на привязи — on a chain, leash; генератор — generator; топить печь — to stoke a stove
 ? [main] What is the essay's main idea?
 + Village life may survive in a different form. // The old «уклад» goes, but life on the land need not: «она может стать другой».
-~ One village has grown to about sixty residents. // True, but it is the example, not the idea.
+~ Newcomers will restore the old village economy. // What survives may take a quite different form.
 - The old village way of life is coming back. // «Вернуть его никакие деньги не смогут».
 x Rural development programs are working well. // The author sets the old woman's words above such programs.
 ^ Но из этого не следует, что вместе с ним должна уйти и сама жизнь на земле
 ? [detail] Who are the new residents?
-+ Townspeople of many trades. // A programmer, potters, a former teacher, a cheesemaking farmer, from Moscow, St. Petersburg and Cherepovets.
-~ People from other places in Russia. // True, but the essay says who they are.
++ Urban professionals. // A programmer, potters, a former teacher, a cheesemaking farmer, from Moscow, St. Petersburg and Cherepovets.
+~ Farmers returning from cities. // The arrivals are urban residents from several professions.
 - Retirees who came back to their native village. // The eleven retirees were the old residents.
 x Farmers sent by a state program. // They came on their own; only one is a farmer.
 ^ Новые жители приехали из Москвы, Петербурга, Череповца
 ? [tone] Why does the author say «я бы не торопился»?
-+ He doubts it is a true revival. // No school, a road cleared «когда вспомнят», newcomers living apart.
-~ He is cautious. // True, but the question is what about: calling it a revival.
++ He questions whether the village's old way of life is returning. // No school, a road cleared «когда вспомнят», newcomers living apart.
+~ He doubts they will stay all winter. // He questions whether the changes count as a revival of the old life.
 - He thinks the village will soon die after all. // He sees life going on in a new form.
 x He wants more people to move there quickly. // He is not urging anyone to move.
 ^ Было бы соблазнительно назвать это возрождением, но я бы не торопился
 ? [infer] What do the old woman's words «Хоть свет в окнах» show?
 + She values any life over empty houses. // «Пусть живут»: lit windows are better than dark ones.
-~ She does not mind the newcomers. // True, but her words say why.
+~ She hopes the former owners will return. // Even light from new occupants is welcome to her.
 - She is annoyed that they leave their lights on. // The old-timers speak of them «без раздражения».
 x She wants the newcomers to keep cattle and grow potatoes. // She asks nothing of them.
 ^ Старожилы, впрочем, говорят о них без раздражения | Хоть свет в окнах
 ? [vocab] What does «уклад» mean in the text?
 + A shared way of life. // «Общий труд, общий календарь, общая память».
-~ A village. // True in context, but the word means the way of life itself.
+~ A common household budget. // The word covers the pattern of shared daily life.
 - A development program. // The author contrasts «уклад» with programs.
 x A harvest. // The harvest is mentioned separately.
 ^ это прежде всего определённый уклад: общий труд, общий календарь, общая память
 ? [purpose] What does the author ask of the listener at the end?
 + To notice life before writing a village off. // «Прежде чем снова писать о вымирании, стоит хотя бы заметить свет в окнах».
-~ To think about villages. // True, but he asks for something specific.
+~ To count permanent residents before judging a village. // The speaker asks listeners to look for signs of life beyond a head count.
 - To move to the countryside. // He does not say that.
 x To support farming programs with money. // He doubts money can bring the old way back.
 ^ прежде чем снова писать о вымирании, стоит хотя бы заметить свет в окнах
@@ -184,37 +184,37 @@ x To support farming programs with money. // He doubts money can bring the old w
 * редактирование генов — gene editing; наследственный — hereditary; технически — technically; участок — section; ДНК — DNA; клетка — cell; эмбрион — embryo; дистанция — distance; поколение — generation; лечение — treatment; предотвратить — to prevent; беременность — pregnancy; эффектно — spectacular; ограничиться — to stop at, be limited to; размытый — blurred; граница — line, limit; диабет — diabetes; рост — height; по отдельности — on its own; научное сообщество — scientific community; ВОЗ — the WHO; соблюдать — to keep, observe; гонка — race; род — family line; опыт — experiment; доверие — trust
 ? [main] What is the geneticist's main position?
 + Editing embryos is not yet safe or wise. // A huge distance to safety, a better method exists, and the line may slip.
-~ The technology is developing fast. // True, but that is the premise of the first question.
+~ She would allow it now for inherited illnesses. // She still considers the risks too great.
 - Editing embryos should be banned forever. // She asks for agreed limits, not a ban for all time.
 x Gene editing of embryos is already perfectly safe. // «Огромная дистанция» separates it from safety.
 ^ между «умеем изменить» и «можем безопасно изменить у эмбриона» — огромная дистанция
 ? [cause] Why is a mistake in an embryo especially serious?
 + It passes to all later generations. // «Изменение в эмбрионе передаётся всем будущим поколениям».
-~ It is hard to correct. // True, but she gives the reason: it is inherited.
+~ Only the next generation inherits it. // The concern extends beyond the first generation.
 - The embryo may not survive. // She does not say that.
 x It costs more to treat. // Cost is not mentioned.
 ^ Изменение в эмбрионе передаётся всем будущим поколениям
 ? [tone] How does she feel about telling families to wait?
 + It pains her to insist on waiting. // «Мне очень трудно… И всё же я говорю».
-~ She is sad to give them the news. // True, but she still says it.
+~ She is unsure whether waiting is necessary. // Her distress is for the families. Her recommendation remains firm.
 - She feels indifferent about the delay. // «Мне очень трудно».
 x She is pleased to give them hope. // She is asking them to wait.
 ^ мне очень трудно сказать им «подождите» | И всё же я говорю
 ? [detail] What alternative does she offer for most such diseases?
 + Testing embryos before pregnancy. // «Проверить эмбрионы до беременности и выбрать здоровый».
-~ A less spectacular method. // True, but she names it.
+~ Prenatal testing during pregnancy. // She specifies testing before pregnancy begins.
 - Treating the disease in adults. // Editing in adults is mentioned, but her alternative is testing embryos.
 x Waiting for new drugs. // Drugs are not mentioned.
 ^ проверить эмбрионы до беременности и выбрать здоровый
 ? [vocab] What does she mean by «размытой границы»?
-+ A line that keeps moving. // Disease today, diabetes risk tomorrow, height and eye color after.
-~ An unclear rule. // True, but she describes how the line moves.
++ A shifting limit. // Disease today, diabetes risk tomorrow, height and eye color after.
+~ A clear, permanent cutoff. // The boundary can shift as practices change.
 - A border between countries. // She is speaking of the limits of editing.
 x The edge of a DNA strand. // The «граница» is a limit on what is done.
 ^ Я опасаюсь размытой границы
 ? [infer] Why does she doubt that international rules will be enough?
 + Someone will always want to be first. // «Всегда найдётся тот, кто захочет быть первым».
-~ Rules work only if everyone keeps them. // True, but she adds why not everyone will.
+~ Nobody will agree to sign them. // Her concern is that competition could undermine rules even after agreement.
 - The WHO has not proposed any rules. // «ВОЗ уже предлагала такие правила».
 x Scientists do not read the rules. // She does not say that.
 ^ в науке, как и в любой гонке, всегда найдётся тот, кто захочет быть первым

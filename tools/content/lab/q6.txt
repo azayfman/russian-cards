@@ -2,7 +2,7 @@
 = Yesterday Grandmother was at the clinic, and the day before yesterday at the pharmacy. Today she is at home.
 ? Where was Grandmother first?
 + At the pharmacy, two days ago.
-~ Somewhere outside the house, in town.
+~ At the pharmacy yesterday.
 - At the clinic, to see her doctor.
 x At home.
 ! «Позавчера» is earlier than «вчера»: the pharmacy came before the clinic.
@@ -11,7 +11,7 @@ x At home.
 = Grandfather lives in the country and works in town. The town is far away. He is probably at home only in the evening.
 ? Why is Grandfather probably at home only in the evening?
 + He works all day in a town far away.
-~ He works during the day.
+~ He commutes from town to a job in the country.
 - He lives in the town, so he is seldom in the village.
 x He does not work.
 ! He lives in the country, works in a distant town, and so is away all day; «наверное» marks it as the speaker's guess.
@@ -20,7 +20,7 @@ x He does not work.
 = My uncle works at a factory. The factory is not far: my uncle lives close by.
 ? What do we learn about where the uncle lives?
 + He lives near the factory where he works.
-~ He does not have far to go.
+~ His home and the factory are in different towns close together.
 - He lives a long way from the factory he works at.
 x He lives in another town and goes by train.
 ! «Недалеко» and «близко» say the same thing twice: home and factory are near each other.
@@ -29,7 +29,7 @@ x He lives in another town and goes by train.
 = "Will everyone be at home tomorrow?" "It seems so. But Dad is probably working."
 ? How sure is the second speaker about Dad?
 + The speaker thinks Dad will probably work.
-~ There is some doubt.
+~ The speaker thinks Dad probably has the day off.
 - Certain that Dad will be working tomorrow.
 x Quite certain that he will be at home all day.
 ! «Наверное» means probably. «Кажется» likewise softens «да», the reply about everyone else.
@@ -38,7 +38,7 @@ x Quite certain that he will be at home all day.
 = In the morning my aunt was at work, during the day at the pharmacy, and in the evening at home.
 ? Where was the aunt in the afternoon?
 + At the pharmacy.
-~ Not at home.
+~ On her way home from work.
 - At work.
 x At the clinic.
 ! «Днём — в аптеке». Work was the morning, and home the evening.
@@ -47,7 +47,7 @@ x At the clinic.
 = We live in the city, and Grandma and Grandpa live in the country. The village is not far away.
 ? What do we learn about the grandparents?
 + They live in a village near the city.
-~ They do not live with the speaker.
+~ They live just inside the city, close to the village.
 - They live far away in the city.
 x They live with the speaker in the city.
 ! «Бабушка и дедушка — в деревне», and «деревня недалеко».
@@ -56,7 +56,7 @@ x They live with the speaker in the city.
 = This house is new, and that one is old. My uncle lives in this house, and my aunt in that one.
 ? Who lives in the old house?
 + The aunt.
-~ A relative of the speaker.
+~ Both relatives.
 - The uncle.
 x Nobody.
 ! «Тот» is the old house, and «в том» lives the aunt. «Этот», the new one, is the uncle's.
@@ -65,7 +65,7 @@ x Nobody.
 = Grandfather works at night, and during the day he is at home. It is daytime now.
 ? Where is Grandfather now, most probably?
 + At home.
-~ Not at work.
+~ Heading to work.
 - At work as usual.
 x At the pharmacy.
 ! He works «ночью» and is at home «днём», and «сейчас день».
@@ -73,17 +73,17 @@ x At the pharmacy.
 [vocab] — Дядя был в городе вчера? — Нет, позавчера. А послезавтра он будет в деревне.
 = "Was my uncle in town yesterday?" "No, the day before yesterday. And the day after tomorrow he will be in the village."
 ? When was the uncle in town?
-+ The day before yesterday.
-~ Not yesterday.
++ Two days ago.
+~ The day after tomorrow.
 - Yesterday.
-x The day after tomorrow.
+x Tomorrow afternoon.
 ! «Нет, позавчера» corrects «вчера»: two days ago. «Послезавтра» is when he will be in the village.
 
 [detail] — Где живёт Анна? — В деревне. — А где она работает? — Тоже там, в поликлинике. Она доктор.
 = "Where does Anna live?" "In the village." "And where does she work?" "There too, at the clinic. She is a doctor."
 ? Where does Anna work?
 + At the clinic in her village.
-~ Not in the city.
+~ At the village hospital.
 - At a clinic in the city.
 x At the factory.
 ! «Тоже там» puts her work in the same village, and «в поликлинике» names the place.

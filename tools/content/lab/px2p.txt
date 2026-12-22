@@ -10,31 +10,31 @@
 * массово — en masse; удалённая работа — remote work; выиграть — to win, gain; работодатель — employer; экономить — to save; аренда — rent; пробка — traffic jam; опрос — survey; прежде всего — above all; отдельный — separate; снимать жильё — to rent accommodation; признаваться — to admit; новичок — newcomer; опытный — experienced; выяснять — to find out; переписка — correspondence; пересматривать — to revise; расчёт — calculation; реальный — real; руководитель — manager; видеосвязь — video link; случайный — chance; автомат — machine; запланировать — to schedule; смешанный график — mixed schedule; компромисс — compromise; признание — admission; модель — model; оправдать надежды — to justify hopes; возлагать — to place (hopes); кухня — kitchen; молодой — young; сложнее — more complicated; опытный — experienced; прежде всего — above all
 ? [main] What is the author's main claim?
 + Neither model lived up to its hopes; the hybrid week admits it. // The second paragraph divides the winners from the losers; the last sentence gives the verdict.
-~ Remote work proved more complicated than it first seemed, for both sides. // True, but it stops before the author's conclusion about the hybrid schedule.
+~ The hybrid week shows that both earlier models delivered what they promised. // It reflects the limitations that emerged in each arrangement.
 - Remote work failed, and the old office should be restored. // The author says the office model also failed to justify the hopes.
 x Remote work is good for everyone concerned. // That is the first impression the column sets out to correct.
 ^ картина оказалась сложнее | ни одна из двух моделей не оправдала тех надежд, которые на неё возлагали
 ? [infer] According to the column, what chiefly decides whether an employee likes working at home?
 + Their living conditions and stage of life. // The satisfied have a separate room and grown children; the young share apartments and work in the kitchen.
-~ Whether there is a quiet place to work at home. // True, but the text also points to age and experience.
+~ Their seniority at work and the size of the firm. // The column emphasizes circumstances at home and where people are in life.
 - The length of the commute to the office, which differs greatly from one employee to another. // The column treats the saved commute as a gain for everyone; it is not what separates the satisfied from the rest.
 x The employer's saving on rent. // That concerns the employer, not the employee's satisfaction.
 ^ довольны прежде всего те, у кого есть отдельная комната и взрослые дети
 ? [infer] Why does the author mention the coffee machine?
-+ As unplanned contact that breeds ideas. // «Случайный разговор… не запланируешь».
-~ To show what offices have that homes lack. // True, but the point is specifically chance conversation and new ideas.
++ To show how chance meetings lead to new ideas. // «Случайный разговор… не запланируешь».
+~ To show that scheduling informal breaks encourages ideas. // He stresses the value of the unplanned encounter.
 - To suggest office workers waste time on coffee breaks. // The chance talk is presented as valuable.
 x To show that employers save money on coffee. // The saving discussed is on rent.
 ^ случайный разговор у кофейного автомата не запланируешь
 ? [tone] How does the author regard calling the hybrid schedule a «компромисс»?
 + Too flattering: it hides a double failure. // «Точнее было бы назвать это признанием».
-~ As not quite the right word for it. // True, but the author says what the right word is and why.
+~ Too harsh for a successful solution. // The author thinks the label makes the outcome sound better than it is.
 - As exactly right: both sides gave up something. // The author offers a correction, not agreement.
 x As a lie deliberately spread by employers to hide their savings. // The author corrects the term without accusing anyone of deceit.
 ^ Его часто представляют как компромисс | Точнее было бы назвать это признанием
 ? [cause] Why are newcomers said to have the hardest time?
 + They miss learning beside experienced colleagues. // What was once absorbed in person must now be asked for in writing.
-~ They get less help. // True, but the text says what kind of help was lost.
+~ They receive less formal training from management. // The loss is informal learning by watching colleagues at work.
 - They are paid less when working from home. // Pay is not mentioned.
 x They are not allowed to work remotely. // They do work remotely; that is the difficulty.
 ^ то, чему раньше учились, просто сидя рядом с опытным коллегой, теперь приходится выяснять в переписке
@@ -51,31 +51,31 @@ x They are not allowed to work remotely. // They do work remotely; that is the d
 * переезд — move, relocation; условие — condition; отработать — to work (a set term); кадровый — staffing; сдержанно — with reserve; на первый взгляд — at first sight; впечатлять — to impress; провинция — the provinces; исследование — study; контракт — contract; треть — a third; как правило — as a rule; цениться — to be valued; оборудование — equipment; лечить — to treat; совет — advice; случай — case; измерить — to measure; удержать — to keep, retain; томограф — scanner; осторожно — cautiously; отменять — to abolish; достаточный — sufficient; опыт — experience; десятки — tens; районный — district (adj.); стоит — it is worth; сдержаннее — with more reserve
 ? [main] What is the article's assessment of the program?
 + It brings doctors in but cannot keep them. // «Привезти врача» is the measurable task it solves; retaining needs other things.
-~ Its results are a good deal less impressive than the headline figures suggest. // True, but the article explains exactly where it works and where it does not.
+~ It keeps experienced doctors but struggles to recruit. // The difficulty arises after recruitment.
 - It has failed and should be abolished. // The study's authors say it should not be abolished.
 x It has solved the shortage of rural doctors. // Fewer than a third stay after the contract.
 ^ миллион решает ту задачу, которую легко измерить, — привезти врача | программу стоит не отменять, а перестать считать её достаточной
 ? [infer] What does the article imply about raising the payment above a million?
 + It would miss the point: pay is not why they leave. // «Реже всего называют зарплату»; equipment, colleagues, jobs and schools are what they name.
-~ It would probably not change much, as the study suggests. // True, but the article supplies the reason.
+~ It would keep those who already completed their five years. // The article attributes departures to other living conditions.
 - It would keep most doctors, since pay is why they leave. // Salary is the reason named least often.
 x It is what the study's authors recommend. // They recommend not treating the program as sufficient.
 ^ Сами врачи реже всего называют зарплату
 ? [infer] Why does the author write «совсем другие министерства»?
 + Retaining doctors also depends on roads and schools. // Road, school and scanner are named just before.
-~ Because the problem is bigger than one program. // True, but the phrase points to who would have to act.
+~ Medical officials alone must fix roads and schools. // Other ministries control many of the conditions affecting retention.
 - Because the health ministry refused to pay. // No refusal is mentioned.
 x Because other ministries also pay doctors a million. // Nothing of the kind is said.
 ^ Удержать его могут только дорога, школа и томограф
 ? [infer] What do the returning doctors gain from their five years?
 + A family and experience valued in the big cities. // They return «с семьёй и опытом, который там ценится».
-~ Five years of professional experience in the provinces. // True, but the text adds that it is valued in the cities, and that they come back with families.
+~ A family and qualifications useful only in rural clinics. // Their experience is valuable to urban employers too.
 - Nothing but the money. // The text names family and valued experience.
 x A permanent post in the district hospital, which most of them keep. // They leave it.
 ^ как правило, уже с семьёй и опытом, который там ценится
 ? [tone] How do the study's authors present their conclusion?
 + They cautiously urge more realistic goals while keeping the program. // «Осторожно замечают».
-~ Without calling for the program to be ended. // True, but the manner, cautious, is what the question asks.
+~ They recommend suspending it until its goals are revised. // They favor continuing with more modest expectations.
 - They attack the government for wasting public money on the program. // «Осторожно» excludes sharpness.
 x With enthusiasm for the program's success. // The reserve of the whole article contradicts this.
 ^ Авторы исследования осторожно замечают
@@ -94,31 +94,31 @@ x With enthusiasm for the program's success. // The reserve of the whole article
 * электросамокат — electric scooter; самокат — scooter; превратиться — to turn into; развлечение — amusement; травма — injury; втрое — threefold; пешеход — pedestrian; тротуар — sidewalk; запрет — ban; прокат — rental; поездка — trip; прогулка — pleasure ride, stroll; иначе говоря — in other words; заполнить — to fill; пустота — gap, emptiness; вывод — conclusion; сесть за руль — to get behind the wheel; пробка — traffic jam; ограничить — to limit; выделить полосу — to mark out a lane; обязать — to oblige; замедлять — to slow down; людный — crowded; резко — sharply; в сущности — in essence; зеркало — mirror; разбить — to break; не хватать — to be lacking; стоит — it is worth; запретив — by banning
 ? [main] What is the author's position on banning scooters?
 + A ban treats the symptom, not the transport gap. // «Не решит ту задачу, которую они решали».
-~ A ban is not the best solution to the problem. // True, but the author explains what it fails to solve.
+~ A ban would close the gap in short-distance transport. // A ban would leave the need for short trips unmet.
 - A ban is wrong: the injuries were drivers' fault. // The author accepts that injuries tripled.
 x A ban is the only responsible answer. // The author calls its consequences «неудобный вывод» and prefers to look deeper.
 ^ Запретив самокаты, город вернёт пешеходам тротуар, но не решит ту задачу, которую они решали
 ? [infer] Why does the author cite the eleven-minute average trip?
 + To show that scooters serve a practical need on short trips. // «Это не прогулка, это „последний километр“».
-~ To describe how and where people use scooters. // True, but the figure is there to prove a point about why.
+~ To show why walking can readily replace those trips. // The statistic illustrates a transport need that scooters fill.
 - To show that the trips are too short to cause accidents. // Injuries are acknowledged at the start.
 x To show that rental companies earn little. // Their income is not discussed.
 ^ Это не прогулка, это «последний километр»
 ? [vocab] What does the closing image of the mirror mean?
 + A ban hides the shortage instead of fixing it. // «Разбить зеркало можно. Только лицо от этого не изменится».
-~ Scooters reveal a problem in the city's transport. // True, but the last two sentences add what a ban would and would not do.
+~ It makes the transport shortage more visible. // Removing the reflection leaves the problem in place but harder to see.
 - Scooters make the city look ugly. // The mirror stands for what the scooters reveal, not for their appearance.
 x A ban is the only honest answer to the problem. // The image says that a ban changes nothing underneath.
 ^ Разбить зеркало можно | Только лицо от этого не изменится
 ? [infer] How does the author present the cities that regulated instead of banning?
 + Honestly: safer, though less so than a ban. // «Травм там стало меньше, хотя и не так резко, как после запрета».
-~ As having reduced injuries in their streets. // True, but the author concedes the limit of that success.
+~ As equally effective in reducing injuries. // The regulated cities improved, though less than those with bans.
 - As having cut injuries more sharply than the outright bans did. // «Не так резко» says the opposite.
 x As having failed to bring down the number of injuries. // Injuries fell there.
 ^ Травм там стало меньше, хотя и не так резко, как после запрета
 ? [cause] According to the text, why might traffic jams grow after a ban?
 + Some former scooter users would go back to their cars. // «Часть людей снова сядет за руль».
-~ Because people would still need some other way to get around. // True, but the text says which way.
+~ Drivers would switch to scooters on the remaining routes. // Former riders returning to cars would add traffic.
 - Because scooters would move onto the roads. // After a ban they are gone, not moved.
 x Because buses would be withdrawn. // Nothing is said about withdrawing buses.
 ^ Часть людей снова сядет за руль, и пробок станет больше
@@ -135,31 +135,31 @@ x Because buses would be withdrawn. // Nothing is said about withdrawing buses.
 * в основном — mainly; рыбак — fisherman; палатка — tent; вдоль — along; тянуться — to stretch; стоянка — parking lot; окрестный — surrounding; посёлок — settlement; спасение — salvation; катер — motorboat; копчёный — smoked; очистные сооружения — wastewater treatment plant; стоки — sewage; мутнеть — to grow turbid; водоросли — algae; гектар — hectare; справляться — to cope; запас прочности — margin of safety; бесконечный — infinite; десятилетие — decade; срок — date, deadline; сократить — to shorten; эколог — ecologist; обращать внимание — to draw attention; по-прежнему — still, as before; закрывшийся — that closed; десятки — dozens
 ? [main] What is the central problem the overview describes?
 + Tourism saved the local economy but is overloading the lake. // Salvation for the settlements; a plant built for five thousand serving a hundred thousand.
-~ The lake is being damaged by too many visitors. // True, but it leaves out why nobody wants the visitors gone.
+~ Tourism has protected the lake at the cost of local jobs. // Tourism provided livelihoods while increasing pressure on the lake.
 - Tourism has ruined the lake and must be stopped. // The scientists say the lake «пока справляется», and tourism is called a salvation.
 x The closure of the fish factory has polluted the lake. // The factory's closure caused unemployment, not pollution.
 ^ Для жителей окрестных посёлков туризм стал спасением | Очистные сооружения, построенные для посёлка в пять тысяч жителей, летом принимают стоки от ста тысяч
 ? [infer] What worries the ecologists about the authorities' plan?
 + More visitors before the new plant. // The road in two years; the new treatment plant only by the end of the decade.
-~ The timing of the road and the treatment plant. // True, but the text spells out the consequence.
+~ A new plant before demand justifies it. // They fear visitors will arrive before capacity increases.
 - The new road will be built along the shore. // Its route is not described.
 x The treatment plant will never be built. // It is promised by the end of the decade.
 ^ уже через два года | Новые очистные сооружения обещаны только к концу десятилетия | очищать воду будут по-прежнему старые сооружения
 ? [infer] How do the scientists assess the lake's present state?
 + Coping, but under strain. // «Пока справляется, но запас прочности не бесконечен».
-~ Worsening, at least along the southern shore. // True, but they also say it is coping for now.
+~ Recovering from an earlier collapse. // The lake is still coping under growing pressure.
 - Already beyond any hope of recovery. // «Пока справляется».
 x Healthy and unchanged. // The water is turbid and new algae cover dozens of hectares.
 ^ озеро пока справляется, но запас прочности не бесконечен
 ? [num] In summer, how many times more people does the treatment plant serve than it was built for?
 + Twenty times. // A hundred thousand against five thousand.
-~ Many times more. // True, but the figures give the number.
+~ Fifteen times. // Comparing peak use to design capacity gives a factor of twenty.
 - Five times. // Five thousand is the number the plant was built for.
 x A hundred times. // A hundred thousand is the number of people, not the ratio.
 ^ Очистные сооружения, построенные для посёлка в пять тысяч жителей, летом принимают стоки от ста тысяч
 ? [cause] Why did the local people turn to tourism?
 + The fish factory closed, leaving half the adults jobless. // The closure is given as the background to renting rooms and running boats.
-~ They needed new work. // True, but the text says why.
+~ The factory cut half its workforce and kept operating. // The closure left half the adults looking for work.
 - The regional authorities ordered them to, as part of a development plan. // No such order is mentioned.
 x Fishing in the lake was banned. // A factory closed; no ban is mentioned.
 ^ Закрывшийся рыбный завод оставил без работы половину взрослых
@@ -178,31 +178,31 @@ x Fishing in the lake was banned. // A factory closed; no ban is mentioned.
 * государственные услуги — public services; электронный — electronic; принято считать — is generally considered; справка — certificate; очередь — line; чиновник — official; измерять — to measure; статистика — statistics; опрос — survey; портал — portal; доверять — to trust; разобраться — to make sense of; способ — way, method; учреждение — office, institution; замкнутый круг — vicious circle; большинство — majority; меньшинство — minority; на практике — in practice; выход — way out; пароль — password; самостоятельность — independence; речь о другом — the point is something else; оценивать — to judge; полдня — half a day; окно — service window, counter; стоит — it is worth; между тем — meanwhile
 ? [main] What is the article's main argument?
 + A real success that does not count those it leaves out. // Success is granted in the first paragraph; the blind spot is named in the second and the last.
-~ Digital public services leave many elderly people behind. // True, but the article's point is about how success is measured.
+~ Digital services work, and the figures already reflect the cost of exclusion. // The excluded are missing from the success measures.
 - Digital public services have failed. // The author accepts the gains in speed and accuracy.
 x Lines should be brought back. // «Никто не предлагает возвращать очереди».
 ^ успех этот измеряют по тем, кто услугами пользуется | систему стоит оценивать не только по скорости, но и по тому, кого она оставляет за дверью
 ? [infer] What is the «замкнутый круг»?
 + Counters close as the majority goes online. // Counters close «потому, что все уже перешли в онлайн».
-~ The system's convenience for most makes things worse for a few. // True, but the mechanism, the closing counters, is left out.
+~ Opening more counters drives more users online. // The cycle runs through shrinking access to in-person service as online use grows.
 - Elderly people refuse to learn, so the system has to be made ever more complicated to reach them. // The text blames the disappearance of old ways, not the elderly.
 x The menu changes every year, so the statistics are wrong. // The menu is one obstacle; the circle concerns the closing counters.
 ^ окна в учреждениях закрываются именно потому, что «все уже перешли в онлайн»
 ? [infer] What is the hidden cost when a granddaughter orders a certificate for her grandmother?
 + The grandmother gives up control of her own affairs. // «Отдаёт другому свои пароли и вместе с ними — самостоятельность».
-~ The grandmother needs help with the portal. // True, but the text names what exactly is surrendered: her passwords and her independence.
+~ Her granddaughter loses access to her own account. // The less visible loss is the grandmother's independence.
 - The granddaughter may be fined for using another person's account. // No fine is mentioned.
 x The certificate is not valid. // The text says the arrangement works.
 ^ пожилой человек отдаёт другому свои пароли и вместе с ними — самостоятельность
 ? [purpose] Why does the author write «никто не предлагает возвращать очереди»?
 + To head off a likely objection. // It is followed at once by «речь о другом»: criticism does not mean wanting the old lines back.
-~ To make clear what is not being proposed. // True, but the sentence is there to protect the real proposal.
+~ To concede that a return to queues may be necessary. // The author anticipates and rejects that reading of the argument.
 - To show that lines were better after all. // The author calls the old lines half a day long.
 x To accuse officials of wanting lines. // No one is accused.
 ^ Никто не предлагает возвращать очереди
 ? [infer] Why does the author say the statistics «не видят» some people?
 + They count only those who log in. // Success is measured «по тем, кто услугами пользуется».
-~ Because some people are missing from the figures. // True, but the text explains why they are missing.
+~ They exclude people who log in through relatives. // The measure records logins. It cannot capture people who never gain access.
 - Because the statistics are deliberately falsified. // The blind spot comes from the method, not from fraud.
 x Because old people refuse to answer surveys, whether online or on paper. // A survey is exactly what found them.
 ^ Тех, кто не пользуется, статистика не видит
@@ -219,31 +219,31 @@ x Because old people refuse to answer surveys, whether online or on paper. // A 
 * кадр — frame, shot; заснеженный — snow-covered; степь — steppe; оператор — cinematographer; заслужить — to earn; награда — award; не дыша — without breathing; далёкий — remote; что угодно — anything at all; драма — drama; притча — parable; словно — as if; произносить — to utter; значительный — significant; ровно настолько — exactly so much; афиша — poster; поклонник — admirer; метод — method; возразить — to object; ранний — early; переправа — crossing; молчание — silence; финал — ending; тишина — silence; длиться — to go on, last; несправедливо — unfair; экран — screen; хотя бы ради — if only for the sake of; рама — frame (of a picture); стоит — it is worth
 ? [main] What is the critic's verdict on the film?
 + The film offers striking images without a story to sustain them. // The frame was shown, «а картину так и не принесли».
-~ The film looks better than it tells its story. // True, but the critic goes further: there is hardly a story to tell.
+~ The story holds up even where the visuals disappoint. // The critic admires the photography and faults the narrative.
 - The film has no redeeming qualities and wastes the ticket price. // «Сказать, что фильм плох, было бы несправедливо», and it is worth seeing for the first half hour.
 x The film stands out as the director's finest work. // The earlier «Переправа» is held up as better.
 ^ тебе два с половиной часа показывали очень дорогую раму, а картину так и не принесли
 ? [infer] Why does the critic bring in the earlier film «Переправа»?
 + Silence is not the flaw: he once made it work. // «Молчания было не меньше, а к финалу зритель знал о героях всё».
-~ To compare the director's earlier work with this film. // True, but the comparison has a purpose: it answers the admirers.
+~ The earlier film worked because it had more dialogue. // Silence itself was effective in the earlier film.
 - To show that the director has always made empty films. // The earlier film is praised.
 x To recommend the earlier film instead of going to the movies. // No such advice is given; the new film is still worth seeing.
 ^ Там тишина работала | Здесь она просто длится
 ? [tone] What is the tone of the remark about phrases fit to be «напечатать на афише»?
 + Ironic: the lines sound deep but are only decorative. // «Значительные ровно настолько» measures their depth as exactly poster-sized.
-~ Critical of the film's dialogue. // True, but the criticism is delivered as irony.
+~ Wry admiration for lines that carry the story. // The remark questions whether the striking phrases have any substance.
 - Admiring: the lines are memorable. // «Ровно настолько» limits the praise to nothing.
 x Neutral: it simply reports how the film was advertised in the city. // No actual poster is described.
 ^ значительные ровно настолько, чтобы их можно было напечатать на афише
 ? [ref] In «Там тишина работала», what does «там» refer to?
 + Somov's early film «Переправа». // «Если бы не его же ранняя „Переправа“… Там тишина работала».
-~ An earlier film by the same director. // True, but the text names it.
+~ The setting of Somov's new film. // «Там» takes the reader back to the earlier film «Переправа».
 - The remote station in the new film. // «Здесь» is the new film; «там» is the earlier one.
 x The big screen in the theater. // The big screen comes in the next paragraph, about this film.
 ^ если бы не его же ранняя «Переправа» | Там тишина работала
 ? [detail] What does the critic praise without reservation?
 + The camera work, especially early on. // «Оператор заслужил все свои награды»; the hall sits breathless.
-~ The way the film looks on a big screen. // True, but the critic names who deserves the credit and which part.
+~ The cinematography, especially near the end. // The critic singles out the opening sequences.
 - The dialogue, which is called worth printing on a poster. // The dialogue is mocked.
 x The acting of the lead. // The hero only looks out of the window and drinks tea.
 ^ оператор заслужил все свои награды

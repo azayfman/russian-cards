@@ -14,31 +14,31 @@
 * вовремя — on time; кран — faucet (tap); за свой счёт — at one's own expense; течь — to leak; потолок — ceiling; пятно — patch, stain; мелкий — minor; отвечать за — to be responsible for; вариант — option; либо — either, or; мастер — workman; стоимость — cost; вычитать — to deduct; плата — payment, rent; чек — receipt
 ? [purpose] Why does Anton mention the faucet he replaced himself?
 + To show they don't complain over trifles. // «Ничего у Вас не просили. Но теперь…»: the roof is a different matter.
-~ To remind the landlord of an earlier repair. // True, but the reminder serves the request that follows.
+~ To offer to handle the leak himself too. // The small repair illustrates restraint. The leak requires action from the landlord.
 - To ask for the money for the faucet back. // He stresses that they asked for nothing.
 x To show that the whole house is falling apart. // He lists only two faults and calls the first minor.
 ^ Мы поставили новый за свой счёт и ничего у Вас не просили
 ? [detail] What are the two options he proposes?
 + His workman by month's end, or theirs at his cost. // «Либо… либо…»: the tenants would take the cost off the next rent.
-~ Either the landlord arranges the repair or the tenants do. // True, but the deadline and the deduction are essential.
+~ His contractor by month end or theirs at their own expense. // They propose deducting the second option from the rent.
 - The landlord repairs the roof, or the tenants move out. // Moving out is not mentioned.
 x The tenants repair the roof themselves at their own cost, or they pay a lower rent for as long as they stay. // They cannot do it themselves; the deduction is one month's and equals the cost.
 ^ Либо Вы присылаете мастера до конца месяца, либо мы находим его сами, а стоимость работы вычитаем из платы за следующий месяц
 ? [tone] How would you describe the tone of the letter?
 + Polite but firm. // Respectful address, then «по договору» and two options with a deadline.
-~ Businesslike and to the point. // True, but the firmness under the politeness is what marks it.
+~ Polite but hesitant. // He is courteous while setting a deadline and proposing specific action.
 - Angry and threatening. // There are no threats and no insults.
 x Humble and apologetic. // He apologizes for nothing and sets a deadline.
 ^ По договору за крышу отвечает хозяин
 ? [cause] Why is he writing and not phoning?
 + The landlord does not pick up the phone. // «По телефону Вы не отвечаете».
-~ He could not reach the landlord by phone. // True, but the text says how he tried: the landlord does not answer.
+~ The landlord asked for written proof. // Anton has been unable to reach him by phone.
 - The agreement requires complaints in writing. // The agreement is cited only about the roof.
 x He does not have the landlord's phone number. // He has been calling it.
 ^ Пишу, потому что по телефону Вы не отвечаете
 ? [infer] Why is the leak urgent?
 + It is in the children's room and growing. // «В детской… и оно становится больше».
-~ The damage is getting worse with every rain. // True, but the place matters too: the children's room.
+~ The stain is spreading from the kitchen to the nursery. // The growing stain is already in the children's room.
 - The ceiling has already fallen in. // There is a wet patch, no collapse.
 x The neighbors on the floor below are already complaining. // No neighbors are mentioned.
 ^ после каждого дождя в детской на потолке появляется мокрое пятно, и оно становится больше
@@ -57,31 +57,31 @@ x The neighbors on the floor below are already complaining. // No neighbors are 
 * потолок — ceiling; вид — view; светлый — light; к сожалению — unfortunately; ближайший — nearest; оттуда — from there; двор — yard; зато — on the other hand; детский сад — kindergarten; спорить — to argue; в итоге — in the end; вести — to take (on foot); обещать — to promise; отремонтировать — to fix up, repair
 ? [infer] Which apartment did they take, and what decided it?
 + The third: it made the morning trips easy. // «С марта живём на первом этаже»; the deciding question was who takes the daughter each morning.
-~ The third, on the first floor, which his wife preferred. // True, but the question also asks what decided it.
+~ The third for its easy evening trip home. // The decision turns on getting everyone out in the morning.
 - The second, because it was new, cheap and close to the husband's work. // That was the husband's wish, and it lost.
 x The first, for its view of the river. // It was too expensive.
 ^ С марта живём на первом этаже | кто будет каждое утро вести дочку в сад
 ? [cause] Why was the second apartment rejected?
 + It was too far from the metro for a family with no car. // Forty minutes by bus, «а машины у нас нет».
-~ It was badly placed. // True, but the text explains why that mattered to them.
+~ It was near the metro but too far from school. // The difficulty is getting to the metro without a car.
 - It was too expensive. // It was «недорогая».
 x It was dark and old. // It was new and light.
 ^ до ближайшей станции метро оттуда сорок минут на автобусе, а машины у нас нет
 ? [infer] Who most probably takes the daughter to kindergarten now?
 + The wife, whose work is ten minutes' walk away. // Her wish won, and her workplace and the kindergarten are both close.
-~ One of the parents, on foot, since there is no car. // True, but the details point to which.
+~ The husband on his ten-minute walk to work. // The short walk to work belongs to his wife.
 - The husband, by car. // They have no car.
 x A grandmother who lives in the house right next door. // No grandmother is mentioned.
 ^ до работы жены десять минут пешком, а детский сад — в соседнем доме
 ? [tone] What does the last sentence add?
 + A good-humored admission of defeat. // «Кухню обещаю отремонтировать к лету»: the loser of the argument takes on the kitchen.
-~ A plan for the future. // True, but it also shows how the argument ended.
+~ Reluctant acceptance with lingering resentment. // His admission is playful in tone.
 - A complaint that he was forced to move there. // The promise is given willingly.
 x A boast about the new kitchen. // The kitchen is old and still to be done.
 ^ Кухню обещаю отремонтировать к лету
 ? [detail] What was wrong with the first apartment?
 + The rent would leave too little for food. // Its ceilings and view are praised.
-~ The couple had a financial concern about it. // True, and the text says what: it would have left too little for food.
+~ Food costs were low but the deposit was too high. // The recurring rent threatened the food budget.
 - The windows offered no view at all. // It looked onto the river.
 x The apartment was on the first floor. // That was the third.
 ^ стоила она столько, что на еду оставалось бы совсем мало

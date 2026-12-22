@@ -6,32 +6,32 @@
 = An exercise of the Airborne Troops has ended in the Pskov Region. As the press service of the Airborne Troops reported, about a thousand service members and fifteen military transport planes took part. The main episode of the exercise was a night landing: about six hundred paratroopers and heavy equipment were dropped by parachute onto unfamiliar ground forty kilometers from the airfield. The units' task was to seize a notional bridge within three hours and hold it until the main forces arrived. A second drop, planned for the morning, had to be canceled because of strong wind: near the ground it exceeded twelve meters per second, and it is dangerous to jump in such wind. For the first time in such an exercise, reconnaissance drones were used: they sent commanders live images of the ground. According to the command, the exercise went off without injuries, and the units' performance was rated a success. The next stage will be held in the summer in the Ryazan Region. Residents of the surrounding villages were warned in advance that there might be engine noise and firing of blank rounds at night.
 * воздушно-десантных войск — of the Airborne Troops; ВДВ — the Airborne Troops; военнослужащий — service member; военно-транспортный — military transport (adj.); эпизод — episode; высадка — landing; десантник — paratrooper; техника — (military) equipment, vehicles; сброшены — dropped; местность — ground, terrain; аэродром — airfield; подразделение — unit; условный — notional, for the exercise; удерживать — to hold; до подхода — until the arrival; основные силы — the main forces; запланированную — planned; превышать — to exceed; командование — the command; травма — injury; окрестный — surrounding; двигатель — engine; холостые патроны — blank rounds; беспилотник-разведчик — reconnaissance drone; в реальном времени — live, in real time; изображение — image; этап — stage
 ? [main] What is the report mainly about?
-+ An airborne exercise with a night drop. // The night landing was «главным эпизодом учений».
-~ A landing that had to be canceled. // True of the morning drop, but the report covers the whole exercise.
++ An airborne exercise built around a nighttime landing. // The night landing was «главным эпизодом учений».
+~ An exercise with a canceled night drop. // The night drop went ahead. The cancellation affected a later drop.
 - A real attack driven back by paratroopers. // It was an exercise: the task and the enemy were notional.
 x The opening of a new airfield in the Pskov Region. // No new airfield is mentioned.
 ^ завершились учения воздушно-десантных войск | Главным эпизодом учений стала ночная высадка
 ? [detail] What were the units supposed to do after landing?
-+ Seize a bridge and hold it. // «За три часа захватить условный мост и удерживать его».
-~ Seize a bridge. // True, but they also had to hold it until the main forces came.
++ Capture the bridge and hold it against attack. // «За три часа захватить условный мост и удерживать его».
+~ Take a bridge and move on. // The order included holding the crossing.
 - Walk forty kilometers back to the airfield. // Forty kilometers is how far from the airfield they were dropped.
 x Help residents of nearby villages. // The villagers were only warned about the noise.
 ^ Задачей подразделений было за три часа захватить условный мост и удерживать его до подхода основных сил
 ? [cause] Why was the second drop canceled?
 + The wind was too strong. // Over twelve meters per second near the ground.
-~ The weather was bad in the morning. // True, but the report names the problem: the wind.
+~ The wind was too weak. // Excessive wind made the drop unsafe.
 - A paratrooper was injured at night. // The exercise went «без травм».
 x The planes were needed elsewhere. // The planes are not given as the reason.
 ^ Вторую высадку, запланированную на утро, пришлось отменить из-за сильного ветра
 ? [num] How many paratroopers took part in the night drop?
 + About six hundred. // «Около шестисот десантников».
-~ More than half of those in the exercise. // True, but the number is given.
+~ About seven hundred. // The figure for the night landing is roughly six hundred.
 - About a thousand. // That is the whole exercise.
 x Fifteen. // Fifteen is the number of planes.
 ^ около шестисот десантников и тяжёлая техника были сброшены на парашютах
 ? [detail] What were the residents of nearby villages told?
 + To expect noise and blank fire. // «Ночью возможен шум двигателей и стрельба холостыми патронами».
-~ That an exercise was taking place. // True, but they were told what to expect.
+~ To expect noise from live fire. // The warning specified blank ammunition.
 - To stay at home during the night drop. // They were warned about noise, not told to stay in.
 x That the bridge would be closed to cars. // The bridge was part of the exercise scenario.
 ^ ночью возможен шум двигателей и стрельба холостыми патронами
@@ -42,25 +42,25 @@ x That the bridge would be closed to cars. // The bridge was part of the exercis
 * заседание — meeting, session; межправительственный — intergovernmental; объём — volume; груз — freight, cargo; путь — track; загруженный — busy; участок — section; пограничный — border (adj.); модернизация — modernization; уголь — coal; медь — copper; соглашение — agreement; подготовка — training; железнодорожник — railroad worker; полутора — one and a half (hours); рейс — flight; авиакомпания — airline; спрос — demand
 ? [main] What did the commission mainly agree on?
 + Nearly doubling rail freight in five years. // «Почти вдвое увеличить объём грузов».
-~ Building a second track on the busiest section of the line. // True, but that is how the goal is to be met.
+~ Nearly doubling rail freight over ten years. // The agreed period is five years.
 - Opening direct flights to western Mongolia. // That was proposed; there is no decision yet.
 x Abolishing border checks for trains. // The stops are to be shortened, not abolished.
 ^ Стороны договорились за пять лет почти вдвое увеличить объём грузов
 ? [num] How long should trains stand at the border after the modernization?
 + About an hour and a half. // «Должно сократиться до полутора».
-~ Less than now. // True, but the time is given.
+~ An hour and a quarter. // The projected wait is ninety minutes.
 - About six hours. // That is the wait now.
 x Five years. // Five years is the period for doubling freight.
 ^ а после модернизации это время должно сократиться до полутора
 ? [detail] What happened to the number of Russian tourists in Mongolia last year?
 + Up by a third. // «На треть больше, чем годом ранее».
-~ It grew. // True, but the report gives the size.
+~ Up to a third of last year's total. // An increase by a third puts the new total above last year's.
 - It doubled. // Doubling is the freight plan.
 x It fell by a third. // It rose.
 ^ около ста тысяч российских туристов, и это на треть больше, чем годом ранее
 ? [infer] Why is there no decision on the new flights?
-+ Demand is unclear. // Airlines say demand «ещё нужно изучить».
-~ The question is still open. // True, but the report says why.
++ The airlines still need to estimate passenger demand. // Airlines say demand «ещё нужно изучить».
+~ The season is too short. // The uncertainty is how many passengers would use the flights.
 - Mongolia does not want them. // Mongolia proposed them.
 x The airports are being rebuilt. // No rebuilding is mentioned.
 ^ российские авиакомпании говорят, что спрос на такие рейсы ещё нужно изучить
@@ -84,32 +84,32 @@ x The airports are being rebuilt. // No rebuilding is mentioned.
 = "Do not go out on the ice after the middle of March. And if you have gone out, watch the wind and stay closer to the shore. And be sure to take a charged phone in a waterproof bag."
 * залив — bay; оторвать — to tear away; льдина — ice floe; дуть — to blow; унести — to carry away; вертолёт — helicopter; рейс — trip, run; снять — to take off; переохлаждение — hypothermia; угрожать — to threaten; предупреждать — to warn; знак — sign; следить за — to watch; держаться ближе к — to stay closer to; заряженный — charged; непромокаемый — waterproof; пакет — bag
 ? [main] What is the interview mainly about?
-+ A rescue and its lessons. // The rescue first, then «каждую весну одно и то же» and advice.
-~ A helicopter that made six trips. // True, but that is a detail of the rescue.
++ What fishermen can learn from a recent rescue. // The rescue first, then «каждую весну одно и то же» and advice.
+~ Errors by the rescuers. // The speaker draws lessons for fishermen who might need rescuing.
 - Two fishermen who died of cold. // Two were taken to the hospital, and their lives are not in danger.
 x A new ban on fishing in the bay. // He gives advice; no ban is announced.
 ^ Каждую весну одно и то же
 ? [cause] Why did the floe drift so far?
-+ An offshore wind. // «Ветер дул с берега».
-~ The ice was thin. // True of the season, but the floe moved because of the wind.
++ The wind blew from the shore out to sea. // «Ветер дул с берега».
+~ A wind blowing toward land. // The wind carried it away from shore.
 - A current took it out overnight. // It broke off around noon, and the wind moved it.
 x The helicopter came too late. // It took off twenty minutes after the call.
 ^ Ветер дул с берега, и за час льдину унесло почти на километр
 ? [detail] What happened to the two men taken to the hospital?
-+ They are not in danger. // «Их жизни ничего не угрожает».
-~ They were treated for the cold. // True, but he also says their lives are safe.
++ The danger to their lives has passed. // «Их жизни ничего не угрожает».
+~ Their lives are still at risk. // The speaker says their lives are out of danger.
 - They are in a serious condition. // «Их жизни ничего не угрожает».
 x They were the last to be taken off. // That is not said of them.
 ^ Двоих с переохлаждением увезли в больницу, но их жизни ничего не угрожает
 ? [infer] What does he see as the main reason such cases repeat?
 + People think it cannot happen to them. // «Люди считают, что с ними ничего не случится».
-~ It happens every spring. // True, but that is the fact, not the reason.
+~ People assume rescuers will reach them immediately. // The assumption comes earlier. They discount the chance of getting into trouble.
 - The rescuers do not warn people. // They warn, put up signs and drive along the shore.
 x There are too few helicopters. // The helicopter came quickly.
 ^ Но люди считают, что с ними ничего не случится
 ? [detail] What does he tell fishermen to take with them?
 + A charged phone in a waterproof bag. // «Заряженный телефон в непромокаемом пакете».
-~ A phone. // True, but he is more specific.
+~ A waterproof phone with a spare battery. // The advice concerns a charged phone inside a waterproof bag.
 - A radio to call the rescue service with. // He names a phone.
 x A paper map of the bay and its currents. // No map is mentioned.
 ^ обязательно брать заряженный телефон в непромокаемом пакете
@@ -119,26 +119,26 @@ x A paper map of the bay and its currents. // No map is mentioned.
 = Gasoline prices in the Krasnodar Territory have risen by almost eight percent in a month: three times the national average. A liter of ninety-five octane already costs more than seventy rubles at some gas stations. The regional office of the Federal Antimonopoly Service has opened an inquiry. As the agency explained, it must first find out whether the price rise is connected with repairs at a large oil refinery, which stopped producing gasoline for a month, or with an agreement among sellers. The refinery itself promises to resume gasoline production by the end of next week. Owners of small gas stations say that they themselves buy fuel at higher prices and are working with almost no profit. Drivers, however, are sure that it is not just the repairs: according to them, prices at all the gas stations along the highway went up on the same day and by the same amount. According to analysts, the price rise has already begun to spread to the neighboring regions, Adygea and the Rostov Region. The results of the inquiry are promised in two weeks. If collusion is confirmed, the companies face large fines.
 * бензин — gasoline; заправка — gas station; девяносто пятый — ninety-five octane (gasoline); антимонопольный — antimonopoly, antitrust; проверка — inquiry, check; ведомство — agency; выяснить — to find out; нефтеперерабатывающем заводе — (at an) oil refinery; выпуск — production; договорённость — agreement; топливо — fuel; прибыль — profit; трасса — highway; сумма — amount; сговор — collusion; возобновить — to resume; распространяться — to spread; подтвердиться — to be confirmed; грозить — to face, threaten; штраф — fine
 ? [main] What is the report about?
-+ A check into rising gas prices. // The antitrust service «начало проверку» of an unusual rise.
-~ The price of a liter of gas in the region. // True, but that is one figure.
++ An investigation into a sudden increase in fuel prices. // The antitrust service «начало проверку» of an unusual rise.
+~ The results of a gas price inquiry. // The service is still examining competing explanations.
 - A fine imposed on gas stations for collusion. // No fine yet: only «если сговор подтвердится».
 x A shortage of gas at stations along the highway. // Prices are up; no shortage is mentioned.
 ^ Региональное управление Федеральной антимонопольной службы начало проверку
 ? [num] How does the rise in the region compare with the national average?
 + It is three times higher. // «В три раза больше, чем в среднем по стране».
-~ It is higher. // True, but the ratio is given.
+~ Twice the national rate. // The regional increase was three times the national figure.
 - It is eight percent higher. // Eight percent is the region's own rise.
 x It is the same as in other regions. // It is three times the average.
 ^ это в три раза больше, чем в среднем по стране
 ? [detail] What two possible causes is the service checking?
 + A refinery closure for repairs or collusion among sellers. // Repairs at the refinery «или… договорённость между продавцами».
-~ A shutdown at the refinery and repairs to its equipment. // True, but that is one of the two.
+~ A refinery shutdown or a new fuel tax. // A shutdown is under consideration alongside coordinated pricing by sellers.
 - Higher fuel taxes and the rising cost of transportation. // Neither is mentioned.
 x A drop in demand and fewer drivers using the highway. // Demand is not discussed.
 ^ связан ли рост цен с ремонтом на крупном нефтеперерабатывающем заводе | или с договорённостью между продавцами
 ? [infer] Why do drivers suspect collusion?
 + Prices rose by the same amount on the same day. // All along the highway at once, by one sum.
-~ Prices rose sharply at stations along the highway. // True, but their suspicion rests on how they rose.
+~ Stations raised prices by different amounts on the same morning. // Both the date and the size of the increase coincided.
 - The smaller stations told them about an agreement. // The small stations say they barely make a profit.
 x The refinery continued producing fuel throughout the month. // It stopped production for a month.
 ^ цены на всех заправках вдоль трассы поднялись в один и тот же день и на одну и ту же сумму
@@ -149,31 +149,31 @@ x The refinery continued producing fuel throughout the month. // It stopped prod
 * штаб — headquarters; ликвидация чрезвычайной ситуации — emergency response; прогноз — forecast; выйти — to come out (of the banks); покинуть — to leave; пункт временного размещения — temporary accommodation center; Дворец спорта — the Sports Palace; зарядка — charger; запас — supply; питьевой — drinking (adj.); сутки — a day and night; отключить — to turn off; домашние животные — pets; посторонний — someone else's; единая служба спасения — the unified rescue service; МЧС — the Emergencies Ministry; волонтёр — volunteer; следить за — to follow
 ? [purpose] What is the purpose of the announcement?
 + To evacuate three streets before the water comes. // «Необходимо до шестнадцати часов покинуть дома».
-~ To report that the river is rising. // True, but the point is the order to leave.
+~ An evacuation of three streets after water entered the homes. // The order is preventive and precedes the expected flooding.
 - To report that the streets are flooded. // The water «может выйти» on the streets by evening.
 x To invite people to a sports event. // The Sports Palace is the shelter.
 ^ Жителям улиц Береговой, Луговой и Садовой необходимо до шестнадцати часов покинуть дома
 ? [detail] By what time must residents leave?
 + By 4 p.m. // «До шестнадцати часов».
-~ Before evening. // True, but the hour is given.
+~ By 6 p.m. // The deadline is four in the afternoon.
 - By ten in the morning. // The buses start at ten.
 x By the next day. // They must leave today.
 ^ необходимо до шестнадцати часов покинуть дома
 ? [detail] Where will the buses take people?
 + To the Sports Palace. // «В пункт временного размещения во Дворце спорта».
-~ To a safe place in town. // True, but the announcement names it.
+~ To a sports field near the school. // The named destination is the Sports Palace.
 - To School No. 4. // The buses wait at the school; they go to the Sports Palace.
 x To another town. // They stay in the city.
 ^ Они отвезут всех желающих в пункт временного размещения во Дворце спорта
 ? [detail] What should people do before leaving home?
 + Turn off the gas, switch off the power and close the windows. // «Отключите газ и электричество и закройте окна».
-~ Prepare the house for their absence, then leave the area. // True, but the steps are named.
+~ Close the windows and gas supply but leave the power on. // The electricity must be switched off too.
 - Shut the windows, turn off the gas and lock the pets inside. // Pets may be taken along.
 x Switch off the power, close the windows and leave documents at home. // Documents are on the list to take.
 ^ Перед уходом отключите газ и электричество и закройте окна
 ? [infer] Who is told to call one-one-two?
 + Those who cannot leave home alone. // «Без посторонней помощи».
-~ Anyone who needs help. // True, but the announcement narrows it.
+~ People who have already left without transport. // The number is for residents who need help getting out.
 - Anyone who wants a bus to the shelter. // The buses wait at two places; no call is needed.
 x Pet owners. // Pets can simply be taken along.
 ^ Если вы не можете выйти из дома без посторонней помощи, позвоните по телефону единой службы спасения сто двенадцать
@@ -184,25 +184,25 @@ x Pet owners. // Pets can simply be taken along.
 * эпидемический порог — epidemic threshold; грипп — flu; ОРВИ — acute respiratory viral infections; Роспотребнадзор — the consumer health watchdog; обратиться за помощью — to seek help; карантин — quarantine; онлайн-формат — online format; режим — routine, regime; масочный режим — mask requirement; посещение — visit; стационар — hospital ward (inpatient care); преобладать — to predominate; переносить — to bear, endure; прививка — shot, vaccination; пик — peak; заболеваемость — sickness rate; ведомство — agency; работодатель — employer; признак — sign; удалённая работа — remote work
 ? [main] What is the report mainly about?
 + The flu epidemic and the response. // The threshold is passed; schools, clinics and hospitals take measures.
-~ School quarantine in Nizhny Novgorod. // True, but that is one of the measures.
+~ The end of restrictions after a flu outbreak. // The measures are being introduced in response to the epidemic.
 - A new type of flu found in the city. // Type A «преобладает» this season; nothing new is found.
 x Kindergartens closed because of the flu. // They work «в обычном режиме».
 ^ превышен эпидемический порог по гриппу и ОРВИ
 ? [detail] What changes for schoolchildren?
 + Classes go online for a week. // «Занятия переносят в онлайн-формат», for seven days.
-~ They will stay home from Monday. // True, but they still have classes, online.
+~ Online lessons begin in a week. // One week describes the duration of remote lessons.
 - Their temperature will be taken each morning. // That is in the kindergartens.
 x They must get a flu shot. // Shots are recommended, not required.
 ^ с понедельника в школах города вводится карантин на семь дней: занятия переносят в онлайн-формат
 ? [detail] What is banned in hospitals for now?
 + Visits to patients. // «Посещения пациентов в стационарах временно запрещены».
-~ Things that could spread the flu. // True, but the report names it.
+~ Visits by children alone. // The announcement applies to visitors generally.
 - Entering without a shot. // Masks are required; shots are not checked.
 x Treating flu patients. // Nothing of the kind.
 ^ посещения пациентов в стационарах временно запрещены
 ? [infer] What does the remark about the shot suggest?
 + A shot now could still help. // It takes two weeks, and the peak is at the end of the month.
-~ Shots take time to work. // True, but the point is that it is not too late.
+~ A shot now would give immediate protection. // There may still be a benefit. Immediate protection is a stronger claim.
 - It is too late for a shot this season. // «Ещё не поздно».
 x Shots work at once. // About two weeks.
 ^ Сделать прививку ещё не поздно | Пик заболеваемости ожидается в конце месяца

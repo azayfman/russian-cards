@@ -16,31 +16,31 @@
 * волноваться — to worry; поправиться — to put on weight; строгий — strict; справедливый — fair; учения — exercise; снаряжение — gear, equipment; ночевать — to spend the night; носки — socks; пара — pair; крем — cream; заметить — to notice; подъезд — entrance (of an apartment block); рота — company; видеться — to see each other; приказ — order; считать — to count; пришли — send (from прислать); пожалуйста — please
 ? [infer] What do the details reveal that Sasha does not say outright?
 + His service is harder than his cheerful opening admits. // Sore feet, a night in the forest, a request for warm socks and hand cream.
-~ He needs socks and hand cream from home. // True, but the requests also hint at his conditions.
+~ He expected the training to be harder than it proved. // The details undercut his upbeat version of how easy it is.
 - He was injured during the exercise. // His feet were sore from the march; no injury is mentioned.
 x He has fallen seriously ill. // Nothing points to illness.
 ^ Ноги уже почти не болят | Пришли, пожалуйста, тёплые носки
 ? [infer] Why does he ask about his grandmother?
 + His mother's silence about her worries him. // «Ничего не сказала, а я заметил».
-~ He noticed that the last letter said nothing about her. // True, but it leaves out why that matters: he suspects something is wrong.
+~ His mother's news of a decline worried him. // It is the absence of news that bothers him.
 - His mother wrote that she was ill. // His mother wrote nothing about her; that is the point.
 x He wants her to send the socks. // The request goes to his mother.
 ^ ты в прошлом письме о ней ничего не сказала, а я заметил
 ? [tone] What does «Я считаю» add at the end?
 + It shows how much he misses home. // After a letter meant to reassure, he admits he knows the exact number of days.
-~ It tells her he knows the exact number of days. // True, but the point is what that shows: how much he wants to go home.
+~ He is eager to begin the next exercise. // He is counting down the time away from home.
 - He wants his mother to count the days too. // He says only that he is counting.
 x He doubts the number is right. // He states it exactly.
 ^ До приказа сто двенадцать дней
 ? [detail] What did the exercise involve?
 + A long march and a night in the forest. // Both in one sentence.
-~ A twenty-kilometer march with full gear. // True, but it leaves out the night in the forest.
+~ A long march after a night in the barracks. // The night was spent in the forest.
 - Twenty days of marching through the forest. // Twenty is the number of kilometers.
 x A river crossing under fire, at night and without boats or bridges. // Nothing of the kind is mentioned.
 ^ Мы шли с полным снаряжением двадцать километров и ночевали в лесу
 ? [ref] Who is Vitya?
 + A neighbor from home. // «Витя из нашего подъезда»: they lived in the same building.
-~ A soldier Sasha sees now and then. // True, but it misses who he is: someone from Sasha's own building at home.
+~ A neighbor of his grandmother's. // «Из нашего подъезда» places Vitya in Sasha's own building.
 - A friend from home who serves in Sasha's company. // He serves in the next company, «в соседней роте».
 x Sasha's sergeant. // The sergeant is «у нас»; Vitya is in another company.
 ^ Витя из нашего подъезда служит в соседней роте
@@ -57,31 +57,31 @@ x Sasha's sergeant. // The sergeant is «у нас»; Vitya is in another compan
 * завершиться — to end; военнослужащий — serviceman; единица техники — piece of equipment; сценарий — scenario; высадиться — to land; захватить — to seize; продвижение — advance; срок — deadline; шторм — storm; высадка десанта — amphibious landing; заменить — to replace; удар — strike; суша — land; министр обороны — defense minister; связь — communications; сухопутные войска — ground forces; требовать внимания — to require attention; выражаться — to express oneself; резче — more sharply; задержка — delay; отметив — noting; войска — troops; на сутки — by a day
 ? [main] What picture of the exercise does the report give?
 + A success that exposed a weakness in communications. // Success, «однако», then the experts' sharper view.
-~ An exercise whose first task was done a day early. // True, but that is one detail; the report goes on to the trouble with the second task.
+~ A success that left the communications problem resolved. // The exercise revealed a weakness that still needs attention.
 - A failure that the ministry is hiding. // The minister himself mentions the communications problem.
 x A complete success with no problems. // The second task ran into difficulties.
 ^ Министр обороны оценил учения как успешные, отметив, однако | Независимые эксперты выражаются резче
 ? [cause] What do the experts blame for the delay?
 + Poor communications. // «Именно плохая связь, а не шторм».
-~ Something other than the storm. // True, but vaguer: they name the cause.
+~ A breakdown in transport. // The experts point to communication between units.
 - The storm and poor communications equally. // They say communications, «а не шторм», was the main cause.
 x The strength of the "enemy" on the first day. // The first task was done a day early; no one blames the "enemy".
 ^ именно плохая связь, а не шторм, была главной причиной задержки
 ? [infer] How should the minister's words «требует внимания» be read?
 + As polite words for a real problem. // He attaches it to praise with «однако»; the experts call the same thing the main cause.
-~ As a note that communications could be better. // True, but in an official's mouth it concedes more than it says.
+~ A warning that the exercise will be repeated. // The minister identifies a shortcoming without announcing a rerun.
 - As high praise for the signals troops. // «Однако» marks it as a reservation.
 x As a denial of any problem. // He raises the matter himself.
 ^ связь между флотом и сухопутными войсками «требует внимания»
 ? [seq] How did the two tasks go?
 + The first finished early but the second ran into trouble. // First ahead of schedule; second with a land strike instead of a landing.
-~ The advance was stopped a day ahead of schedule. // True, but that is only the first task.
+~ The first ran late and the second finished early. // It was the second task that ran into difficulty.
 - Both tasks were completed a day ahead of schedule. // Only the first was.
 x Neither task was finished by the end of the exercise. // The first was completed early; the second is called delayed, not failed.
 ^ Первую задачу выполнили на сутки раньше срока | Со второй возникли трудности
 ? [detail] Why did the ships not land troops?
 + A storm kept them from the shore. // «Из-за шторма корабли не смогли подойти к берегу».
-~ The landing was replaced by a strike. // True, but that is what was done instead; the question asks why.
+~ A storm delayed the landing until evening. // Bad weather prevented the landing altogether.
 - The "enemy" sank them. // No ships were lost.
 x There were no ships in the exercise. // Ships took part and could not approach.
 ^ из-за шторма корабли не смогли подойти к берегу

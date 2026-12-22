@@ -2,16 +2,16 @@
 = The waiter said: "Don't order the fish today; you had better take the meat."
 ? What does the waiter's advice imply?
 + In his view the fish is not good today and the meat is the safer choice.
-~ He recommends the meat.
+~ The fish is a poor choice today because the price went up.
 - The restaurant has run out of fish.
 x The meat is not worth ordering today, and the fish is the only dish to have.
-! He tells them not to order the fish, so it is on the menu; he simply warns against it. «Лучше» sets the meat above it. "He recommends the meat" is true but misses the warning.
+! «Лучше» recommends the meat over the fish. The waiter warns them about today's fish without mentioning a change in price.
 
 [cause] Марина начала готовить ужин в пять часов, но приготовила его только в восемь: в шесть позвонила подруга, и они говорили полтора часа.
 = Marina began cooking dinner at five o'clock but had it ready only at eight: at six a friend called, and they talked for an hour and a half.
 ? Why was dinner ready so late?
 + A friend's phone call took an hour and a half out of the cooking.
-~ Marina was interrupted while she cooked.
+~ The call kept Marina from cooking for half an hour.
 - Marina only began cooking at eight.
 x The friend came over and they cooked together.
 ! «Начала готовить в пять» is the start, «приготовила в восемь» is the result; the colon gives the cause. «Позвонила» is a phone call, not a visit.
@@ -20,16 +20,16 @@ x The friend came over and they cooked together.
 = We ordered two pizzas and three glasses of juice. A pizza costs four hundred rubles and a juice one hundred. Anton paid half.
 ? How much did Anton pay?
 + 550 rubles.
-~ Half of the bill.
-- About 500 rubles.
+~ 600 rubles.
+- 500 rubles.
 x 1,100 rubles.
-! Two pizzas are 800, three juices 300, so the bill is 1,100 and half of it is 550. "Half of the bill" is true but the figures are all there.
+! Two pizzas cost 800 and three juices cost 300. That makes 1,100 to split evenly, or 550 rubles each.
 
 [seq] Сначала закуска, потом первое — горячий суп, на второе рыба или мясо, и только потом десерт и чай.
 = First the appetizer, then the first course, a hot soup; for the main course fish or meat, and only then dessert and tea.
 ? When does the soup come?
 + After the appetizer and before the fish or meat.
-~ Before dessert.
+~ With the appetizer, before the main dish.
 - Before anything else at the start of the meal.
 x Together with the tea.
 ! The order is закуска, первое (суп), второе, десерт. The soup is called «первое» but the appetizer comes ahead of it.
@@ -38,7 +38,7 @@ x Together with the tea.
 = I didn't buy the cheese: in the grocery store it cost too much, and I had no time to get to the market.
 ? Why does the speaker have no cheese?
 + The store's price was too high and he had no time to go to the market.
-~ He did not want to pay what the store was asking.
+~ The store was expensive and the market had closed for the day.
 - The market had already sold out of cheese by the time he finally got there.
 x He left the cheese behind in the store.
 ! Two reasons follow the colon, one for each place. "He did not want to pay" gives only the first of them.
@@ -47,7 +47,7 @@ x He left the cheese behind in the store.
 = "The soup is cold, the meat is salty, and the bill is three thousand! An excellent restaurant, thanks for the advice!"
 ? What is the speaker's attitude?
 + Sarcastic: he blames the person who recommended the place.
-~ Disappointed: he had a bad experience at the restaurant.
+~ Sarcastic about the service but grateful for the tip.
 - Grateful: he appreciates the recommendation despite a few faults.
 x Satisfied: he feels the meal was worth the price.
 ! After three complaints, «отличный ресторан» and «спасибо за совет» can only be irony aimed at whoever gave the advice.
@@ -56,16 +56,16 @@ x Satisfied: he feels the meal was worth the price.
 = Grandmother put too much salt in the soup, and it could not be eaten.
 ? What does «нельзя» mean here?
 + The soup was impossible to eat.
-~ The soup did not taste good at all.
+~ Eating the soup was forbidden for health reasons.
 - Grandmother would not let anyone eat the soup.
 x The soup needed more salt.
-! «Нельзя» can mean "forbidden" or "impossible". The cause given, too much salt, makes it "impossible". "Did not taste good" is true but weaker than what is said.
+! «Нельзя» can express a ban or an impossibility. The excess salt made this soup inedible.
 
 [ref] Мама дала Лене список и деньги и сказала: «Купи всё, что здесь написано, а если в магазине не будет масла, возьми его на рынке».
 = Mom gave Lena a list and money and said: "Buy everything that is written here, and if there is no butter in the store, get it at the market."
 ? What is Lena to get at the market?
 + The butter, if the store has none.
-~ Something from the shopping list, perhaps.
+~ Butter if the store charges too much.
 - Everything that is written on the list.
 x The money.
 ! «Его» points back to «масла» in the same sentence. The market is only the fallback for that one item; everything else comes from the store.
@@ -74,7 +74,7 @@ x The money.
 = In Russia people usually have lunch at one or two o'clock. Lunch is not a sandwich and tea but soup, a main course and often dessert. Dinner is eaten at home, with the whole family, at about seven.
 ? What is this text about?
 + When and how Russians usually have their main meals.
-~ What a Russian lunch consists of.
+~ How Russian mealtimes vary by region.
 - Why Russians eat more at midday than they do in the evening.
 x How to cook a Russian lunch.
 ! It gives times and habits for both lunch and dinner. The make-up of lunch is one sentence of three. No reasons are given, so "why" goes beyond the text.
@@ -83,7 +83,7 @@ x How to cook a Russian lunch.
 = "How much do I owe?" "Four hundred and twenty." "Here is five hundred." "Do you have twenty rubles?"
 ? Why does the cashier ask for twenty rubles?
 + To hand back an even hundred instead of eighty in change.
-~ To make giving change easier.
+~ To give back eighty in change instead of sixty.
 - Because five hundred rubles is not enough.
 x Because the price has gone up by twenty rubles.
 ! With 500 the change is 80; with 520 it is exactly 100. Five hundred is more than enough.
@@ -92,7 +92,7 @@ x Because the price has gone up by twenty rubles.
 = Ira finished translating the article on Thursday; the story she began translating on Friday and has not finished yet.
 ? Where do Ira's two translations stand?
 + The article is done; the story is still in progress.
-~ She has finished one of the two.
+~ The story is finished and the article is still being translated.
 - Both were finished by Friday.
 x She has not begun the story yet, and the article is half done.
 ! «Закончила» goes with the article. For the story: «начала» and «ещё не закончила».
@@ -101,7 +101,7 @@ x She has not begun the story yet, and the article is half done.
 = Mom writes: "Sasha, I will be late. The soup is on the stove, just heat it up. There is no bread, so buy some; the money is on the table. And don't eat ice cream before dinner!"
 ? What is the note mainly for?
 + To tell Sasha to heat up soup and buy bread for his dinner.
-~ To tell Sasha that his mother will be late.
+~ To have Sasha warm up the soup and make bread for dinner.
 - To ask Sasha to cook soup for dinner.
 x To let Sasha have ice cream instead of dinner while his parents are out.
 ! Her being late is the reason for the note; the instructions are its purpose. The soup is already made: «только разогрей».
@@ -110,7 +110,7 @@ x To let Sasha have ice cream instead of dinner while his parents are out.
 = A kilogram of apples costs a hundred rubles. Anna bought a kilogram and a half and gave the seller two hundred rubles.
 ? How much change should Anna get?
 + Fifty rubles.
-~ Less than a hundred rubles.
+~ Seventy-five rubles.
 - A hundred rubles.
 x Nothing.
 ! A kilogram and a half costs a hundred and fifty; two hundred less that is fifty.
@@ -119,7 +119,7 @@ x Nothing.
 = "Tea or coffee for you?" "It's all the same to me." "Then tea: we have run out of coffee."
 ? What do we learn from the waiter's last words?
 + The guest gets tea because the coffee has run out.
-~ The guest will get something to drink.
+~ He substituted tea because the guest changed his mind.
 - The guest placed an order for coffee.
 x There is neither tea nor coffee left today.
 ! «Тогда чай» gives the choice and «кофе у нас закончился» the reason: the question was a formality.
@@ -128,16 +128,16 @@ x There is neither tea nor coffee left today.
 = Grandmother does not eat in restaurants, and not because it is expensive there. She says that it tastes better at home.
 ? Why does Grandmother avoid restaurants?
 + She thinks home cooking tastes better.
-~ She prefers eating at home.
+~ She prefers cooking at home because it saves money.
 - Restaurants cost too much for a pensioner.
 x She cannot walk as far as the restaurants.
 ! «Не потому, что там дорого» removes the money reason; her own reason follows.
 
 [infer] В магазине «Продукты» свежий хлеб привозят в семь утра и в четыре часа дня. К вечеру его уже нет.
 = At the Produkty store fresh bread is delivered at seven in the morning and at four in the afternoon. By evening there is none left.
-? Someone finishes work at three. When should he go for fresh bread?
+? Which time gives someone finishing at three the best chance of getting a freshly delivered loaf?
 + Soon after four.
-~ In the afternoon, not in the evening.
+~ Just before four.
 - At seven in the evening.
 x At any time he likes: there is always fresh bread there.
 ! The afternoon delivery is at four, and «к вечеру его уже нет».
@@ -146,7 +146,7 @@ x At any time he likes: there is always fresh bread there.
 = First the vegetables have to be washed, then cut up, and only after that are salt and oil added.
 ? What goes into the dish once the vegetables have been cut?
 + Salt and oil.
-~ Salt is added.
+~ Oil alone.
 - Water and salt.
 x Nothing else is added.
 ! «Только после этого добавить соль и масло» comes after both washing and cutting.
@@ -155,26 +155,26 @@ x Nothing else is added.
 = "How do you like my cake?" "Very… interesting. What is in it?" "Salt instead of sugar, it seems."
 ? What does «очень… интересный» really mean here?
 + A polite way of saying that the cake tastes wrong.
-~ The guest does not want to say what he thinks.
+~ A guarded compliment about an unfamiliar flavor.
 - The cake is delicious.
 x The guest has not tried the cake.
 ! The pause and the careful word avoid «вкусный», and the baker's answer confirms what went wrong.
 
 [ref] Мама купила курицу и сыр. Его она положила в холодильник, а её начала готовить сразу.
 = Mom bought a chicken and some cheese. The latter she put in the refrigerator, and the former she began to cook straight away.
-? What did Mom begin to cook straight away?
-+ The chicken.
-~ Something from the store.
-- The cheese she bought.
-x Nothing: everything went into the refrigerator.
-! «Его» is masculine, like «сыр», and went into the refrigerator; «её» is feminine, like «курица».
+? What does Mom do first with each item?
++ Cooks the chicken and chills the cheese.
+~ Starts cooking both right away.
+- Chills the chicken and cooks the cheese.
+x Puts both items in the fridge.
+! «Его» refers to the cheese, which went into the refrigerator. «Её» refers to the chicken, which Mom started cooking right away.
 
 [detail] Не покупай молоко: у нас ещё есть. Купи лучше немного сыра и хлеб.
 = Don't buy milk: we still have some. Better buy a little cheese and bread.
 ? What should be bought?
-+ Some cheese and bread, but no milk.
-~ A couple of things for the house today.
-- Milk and cheese, but no bread this time.
++ Bread and cheese, leaving out milk.
+~ Cheese and milk, without the bread.
+- Bread and milk, leaving out cheese.
 x Only milk.
 ! «Не покупай молоко» forbids the milk; «купи лучше» names what is wanted instead.
 
@@ -182,7 +182,7 @@ x Only milk.
 = People used to buy food every day: bread in the morning, milk in the evening. Now many go to a big store once a week and buy everything at once. It takes less time, but more money.
 ? What is the point of the comparison?
 + Weekly shopping saves time but costs more than daily shopping did.
-~ People shop differently now.
+~ Weekly shopping costs more because they now make extra trips.
 - Shopping once a week saves both time and money compared with shopping daily.
 x People have stopped buying bread and milk.
 ! The last sentence weighs the two: «времени… меньше, а денег — больше».
@@ -191,7 +191,7 @@ x People have stopped buying bread and milk.
 = Our son came back from the store without bread but with ice cream. "There was no bread," he said. The bakery is in our building.
 ? What does the last sentence suggest?
 + His excuse sounds doubtful with bread available downstairs.
-~ He could easily have bought bread.
+~ He probably went to the bakery but forgot the bread.
 - The bakery in their building really had run out of bread.
 x The bakery sells ice cream.
 ! A bakery in the same building makes «хлеба не было» unlikely, and the ice cream shows where the money went.

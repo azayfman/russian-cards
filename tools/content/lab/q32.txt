@@ -2,7 +2,7 @@
 = The battalion received an order to take the bridge before dawn. By five in the morning the bridge had been taken, but the enemy had managed to blow up the road beyond it.
 ? What had happened to the bridge and the road beyond it by the end of the operation?
 + The battalion took the bridge but the enemy destroyed the road.
-~ The battalion succeeded in taking the bridge.
+~ The battalion captured the bridge and then destroyed the road itself.
 - The enemy destroyed the bridge but left the road intact.
 x The battalion failed to reach the bridge or the road.
 ! «Мост был взят» confirms the capture. «Противник успел взорвать дорогу за ним» identifies the road as the target of the explosion.
@@ -11,7 +11,7 @@ x The battalion failed to reach the bridge or the road.
 = There are a hundred and twenty soldiers in the company. A third of them are contract soldiers; the rest are conscripts.
 ? How many conscripts are in the company?
 + Eighty.
-~ The majority of the company.
+~ Seventy.
 - Forty.
 x A hundred and twenty.
 ! A third of 120 is 40 contract soldiers; «остальные», the other 80, are conscripts.
@@ -20,7 +20,7 @@ x A hundred and twenty.
 = The helicopter was unable to land not because of enemy fire but because of fog. The wounded had to be taken by vehicle.
 ? Why did the helicopter not land?
 + Fog made it impossible.
-~ The conditions did not allow it.
+~ Fog forced a landing before it reached the site.
 - The enemy was firing at it.
 x There were no wounded to collect.
 ! «Не из-за огня противника, а из-за тумана» removes the expected reason. The wounded existed: they went by road.
@@ -29,7 +29,7 @@ x There were no wounded to collect.
 = Grandfather never talked about the war. When his grandchildren asked, he would answer: "He who tells a lot has seen little."
 ? What does Grandfather's answer imply?
 + Those who saw war truly do not talk about it.
-~ He does not like talking about the war at all.
+~ Those who fought will talk only to fellow veterans.
 - He saw very little of the war himself, which is why he has so few stories to tell about it.
 x He has forgotten the war.
 ! The saying sets talkers against witnesses. Since he is silent, he places himself among those who saw much.
@@ -38,7 +38,7 @@ x He has forgotten the war.
 = First the scouts watched the road for three days. Only then, when it had become clear at what time the convoys passed, did the commander give the order.
 ? When did the commander give his order?
 + After three days of observation had shown when the convoys passed.
-~ After the scouts had finished their work.
+~ After two days of watching the convoys.
 - Before the scouts were sent out.
 x At once, as soon as the very first convoy appeared on the road below.
 ! «Сначала… Только потом, когда стало ясно…» makes the order depend on what the watching revealed.
@@ -47,7 +47,7 @@ x At once, as soon as the very first convoy appeared on the road below.
 = The company commander wrote to Private Smirnov's mother: "Under fire your son carried out two wounded comrades. I have not met many soldiers like him in all my service."
 ? What is the commander's attitude to Private Smirnov?
 + Deep respect for his courage.
-~ Approval.
+~ Respect tempered by doubts about his judgment.
 - Polite praise meant to comfort the mother after the bad news.
 x Disappointment in the young soldier.
 ! The deed is told plainly, and «таких солдат… немного» sets Smirnov apart. No bad news is mentioned: the letter tells her what her son did.
@@ -56,7 +56,7 @@ x Disappointment in the young soldier.
 = After three days and nights of fighting the regiment was pulled back to the rear. The soldiers were given two days to catch up on sleep and wash.
 ? What does «отвели в тыл» mean?
 + Sent to the rear away from the fighting.
-~ Sent somewhere to rest.
+~ Moved back to a second fighting position.
 - Sent forward to the front line to join in the fighting.
 x Sent home for good.
 ! «Тыл» is the rear. The rest is the purpose of the move; two days show it was temporary.
@@ -65,7 +65,7 @@ x Sent home for good.
 = An army is not only weapons. For each soldier who fights, several people are working: they bring him food, fuel and ammunition. Without them he can fight for three days at most.
 ? What is the main point?
 + Fighting depends on the supply behind each soldier.
-~ An army needs more than weapons.
+~ Supply matters mainly after the fighting is over.
 - Several people bring food, fuel and ammunition to each soldier who fights.
 x Weapons do not really matter in a modern war at all.
 ! The second sentence explains the first, and the last one gives the proof: three days without supply.
@@ -74,7 +74,7 @@ x Weapons do not really matter in a modern war at all.
 = On the exercise the "enemy" captured the headquarters in twenty minutes. The general said that it was the best result of the exercise: for the "enemy".
 ? What does the general's remark mean?
 + The defense of the headquarters failed badly, and he says so with irony.
-~ The side playing the enemy did its job well.
+~ He mocks the exercise because the attackers failed to reach headquarters.
 - He is pleased with how the exercise went.
 x The real enemy captured the headquarters.
 ! The pause before «для „противника“» turns the compliment into a reproach to the defenders. The quotation marks show it was an exercise.
@@ -83,7 +83,7 @@ x The real enemy captured the headquarters.
 = Order: "All units are to remain in place until 6:00. Do not open fire, even if the enemy opens fire first. Report any movement immediately."
 ? What is the purpose of the order?
 + To keep the units from being drawn into a fight while they go on watching the enemy.
-~ To hold the present positions.
+~ To keep watching until the order to engage at six.
 - To prepare all the units for an attack that is to begin at six o'clock in the morning.
 x To begin a withdrawal.
 ! «Огонь не открывать, даже если…» forbids even a reply to fire, and «докладывать» keeps the watch going. Nothing speaks of attack or withdrawal.
@@ -92,7 +92,7 @@ x To begin a withdrawal.
 = The pilot bailed out of the downed plane and landed in a forest. For two days and nights he walked east until he met his own side.
 ? What did the pilot do after landing?
 + Walked east for two days until he reached his own troops.
-~ Made his way back on foot.
+~ Walked west for two days to reach his unit.
 - Waited in the forest for two days until a helicopter finally came.
 x Surrendered to the enemy.
 ! «Шёл на восток, пока не встретил своих»: direction, time and result are all given.
@@ -101,7 +101,7 @@ x Surrendered to the enemy.
 = The recruits complain that the food is bad. The old soldiers say nothing and eat. They remember waiting two days and nights for the field kitchen on the last exercise.
 ? Why do the experienced soldiers not complain?
 + They have known what it is to have no food at all.
-~ They are used to army food.
+~ They remember eating much worse rations in training.
 - They think the food is excellent.
 x They are forbidden to complain.
 ! Their memory of two days without the field kitchen explains their silence: bad food beats none.

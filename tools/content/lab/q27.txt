@@ -2,7 +2,7 @@
 = The forest caught fire not because of the heat, as was first thought, but because of a campfire left by tourists. The heat only helped the fire: several hectares burned in an hour.
 ? What started the fire?
 + A campfire that tourists had left burning.
-~ Human carelessness.
+~ A campfire abandoned by local firefighters.
 - The hot weather.
 x Lightning.
 ! «Не из-за жары… а из-за костра» corrects the first guess. The heat «только помогла»: it spread the fire but did not start it.
@@ -11,7 +11,7 @@ x Lightning.
 = In January there were twenty-five degrees of frost, and in February it was ten degrees warmer. On the other hand, more snow fell in February than in all the rest of the winter.
 ? What was the temperature in February?
 + About fifteen degrees below zero.
-~ Still below freezing.
+~ About ten below zero.
 - Thirty-five degrees below zero, the coldest yet.
 x Ten degrees above zero, a real thaw.
 ! Ten degrees warmer than minus twenty-five is minus fifteen. Minus thirty-five subtracts where it should add; «на десять градусов теплее» is a difference, not the temperature.
@@ -20,7 +20,7 @@ x Ten degrees above zero, a real thaw.
 = The forecast promised sun, and we did not take umbrellas. We came home soaked. Dad said that forecasters are wrong only once, but every day.
 ? What does the father's remark express?
 + Mockery of the forecasters.
-~ Annoyance at the wrong forecast.
+~ Mild annoyance with one exceptional forecasting error.
 - Praise: in his view they make only one small mistake in a whole year.
 x Surprise that it rained after all.
 ! «Всего один раз» sounds like praise until «но каждый день» turns it over. He is annoyed, but he says it as a joke.
@@ -29,7 +29,7 @@ x Surprise that it rained after all.
 = Thanks to the rains the fire was put out in two days. No one died, but three houses burned down, and their occupants are living for the time being with relatives in the neighboring village.
 ? Where are the people whose houses burned?
 + They are with relatives in the next village for now.
-~ They are staying away from their own homes.
+~ They are with relatives in their own village.
 - They are staying in a school in town.
 x They are receiving treatment in the hospital.
 ! «Пока живут у родственников в соседнем селе». No school is mentioned, and the text says only that no one died.
@@ -38,7 +38,7 @@ x They are receiving treatment in the hospital.
 = The thunderstorm began suddenly. First it grew dark as in the evening, then a strong wind got up, and only after that did the rain start. We saw the lightning from the window, once we were indoors.
 ? In what order did things happen?
 + Darkness, wind, rain, then lightning.
-~ Darkness came first, with rain following much later.
+~ Darkness, rain, wind, then lightning.
 - Rain, then wind, darkness and lightning.
 x Lightning, then rain, wind and darkness.
 ! «Сначала… потом… и только после этого» fixes the order, and «уже из окна» places the lightning last.
@@ -47,7 +47,7 @@ x Lightning, then rain, wind and darkness.
 = Most natural disasters cannot be stopped. But one can prepare for them: know where to go, what to take along and whom to call. Those who are ready suffer far less.
 ? What is the main idea?
 + Preparing cuts the harm of disasters.
-~ People should prepare for disasters in advance.
+~ Planning can prevent the disasters themselves.
 - Most natural disasters cannot be stopped, whatever people do.
 x Nothing can be done about natural disasters.
 ! The first sentence denies prevention, but it is only the start: «но» introduces what can be done, and the last sentence gives the reason to do it.
@@ -56,7 +56,7 @@ x Nothing can be done about natural disasters.
 = After the flood the settlement was short of clean water. Water was brought in by truck, and each family was given ten liters a day. That was enough only for cooking and drinking.
 ? What does «не хватало чистой воды» mean?
 + There was less than was needed.
-~ Clean water was a problem there.
+~ The shortage affected only drinking water.
 - There was no clean water at all.
 x There was more clean water than needed.
 ! «Не хватало» means «was not enough». Ten liters a day did arrive, so «none at all» is too strong.
@@ -65,7 +65,7 @@ x There was more clean water than needed.
 = Grandmother looks at the sky and says: "The birds are flying low; it will rain." Grandfather looks at his phone and says: "There will be no rain." An hour later Grandmother is calmly taking the washing off the line, and Grandfather is running for an umbrella.
 ? What happened an hour later?
 + It rained, as Grandmother's sign foretold.
-~ Grandmother turned out to be right.
+~ The rain began earlier than Grandmother had predicted.
 - The phone's forecast proved correct after all.
 x Neither of them was right: an hour later it began to snow heavily instead.
 ! Washing taken in and a run for an umbrella mean rain. Her calm against his running shows who had expected it.
@@ -74,7 +74,7 @@ x Neither of them was right: an hour later it began to snow heavily instead.
 = The earthquake happened in the night. It was not strong, but cracks appeared in the old school, and it was closed. For the time being the children are being taken to the neighboring town.
 ? What was closed?
 + The old school.
-~ A building damaged by the earthquake.
+~ The new school.
 - The road to the neighboring town, after the earthquake.
 x The whole town, for a week.
 ! «Её» is feminine and points back to «школе». The road is in use: the children travel along it.
@@ -83,7 +83,7 @@ x The whole town, for a week.
 = Attention! Because of the intense heat it is forbidden to light campfires in the region's forests. The fine is five thousand rubles. If you see smoke, call 112.
 ? What is the notice for?
 + To prevent forest fires.
-~ To warn about the danger of fire.
+~ To ban camping after a fire has broken out.
 - To announce that the forests are closed to visitors.
 x To raise money through fines.
 ! The ban concerns campfires, not entry to the forest. The fine backs the ban, and the phone number adds a second request.
@@ -92,7 +92,7 @@ x To raise money through fines.
 = Attention! Strong wind is expected tomorrow, up to thirty meters per second. Please do not leave cars under trees, take things in from your balconies, and do not go out unless you must.
 ? What is the tone of the message?
 + Serious and caring: the danger is real.
-~ Serious.
+~ Cautious but confident the danger has passed.
 - Ironic: it mocks forecasters who always exaggerate the danger.
 x Cheerful: it promises good weather for a walk.
 ! Every sentence is a plain instruction, and «пожалуйста» asks politely. Nothing in it is a joke.
@@ -101,7 +101,7 @@ x Cheerful: it promises good weather for a walk.
 = The drought has gone on for a third month. Farmers say the wheat harvest will be half the usual size, and bread prices will most probably rise as early as the fall.
 ? What is expected to happen?
 + Bread will probably get more expensive in the fall, because far less wheat will be harvested.
-~ The drought will make itself felt in food prices.
+~ A smaller wheat harvest means bread prices are certain to double this fall.
 - Bread prices have already doubled.
 x The wheat harvest will be twice the usual size, and so bread will get cheaper in the fall.
 ! «В два раза меньше» is half, not double, and it refers to the harvest. The price rise is a forecast: «скорее всего, вырастут».

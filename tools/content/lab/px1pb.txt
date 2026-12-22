@@ -14,25 +14,25 @@
 * лагерь — camp; скучно — bored; тренировка — training; каша — porridge; надоесть — to become tiresome; команда — team; выиграть — to win; тренер — coach; ворота — goal; честно — honestly; привет — greetings, regards; удочка — fishing rod; внук — grandson; кормить — to feed; самое трудное — the hardest thing
 ? [tone] How does Sasha feel about the camp now?
 + He likes it now and doesn't want to leave. // «Уезжать уже не хочется», after «сначала мне было скучно».
-~ He has made friends and likes it there now. // True, but the letter shows how much: he no longer wants to leave.
+~ He likes camp but is counting down to leaving. // He wants to stay now.
 - He is still bored and counting the days to the twentieth. // He was bored only at first.
 x He wants to go home at once. // He says he no longer feels like leaving.
 ^ Если честно, уезжать уже не хочется | Сначала мне было скучно
 ? [cause] Why was he bored at first?
 + He did not know anyone. // «Потому что я никого не знал».
-~ He was lonely at first. // True, but he says why: he knew no one.
+~ The friends he came with were in another group. // At first he knew nobody there.
 - There was nothing to do at the camp. // The days are full: training, the lake, the forest.
 x He had to get up at seven. // That is what he finds hardest, not what bored him.
 ^ потому что я никого не знал
 ? [detail] What does Sasha not like at the camp?
 + Getting up at seven, and the morning porridge. // «Это самое трудное»; «каша каждое утро мне надоела».
-~ Getting up at seven every morning. // True, but he names a second thing: the porridge.
+~ Getting up at seven and waiting for breakfast. // He dislikes the porridge itself.
 - The food, which is bad. // «Кормят хорошо»; only the daily porridge has tired him.
 x Losing at soccer to the older boys. // His team won, and the coach praised him.
 ^ Встаём мы в семь, и это самое трудное | только каша каждое утро мне надоела
 ? [infer] What can we tell about the fishing rod?
 + Grandpa cares about it and feared it might be lost. // Otherwise there would be no need to report that it is not lost.
-~ Sasha has it with him at the camp. // True, but the message to Grandpa says more.
+~ Grandpa thought it had already been lost. // He was worried about the possibility of losing it.
 - Grandpa wants a fishing rod from camp. // The message is that the rod is not lost; nothing is being brought.
 x Sasha has lost it. // «Удочку я не потерял».
 ^ скажи, что удочку я не потерял
@@ -45,25 +45,25 @@ x Sasha has lost it. // «Удочку я не потерял».
 * корпус — building (of an institution); ремонт — repairs; наоборот — the other way around; блюдо — course, dish; вдвое — twofold (вдвое меньше: half as much); очередь — line; касса — cash register; ожидать — to expect; отдельный — separate; булочка — bun; лекция — lecture; зато — but then; столовая — cafeteria; пока — for now, so far; стоить — to cost
 ? [main] What is the article about?
 + A new campus cafeteria: cheap, but slow for now. // Half the café's price, and twenty minutes in line.
-~ A cafeteria that is half the café's price. // True, but the article is about its line as well.
+~ A cheap cafeteria with queues that have already disappeared. // The long wait is still a problem.
 - A café across the road losing customers to it. // The café is only what the cafeteria is compared with.
 x The closing of the university cafeteria for repairs. // It has opened after repairs.
 ^ вдвое меньше, чем в кафе, но в очереди приходится стоять минут двадцать
 ? [cause] Why is the line so long?
 + Two registers serve far more students than expected. // The director's explanation.
-~ The cafeteria underestimated the number of customers. // True, but she says what is lacking.
+~ Only one of two registers is staffed. // The two operating registers face unexpectedly high demand.
 - Each student takes time to order a three-course meal. // The three-course lunch is only the example of the price.
 x Very few of the students want to eat in the cafeteria. // More come than was expected.
 ^ касс пока только две, а студентов приходит больше, чем ожидали
 ? [detail] What is promised by November?
 + Two more registers and a separate window. // «Поставить ещё две кассы и открыть отдельное окно».
-~ Two more registers to shorten the line, by November. // True, but there is a second promise: a window for coffee and buns.
+~ One more register and two new windows. // The promise is two extra registers and a separate window.
 - A second cafeteria across the road, to take half of the students. // Across the road is the café; nothing new is planned there.
 x Nothing: the line is there to stay. // Two more registers and a separate window are promised.
 ^ К ноябрю обещают поставить ещё две кассы и открыть отдельное окно
 ? [detail] What is the director's advice for now?
 + Avoid one o'clock. // «Не в час дня… а на полчаса раньше или позже»: that is when lectures end.
-~ To choose the time of lunch with care. // True, but she says which time to avoid.
+~ Come shortly before the rush at noon. // The specific time the director warns against is one o'clock.
 - To come at exactly one o'clock, a few minutes before the line has had time to form. // One o'clock is the very peak.
 x To go to the café across the road. // She suggests another time, not another place.
 ^ приходить не в час дня, когда заканчиваются лекции, а на полчаса раньше или позже
@@ -76,25 +76,25 @@ x To go to the café across the road. // She suggests another time, not another 
 * отзыв — review; берег — bank; уха — fish soup; шашлык — shashlik, grilled meat; блин — pancake; официант — waiter; спор — argument; порция — portion; заранее — in advance; средний — average; в целом — on the whole; будний — weekday; звезда — star
 ? [detail] What went wrong with the food, and how was it put right?
 + The cold shashlik was replaced at no charge. // «Принёс новую порцию, за которую с нас не взяли денег» describes the replacement.
-~ The guests told the waiter about the cold shashlik. // This reports the problem, but leaves out what the waiter did to fix it.
+~ The waiter reheated the cold shashlik for free. // They received a replacement rather than the original dish warmed up.
 - The fish soup came cold, and they had to pay for a second one out of their own pocket. // The soup was excellent; the cold dish was the shashlik, replaced free.
 x Nothing went wrong. // The shashlik came cold.
 ^ шашлык принесли холодным | принёс новую порцию, за которую с нас не взяли денег
 ? [cause] Why did they wait so long?
 + It is crowded on weekends. // The waiter's explanation.
-~ The café was busy that Sunday. // True, but the waiter ties it to weekends in general.
+~ It was unusually busy for a weekday. // They visited during the weekend rush.
 - The kitchen had to cook the shashlik a second time. // The forty minutes are explained by the number of guests.
 x They had come on a weekday. // They came on a Sunday.
 ^ в выходные у них очень много гостей
 ? [infer] Why will the family come on a weekday next time?
 + To avoid the weekend crowd and the long wait. // The wait is explained by the weekend.
-~ Because Sunday proved not the best day to come. // True, but the review shows why.
+~ The kitchen serves a different menu during the week. // Their aim is a shorter wait outside the weekend rush.
 - Because the prices are lower on weekdays. // Prices are called average; no weekday difference is mentioned.
 x Because the café is closed on weekends. // They were there on a Sunday.
 ^ приедем ещё, но уже в будний день | в выходные у них очень много гостей
 ? [tone] What is the reviewer's overall opinion?
 + Favorable, with reservations. // Four stars of five, «в целом нам понравилось», but a long wait on weekends.
-~ Favorable: four stars out of five. // True, but the review also weighs faults against merits.
+~ Enthusiastic about both food and service. // The review still criticizes parts of the experience.
 - Mixed: the family is not sure it will return. // «Приедем ещё».
 x Angry: the meal was spoiled. // «В целом нам понравилось».
 ^ В целом нам понравилось, приедем ещё | Ставлю четыре звезды из пяти
@@ -109,25 +109,25 @@ x Angry: the meal was spoiled. // «В целом нам понравилось�
 * зоопарк — zoo; тигрёнок — tiger cub; впервые — for the first time; сотрудник — member of staff; малыш — little one; слабый — weak; выжить — to survive; весить — to weigh; посетитель — visitor; вольер — enclosure; горожанин — townsman; голосование — voting; амурский — Amur; пробовать — to try; пока — for now, yet; лето — summer; его — it
 ? [cause] Why did the zoo wait before announcing the birth?
 + The cub was so weak it might not live. // The delay is set beside «врачи не были уверены, что он выживет».
-~ The first weeks were difficult for the cub. // True, but the report says in what way.
+~ It wanted to be sure the mother would survive. // It was the cub's condition that caused concern.
 - The zoo wanted to name the cub first. // The name has still not been chosen.
 x The cub was born only this week. // It was born in March.
 ^ Первые недели малыш был очень слабым, и врачи не были уверены, что он выживет
 ? [detail] How can people see the cub at present?
 + Only online, in the daily videos. // Visitors cannot see it, but a new video appears every day.
-~ Not in person until the end of summer. // True, but the report says where it can be seen instead.
+~ Watch a live feed from the enclosure. // The zoo posts daily recordings.
 - In the closed enclosure, at fixed hours of the day. // For now visitors cannot see it at all.
 x In the open, beside its mother. // It stays with her in a closed enclosure.
 ^ Посетители пока не могут его увидеть | на сайте зоопарка каждый день появляется новое видео
 ? [detail] Who will give the cub its name, and how?
 + The townspeople, by a vote online until July 1. // «Его выберут сами горожане».
-~ The public. // True, but how and by when is said.
+~ Residents vote online starting July 1. // July 1 is the deadline for voting.
 - The zoo's staff, after July 1. // The townspeople choose; July 1 is when the voting ends.
 x Nobody: it already has a name. // «Имени у тигрёнка ещё нет».
 ^ Его выберут сами горожане: голосование на сайте идёт до первого июля
 ? [detail] What do we learn about the cub as it is now?
 + It is three months old, weighs nine kilograms and has begun to try meat. // All three are in one sentence.
-~ It is growing well. // True, but the facts are given.
+~ Three months old, nine kilograms and eating meat exclusively. // The cub is only beginning to try meat.
 - Still weak; the vets fear it may not live. // That was in its first weeks.
 x It is twelve years old. // Twelve years is how long the zoo had gone without such a birth.
 ^ Сейчас тигрёнку три месяца, он весит девять килограммов и уже пробует мясо
@@ -142,25 +142,25 @@ x It is twelve years old. // Twelve years is how long the zoo had gone without s
 * права — driving license; водить — to drive; надоесть — to become tiresome; вечный — eternal; инструктор — instructor; пожилой — elderly; молчаливый — taciturn; руль — steering wheel; площадка — practice ground; прыгать — to hop; лягушка — frog; кричать — to shout; стараться — to try hard; сдать — to pass (a test); держаться — to hold on; ручка — handle; вождение — driving; посадить за руль — to put behind the wheel; то — (то… то) now… now; правда — though; дело пошло лучше — things went better
 ? [cause] Why did the narrator decide to learn to drive?
 + He was tired of always being the passenger. // «Мне надоело быть вечным пассажиром».
-~ He wanted to drive himself instead of his wife. // True, but he says what pushed him.
+~ He wanted to spend less time traveling to work. // He disliked always being the passenger.
 - His wife asked him to learn; she was tired of driving. // She is not said to have asked; the weariness was his.
 x He was at last old enough to drive. // He was thirty-five.
 ^ мне надоело быть вечным пассажиром
 ? [infer] What did the instructor's remark do for him?
 + It calmed him, and he drove better. // «После этих слов дело пошло лучше».
-~ It helped him relax at the wheel. // True, but the story shows the result: he drove better.
+~ It made him nervous but more cautious. // His driving improved as he relaxed.
 - It offended him, and he found another instructor. // No change of instructor is mentioned; things simply went better.
 x Nothing: he went on driving as badly as before. // Things went better after it.
 ^ после этих слов дело пошло лучше | Машина не любит, когда её боятся
 ? [detail] How did the test go?
 + Passed, on the second try. // «Правда, только со второго раза».
-~ He passed it in the end, two months later. // True, but not at once.
+~ He passed on his third attempt. // He needed one repeat.
 - He passed on the first try, two months later. // Two months is right; the first try is not.
 x He never passed the test. // He passed two months later.
 ^ Через два месяца я сдал экзамен, правда, только со второго раза
 ? [infer] What does the last sentence suggest about his wife?
 + She hid her anxiety by staying silent. // Silence, and a hand on the door handle.
-~ She was quiet during the drive. // True, but the door handle tells us why.
+~ She kept quiet because she had begun to feel safe. // Her silence masks worry.
 - She was angry with him and would not speak. // Holding on to the door handle points to fear, not anger.
 x She enjoyed the drive and relaxed. // She held on to the door handle all the way.
 ^ Всю дорогу она молчала и держалась за ручку двери
@@ -175,25 +175,25 @@ x She enjoyed the drive and relaxed. // She held on to the door handle all the w
 * рынок — market; фермер — farmer; грядка — vegetable bed; треть — a third; покупатель — customer; разбирать — to snap up; торговать — to trade; плата — fee; взамен — in return; обязаны — obliged; устраивать — to suit; крыша — roof; автобусный парк — bus depot; стадион — stadium; самое свежее — the freshest things; Котов — Kotov (a surname); его — him
 ? [detail] What do the farmers give in return for trading free of charge?
 + Produce for the hospital once a month. // «Взамен они обязаны раз в месяц привозить продукты в городскую больницу».
-~ They do something for the city once a month. // True, but what is said.
+~ Fresh produce for the hospital every week. // The contribution is monthly.
 - A third of what they earn. // A third is how much higher their prices are.
 x Nothing. // An obligation is named.
 ^ Взамен они обязаны раз в месяц привозить продукты в городскую больницу
 ? [infer] What does it show that, despite the prices, the freshest goods are gone by ten?
 + Buyers will pay more for fresh food. // Higher prices: «покупателей это не останавливает».
-~ The market is popular with buyers. // True, but the sentence is about price not putting buyers off.
+~ Shoppers expect prices to rise after ten. // It is freshness that draws buyers despite the prices.
 - The market closes at ten in the morning. // Ten is when the freshest goods are gone; nothing says it closes.
 x The market is cheaper than the supermarket, so everything sells. // Its prices are about a third higher.
 ^ покупателей это не останавливает: к десяти утра самое свежее уже разбирают
 ? [cause] Why is Ivan Kotov content?
 + He sells as much in a day as in a week at home. // His own words.
-~ Trade at the market is good for him, he says. // True, but he gives the measure.
+~ A week at market earns him what a day at home would. // His daily market sales equal a week of sales at home.
 - He no longer has to take produce to the hospital every month, as he did before. // That duty is the condition of trading free.
 x He sells at supermarket prices. // Market prices are higher.
 ^ Здесь я продаю за день столько же, сколько в деревне за неделю
 ? [detail] What changes in November?
 + It moves indoors and adds Sundays. // «Переедет под крышу… и будет работать и в воскресенье».
-~ The market moves to a new place. // True, but it also gains a day.
+~ It moves indoors and drops Sundays. // Sunday becomes an extra trading day.
 - The market closes for the winter. // It moves under a roof so as to go on working.
 x It stays outdoors on the square. // It moves under a roof, into the old bus depot.
 ^ С ноября рынок переедет под крышу, в старый автобусный парк, и будет работать и в воскресенье
@@ -212,25 +212,25 @@ x It stays outdoors on the square. // It moves under a roof, into the old bus de
 * инженер — engineer; завод — factory; теряться — to get lost; линия — line; шумный — noisy; куртка — jacket; местный — local; смеяться — to laugh; звать — to invite, call; осенний — autumn; всего — only
 ? [detail] What news does Andrei have about work?
 + He starts as a factory engineer on Monday. // «Меня берут инженером на завод. Начинаю в понедельник».
-~ He has found a job after three weeks of looking. // True, but what, and from when, is said.
+~ He starts on Monday as a factory mechanic. // He has an engineering position.
 - He has been working at a factory for three weeks. // Three weeks is how long he looked; he starts on Monday.
 x He is still looking for work. // The answer came yesterday.
 ^ меня берут инженером на завод | работу я искал три недели и только вчера получил ответ
 ? [cause] Why will he go to work by bus?
 + The city's metro has only two lines. // «Всего две линии, поэтому на работу буду ездить на автобусе».
-~ The metro does not suit the journey he has to make. // True, but he says why: it has only two lines.
+~ The city has only one metro line. // The two existing lines offer limited coverage.
 - The bus is quicker than the metro. // Speeds are not compared; forty minutes is simply how long the bus takes.
 x The city has no metro. // It has one, with two lines.
 ^ Метро здесь маленькое, всего две линии, поэтому на работу буду ездить на автобусе
 ? [infer] What do the locals mean by «Это у вас осенние»?
 + The jackets aren't warm enough. // To the locals, what the newcomers call warm is fall wear.
-~ They find the newcomers' jackets funny. // True, but the joke has a point.
+~ The jackets will be too warm in fall. // The joke treats his winter clothes as suitable only for fall.
 - The jackets were bought in the fall. // The remark is about how warm they are, not when they were bought.
 x The jackets are too warm for that climate. // The joke says the opposite.
 ^ местные только смеются: «Это у вас осенние»
 ? [tone] In what spirit does Andrei end the letter?
 + With a joke about the cold winter. // «Приезжай летом — зимой я тебя не зову».
-~ With an invitation for the summer. // True, but the second half makes it a joke.
+~ With genuine alarm at the winter ahead. // He makes light of the cold.
 - With regret that the family moved. // Nothing in the letter regrets the move.
 x With a request that Kostya come in winter. // Winter is exactly when he does not invite him.
 ^ Приезжай летом — зимой я тебя не зову
@@ -245,25 +245,25 @@ x With a request that Kostya come in winter. // Winter is exactly when he does n
 * турнир — tournament; ежегодный — annual; участвовать — to take part; победить — to win; подряд — in a row; финал — final; неожиданно — unexpectedly; проиграть — to lose; торопиться — to hurry; поздравить — to congratulate; реванш — revenge, return match; победительница — winner; кубок — cup; дважды — twice; шахматный — chess; наш — our; математика — math; взять реванш — to get even
 ? [main] What is the surprise of the tournament?
 + A fifth-grader beat the champion. // «В финале он неожиданно проиграл Соне Ким из пятого „А“».
-~ The favorite, a tenth-grader, lost in the final. // True, but who beat him is the news.
+~ The champion lost to a sixth-grader. // The winner is only in fifth grade.
 - A fifth-grader reached the final and lost to the champion. // She won the final.
 x Gleb Nazarov won for the fourth time. // He lost in the final.
 ^ в финале он неожиданно проиграл Соне Ким
 ? [cause] How does Sonya explain her win?
 + Gleb was in a hurry and she was not. // «Он торопился, а я нет».
-~ She kept calmer than he did. // True, but she puts it more exactly.
+~ She won because she moved more quickly than Gleb. // She gives the advantage to patience.
 - She is simply the stronger player. // She says the opposite: «Глеб играет сильнее меня».
 x She was sure from the start that she would win. // «Я не думала, что дойду до финала».
 ^ он торопился, а я нет
 ? [tone] How did Gleb take his defeat?
 + Sportingly: he congratulated her first. // «Первым поздравил её и пообещал взять реванш через год».
-~ Calmly, without any complaint about the result. // True, but he did more than keep calm.
+~ He offered congratulations only after the others did. // He was first to congratulate her.
 - Badly: he demanded that the final be played again. // The return match is promised for next year.
 x He left without a word. // He was the first to congratulate her.
 ^ Глеб первым поздравил её и пообещал взять реванш через год
 ? [detail] What comes next for Sonya?
 + The city tournament in April, with coaching. // Both are in the last paragraph.
-~ Another tournament, in the city this time. // True, but when, and how she will prepare, is said.
+~ Coaching for the regional event in April. // The next tournament is at city level.
 - A return match with Gleb in April. // That is promised for a year from now.
 x Nothing more this year. // She goes to the city tournament in April.
 ^ поедет на городской турнир в апреле | будет заниматься с ней дважды в неделю

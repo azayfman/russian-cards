@@ -2,7 +2,7 @@
 = The package was sent on Monday but arrived only two weeks later. At the post office they explained that the address had been written wrongly: house 51 instead of house 15.
 ? Why did the package take so long?
 + The number 15 was written as 51.
-~ There was a mistake in the address.
+~ The number 51 was copied as 15.
 - The post office lost it and could not find it again for two whole weeks.
 x It was sent on the wrong day.
 ! The explanation after the colon is exact: 51 in place of 15. The post office is explaining, not confessing.
@@ -11,7 +11,7 @@ x It was sent on the wrong day.
 = Grandmother set up a page on a social network in order to see her grandchildren's photographs. A month later she had more followers than they did: she writes about her vegetable garden.
 ? What unexpected thing happened?
 + She got more followers than her grandchildren.
-~ She began to write on the page herself, about her garden.
+~ She matched her grandchildren's follower count in a month.
 - Her grandchildren stopped posting photographs as soon as she began to post her own.
 x She closed the page after a month.
 ! She joined to look, not to write, yet «больше подписчиков, чем у них». The reason follows the colon.
@@ -20,7 +20,7 @@ x She closed the page after a month.
 = Delivery costs three hundred rubles. For orders of three thousand rubles or more, delivery is free. I ordered goods for two thousand eight hundred.
 ? How much will the customer pay in all?
 + Three thousand one hundred rubles.
-~ More than three thousand rubles in all.
+~ Three thousand two hundred rubles.
 - Two thousand eight hundred rubles only.
 x Three thousand three hundred rubles.
 ! The order is below three thousand, so delivery is charged: 2,800 + 300. Free delivery would have needed another two hundred rubles of goods.
@@ -29,7 +29,7 @@ x Three thousand three hundred rubles.
 = The site was down all day. The company reported that the cause was not hackers, as people were writing online, but an ordinary update that went wrong.
 ? What caused the outage, according to the company?
 + A routine update that failed.
-~ A technical fault of the company's own.
+~ A failed attempt to undo an update.
 - An attack by hackers.
 x Too many visitors at once.
 ! «Не хакеры… а обычное обновление, которое пошло не так». The hackers are the rumor the company denies.
@@ -38,7 +38,7 @@ x Too many visitors at once.
 = My son said that he has three hundred friends on social media. I asked how many of them would come to see him if he fell ill. He was silent for a long time, and then said: "Probably two."
 ? What is the father's attitude?
 + Concern: online contacts are not the same as friends.
-~ Doubt.
+~ Concern about how much time his son spends online.
 - Mockery: he laughs at his son's three hundred friends.
 x Pride in how very popular his son is with so many friends.
 ! The question is asked gently, and the long silence does the work. Nothing suggests a joke at the son's expense.
@@ -47,7 +47,7 @@ x Pride in how very popular his son is with so many friends.
 = The user who left the review maintains that the item does not match its description.
 ? What is the user's complaint?
 + What arrived is not what the description promised.
-~ He is unhappy with the item he received in the mail.
+~ The order matches the description but arrived damaged.
 - The item arrived late.
 x The description of the item was much too long to read.
 ! «Не соответствует описанию» means it does not correspond to the description. Nothing is said about delivery.
@@ -56,7 +56,7 @@ x The description of the item was much too long to read.
 = First you have to create a password, then confirm your e-mail address. Only after that can you upload photographs.
 ? When can photographs be uploaded?
 + Once the password is created and the e-mail address confirmed.
-~ After registration is complete.
+~ After confirming the password by email without verifying the address.
 - As soon as a password has been created.
 x Before confirming the e-mail address.
 ! «Только после этого» covers both steps. A password alone is not enough.
@@ -65,7 +65,7 @@ x Before confirming the e-mail address.
 = A letter used to take a week, and people waited for it. Today a message arrives in a second, and it is sometimes answered a week later. The speed of communication has grown; the speed of reply has not.
 ? What is the main point?
 + Faster technology has not made people any quicker to answer.
-~ Communication has changed.
+~ Faster delivery has shortened the delay before a reply.
 - Messages now arrive in a second instead of a week.
 x Letters are better than messages.
 ! The last sentence states it outright, after the two contrasting pictures. No preference for letters is expressed.
@@ -74,7 +74,7 @@ x Letters are better than messages.
 = The company writes that users' data are "securely protected". Below, in small print: "The company may pass data to third parties for advertising purposes."
 ? What does the small print show?
 + The company may still hand the data to advertisers.
-~ The promise is weaker than it sounds.
+~ Advertisers will automatically receive the data.
 - The data are never shown to anyone at all, inside the company or outside it, whatever happens.
 x The company has been hacked.
 ! «Может передавать данные третьим лицам» sits beside «надёжно защищены». Protection from outsiders is one thing; the company's own use is another.
@@ -83,25 +83,25 @@ x The company has been hacked.
 = Dear customer! Your package is waiting for you at branch No. 12. It will be kept for seven days. A passport is needed to pick it up.
 ? Which instructions cover the location, deadline and identification requirement?
 + Branch 12 within seven days with a passport.
-~ Go to the branch holding the package.
+~ Branch 12 with a passport within ten days.
 - Show a passport to the driver in seven days.
 x Ask the sender to mail it again.
 ! Three facts: the branch, the seven-day limit, the passport. Nothing is said of home delivery.
 
 [ref] Отправитель написал на конверте только свой адрес, а адрес получателя забыл. Письмо вернулось к нему через три дня.
 = The sender wrote only his own address on the envelope and forgot the recipient's address. Three days later the letter came back to him.
-? To whom did the letter come back?
-+ To the sender.
-~ To the person who had mailed it.
-- To the recipient.
-x To the post office, where it has stayed ever since and will stay for good.
-! «К нему» points to «отправитель»: the post office had no other address to use.
+? How did the addressing error affect delivery?
++ It came back to the sender after three days.
+~ It came back to the sender the following day.
+- It reached the recipient after three days.
+x It remained at the post office.
+! «К нему» refers to the sender. The recipient's address was missing, so the letter came back three days later.
 
 [infer] Сын научил отца пользоваться видеосвязью. Теперь отец звонит ему каждый вечер, чтобы показать, что выросло в саду. Сын говорит, что немного жалеет.
 = The son taught his father to use video calls. Now his father calls him every evening to show what has grown in the garden. The son says he is a little sorry.
 ? What is the son "a little sorry" about?
 + He jokes that teaching his father has led to calls every evening.
-~ The number of calls he now gets.
+~ His father still calls every evening for help making video calls.
 - His father still cannot make video calls despite all the lessons.
 x Not having a garden of his own.
 ! The regret follows the nightly calls about the garden. «Немного» shows it is affectionate, not a real complaint.

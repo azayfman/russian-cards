@@ -2,7 +2,7 @@
 = "Excuse me, how do I get to the center?" "By bus number five or by metro. The metro is quicker."
 ? What advice is given?
 + Either bus five or the metro will do, and the metro is the faster.
-~ There are two ways to get there.
+~ Both routes work, but bus five saves time.
 - Only bus number five goes there; the metro does not.
 x It is best to walk.
 ! Two options are named, and «на метро быстрее» ranks them.
@@ -11,7 +11,7 @@ x It is best to walk.
 = The airport is far away. We usually go there by bus, but today we are going by taxi: we are short of time.
 ? Why are they taking a taxi today?
 + They are short of time.
-~ Today is different from usual.
+~ They left too late to catch the last bus.
 - There is no bus to the airport.
 x The airport is close.
 ! The colon introduces the reason. The bus exists: it is what they usually take.
@@ -20,25 +20,25 @@ x The airport is close.
 = I want to go to the station, but I cannot: my brother took my car.
 ? Why can the speaker not go to the station?
 + His brother has the car.
-~ He has no transport just now.
+~ His brother needs a ride in the car.
 - He does not really want to go.
 x The station is closed for the night.
 ! «Хочу… но не могу» separates wish from possibility, and the colon gives the obstacle.
 
 [detail] — Где находится библиотека? — Вот банк. Библиотека справа, а парк слева.
 = "Where is the library?" "Here is the bank. The library is on the right, and the park is on the left."
-? Where is the library?
-+ To the right of the bank.
-~ Next to the bank, on one side of it.
-- To the left of the bank, where the park is.
-x In the park.
+? Using the bank as a landmark, where are the library and the park?
++ Library to the right, park to the left.
+~ Both are on the right.
+- Library to the left, park to the right.
+x Both are on the left.
 ! «Справа» puts the library on one side of the bank, and «слева» the park on the other.
 
 [cause] На работу Анна ездит на метро, а домой идёт пешком: вечером она любит гулять.
 = Anna goes to work by metro, and walks home: in the evening she likes to walk.
 ? Why does Anna walk home?
 + She enjoys a walk in the evening.
-~ She prefers it.
+~ She prefers a walk before work.
 - The metro does not run in the evening.
 x She lives right next door to her work.
 ! The reason follows the colon. If she lived next door she would not need the metro in the morning.
@@ -47,25 +47,25 @@ x She lives right next door to her work.
 = Our city stands on a river. On one bank is the old town, on the other new houses and the airport.
 ? Where is the airport?
 + On the bank with the new houses, across the river from the old town.
-~ Near the river.
+~ Next to the station on the old town side of the river.
 - In the old town.
 x Far from the river, on the same side as the old town and the station.
 ! «На другом — новые дома и аэропорт»: the airport shares a bank with the new houses.
 
 [num] — Как попасть на вокзал? — Можно на трамвае или на метро. Трамвай идёт час, а метро — двадцать минут.
 = "How do I get to the station?" "You can take the streetcar or the subway. The streetcar takes an hour, and the subway twenty minutes."
-? How much faster is the subway?
-+ Forty minutes faster.
-~ A good deal faster than the tram.
-- Twenty minutes faster.
-x An hour faster.
+? If you take the subway instead of the streetcar, how much time do you save?
++ Forty minutes.
+~ Thirty minutes.
+- Twenty minutes.
+x An hour.
 ! An hour is sixty minutes; sixty minus twenty is forty. Twenty is the subway's own time.
 
 [ref] Мой брат ездит на работу на трамвае, а сестра — на троллейбусе. Она живёт далеко, он — близко.
 = My brother rides to work on the streetcar, and my sister on the trolley bus. She lives far away, he close by.
 ? Who lives far away?
 + The sister.
-~ Someone who rides to work.
+~ The sister and brother.
 - The brother, who takes the streetcar.
 x Neither of them.
 ! «Она живёт далеко»: «она» is the sister. «Он — близко» is the brother.
@@ -74,7 +74,7 @@ x Neither of them.
 = "Excuse me, where is the stop around here?" "Straight ahead, then to the right, on the square."
 ? Where is the stop?
 + Straight ahead, then right to the square.
-~ A short distance from where they are.
+~ Turn right first, then go straight to the square.
 - Straight ahead, then to the left.
 x On the bridge near the square.
 ! «Прямо, потом направо, на площади». «Налево» is never said.
@@ -83,7 +83,7 @@ x On the bridge near the square.
 = "Have you been in the forest?" "No, I have never been in the forest."
 ? What does «никогда не был» tell us?
 + He has not once been in the forest.
-~ He is not in the forest now.
+~ He hasn't gone back since his first visit.
 - He was there a long time ago.
 x He is in the forest now.
 ! «Никогда не» means not once, at any time: he has never been there.

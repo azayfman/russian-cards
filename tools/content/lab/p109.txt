@@ -12,31 +12,31 @@
 * урожай — harvest; рекордный — record; прошлогодний — last year's; казалось бы — one would think; дешеветь — to get cheaper; удобрение — fertilizer; наоборот — on the contrary; подсчитать — to calculate; хранить — to store; элеватор — grain elevator; рассчитаны — designed for; заполнен — full; хранилище — storage facility; в выигрыше — the winner, better off; хозяйство — farm; склад — warehouse; опасаться — to fear; строительство — building; полезный — useful; стройка — construction; собрав — having gathered
 ? [main] What is the paradox the article explains?
 + A record harvest has left many farmers worse off. // More grain, lower prices, and no storage.
-~ A good harvest is not always good news for farmers. // True, but the article gives the mechanism.
+~ A poor harvest raised prices but hurt small farms. // The paradox begins with a record crop.
 - The harvest failed and farmers lost money. // The harvest was a record.
 x Farmers are richer than ever. // Many say they cannot remember so hard a year.
 ^ когда зерна много у всех, оно дешевеет | хранить зерно негде
 ? [cause] Why can most farmers not wait for higher prices in spring?
 + Full grain elevators leave them nowhere to store it. // «Рассчитаны на средний урожай и уже заполнены», and they have none of their own.
-~ They have nowhere to keep the grain. // True, but the text explains why.
+~ Storage is available but prices are expected to fall by spring. // The elevators are full, so they cannot hold out for higher prices.
 - They must sell the grain within a month before it spoils. // Spoilage is not mentioned.
 x Government rules bar them from waiting for a better price. // No ban is mentioned.
 ^ областные элеваторы рассчитаны на средний урожай и уже заполнены
 ? [detail] Who gains from the situation, and why?
 + Large farms, able to store and wait. // They have «и склады, и деньги, чтобы ждать».
-~ The big producers. // True, but the text says what gives them the advantage.
+~ Large farms, since they sell before prices fall. // Their advantage is being able to delay the sale.
 - Small farmers, who sell first. // They are forced to sell at the lowest price.
 x Nobody. // «В выигрыше оказались крупные хозяйства».
 ^ В выигрыше оказались крупные хозяйства, у которых есть и склады, и деньги, чтобы ждать
 ? [tone] What is the economists' attitude to the promised help?
 + Right measure, wrong time. // «Была бы полезнее в прошлом году».
-~ Skeptical about it. // True, but they do not question the measure, only its timing.
+~ Timely help aimed at the wrong problem. // They support the measure but question when it will arrive.
 - Grateful. // Their remark is a criticism.
 x Opposed to building any storage at all, now or in the future. // They imply it should have been built earlier.
 ^ эта помощь была бы полезнее в прошлом году
 ? [infer] What do small farmers mean when they fear selling «уже не зерно, а землю»?
 + That more such years will force them out. // Selling land is the end of a farm.
-~ That they may lose their farms. // True, and the phrase shows how they imagine it.
+~ A single bad harvest will force them to sell part of the crop. // They fear repeated losses will cost them the land itself.
 - That land prices are rising and they hope to profit by selling their fields. // «Опасаются» is fear, not hope.
 x That they plan to grow something other than grain. // Selling the land is not a change of crop.
 ^ Мелкие фермеры опасаются, что через год-два им придётся продавать уже не зерно, а землю

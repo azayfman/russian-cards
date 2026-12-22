@@ -15,37 +15,37 @@
 * международные отношения — international relations; понятие — concept; злой умысел — malice, evil intent; дилемма безопасности — the security dilemma; суть — essence; опасаться — to fear; укреплять оборону — to strengthen defenses; зенитный комплекс — antiaircraft system; агрессивный — aggressive; намерение — intention; наверняка — for certain; предназначены — meant, intended; отвечать тем же — to respond in kind; оборонительный — defensive; нападение — attack; ловушка — trap; воинственный — warlike; приводить в пример — to cite as an example; мобилизация — mobilization; неизбежный — inevitable; приговор — sentence (here: doom); выработать — to develop; перерасти — to grow into; ограничение вооружений — arms limitation; взаимный — mutual; инспекция — inspection; уведомление — notification; линия связи — line of communication; устранять — to remove; недоверие — mistrust; неопределённость — uncertainty; вероятность — likelihood; удар — strike; механизм — mechanism; держава — (great) power; кибероружие — cyberweapons; к тому же — besides; разобраться — to work out; признать — to admit; признание — admission; решаться — to dare; за счёт — at the expense of; обходиться — to cost
 ? [main] What is the column's central argument?
 + Arms races grow from mutual fear rather than from malice. // The dilemma «объясняет больше войн, чем злой умысел»; the rest of the column follows from it.
-~ The treaties of the Cold War era have stopped working. // True, but that is one part of the argument, not its center.
+~ One side's deliberate intimidation creates fear in the other. // Each side may be acting from a sincere desire to protect itself.
 - Arms control fails because states always lie about their aims. // «В ней никто не обязан лгать».
 x Modern weapons have made war between great powers impossible. // New weapons are named as a reason why treaties are harder.
 ^ которое объясняет больше войн, чем злой умысел | обе чувствуют себя в меньшей безопасности
 ? [vocab] What does «в ней никто не обязан лгать» suggest about the dilemma?
 + It arises even when everyone is sincere. // Each side «искренне считает» its actions defensive.
-~ Lying is not part of the definition. // True, but the point is that sincerity does not prevent it.
+~ Sincerity on both sides resolves it. // It can arise despite complete sincerity.
 - Each side must tell the truth. // The phrase says lies are unnecessary, not forbidden.
 x Diplomats may not lie by treaty. // No such treaty is mentioned.
 ^ Трагедия этой ситуации в том, что в ней никто не обязан лгать
 ? [purpose] Why does the author bring up the Cold War?
 + As proof that the dilemma can be managed. // «Не приговор»: its instruments kept it from turning hot.
-~ As an example of a dangerous period in history. // True, but it is cited for what kept it from turning hot.
+~ As evidence that the dilemma had been eliminated. // The arrangements helped manage an enduring problem.
 - To show that mistrust disappeared then. // «Ни один из этих инструментов не устранял недоверия».
 x To blame one side for the arms race. // No side is blamed.
 ^ Однако дилемма безопасности не приговор | выработала инструменты, которые не позволили ей перерасти в горячую
 ? [infer] According to the author, what did the Cold War instruments actually achieve?
 + They made events more predictable while mistrust remained. // «Они делали другое — уменьшали неопределённость».
-~ They helped prevent the Cold War from turning hot. // True, but the question is how: by reducing uncertainty.
+~ They made intentions more predictable by building mutual trust. // Uncertainty fell even while suspicion persisted.
 - They removed the mutual distrust of the two sides. // They «не устраняли недоверия».
 x They brought competition in weapons to an end. // Nothing says the arms race ended.
 ^ Ни один из этих инструментов не устранял недоверия | Они делали другое — уменьшали неопределённость
 ? [infer] What is the «менее удобное объяснение» for the decline of these mechanisms?
 + Leaders will not admit the other side's fear is genuine. // Treaties «требуют от политиков признать», and few dare.
-~ It is less comfortable than talking about technology. // True, but that describes it rather than saying what it is.
+~ Leaders hesitate to admit that their own fears are genuine. // The difficult admission concerns the fears of the other side.
 - New technologies are too hard to count and verify. // That is the customary explanation, which the author grants and then goes beyond.
 x Treaties have become too expensive. // Cost is not the issue.
 ^ договоры требуют от политиков признать, что страх противника может быть таким же искренним, как их собственный
 ? [tone] What is the tone of the last paragraph?
 + Sober, with a quiet warning. // There is a choice, and the «надёжнее» path «обходится дороже».
-~ Thoughtful. // True, but it misses the warning.
+~ Restrained, with a note of reassurance. // The last comparison warns of a costlier choice.
 - Hopeless: the dilemma can never be escaped. // «Выбор есть всегда».
 x Cheerful: the author believes peace is near at hand. // Nothing in it promises peace.
 ^ Но выбор есть всегда | История показывает, что она обходится дороже
@@ -66,37 +66,37 @@ x Cheerful: the author believes peace is near at hand. // Nothing in it promises
 * коммюнике — communiqué; пресс-секретарь — press secretary; контакты — contacts; принять к сведению — to take note of; выслушать — to hear out; филологический — philological, a linguist's; провал — failure; жанр — genre; обстоятельный — thorough; обмен мнениями — exchange of views; остаться при своём — to keep one's own opinion; откровенный — frank; признак — sign; резко — sharply; конструктивный — constructive; поссориться — to quarrel; обстановка — atmosphere, setting; беречь — to save, keep; союзник — ally; итоговое заявление — final statement; разногласия — disagreements; непреодолимый — insurmountable; пресс-конференция — press conference; согласовать — to agree on; лицемерие — hypocrisy; функция — function; формула — formula; пространство — room, space; условность — convention; код — code; санкции — sanctions; ценится — is valued; резкость — harshness
 ? [main] What is the essay's main point?
 + Diplomatic wording is a code that says much to those who can read it. // What matters is «как это сказано и о чём умолчали»; the code also keeps doors open.
-~ Communiqués are written in very polite language. // True, but the point is what the politeness means.
+~ Diplomatic language hides outcomes even from experienced readers. // Readers who know the conventions can infer meaning from phrasing and omissions.
 - Diplomats use polite words to hide that they are lying. // The author answers the charge of «лицемерие»: the code keeps doors open.
 x Talks between states usually end in failure. // The essay is about how talks are described, not how they end.
 ^ важно не столько то, что сказано, сколько то, как это сказано и о чём умолчали
 ? [vocab] According to the essay, what does «провели обстоятельный обмен мнениями» usually mean?
-+ They agreed on nothing. // «Договориться не удалось ни о чём».
-~ They talked at great length. // True on the surface, but the author reads it as no agreement.
++ Talks yielded no agreement. // «Договориться не удалось ни о чём».
+~ They agreed in principle. // The formula signals an exchange without agreement.
 - They reached a detailed agreement. // «Каждый остался при своём».
 x They quarreled in public. // Quarrels are hinted at by «откровенный разговор», and even that is not public.
 ^ договориться не удалось ни о чём: мнениями обменялись, но каждый остался при своём
 ? [infer] Ministers met, as everyone believed, to discuss a border dispute, and their final statement does not mention it. What would the author conclude?
-+ The dispute could not be bridged. // «Именно по этой теме разногласия оказались непреодолимыми».
-~ Something went wrong at the talks. // True, but the author draws a precise conclusion about that very subject.
++ Their differences proved impossible to resolve. // «Именно по этой теме разногласия оказались непреодолимыми».
+~ They agreed to put it off. // Silence about the central subject suggests deep disagreement. A shared decision to postpone it is an additional claim.
 - The dispute was settled and no longer needed mentioning. // Silence on the main subject means disagreement, not agreement.
 x The ministers forgot to include it. // Such silences, the essay says, are no accident.
 ^ значит, именно по этой теме разногласия оказались непреодолимыми
 ? [purpose] Why does the author compare the politician who said "failure" with the one who said "a useful exchange"?
 + Mild words leave room for the next meeting. // The first must explain why he goes on talking; the second need not.
-~ To contrast two different styles of politician. // True, but the contrast shows what the code is for.
+~ The softer wording makes another meeting unnecessary. // It preserves the ability to meet again without defending the decision.
 - To show that honesty loses elections. // Elections are not mentioned.
 x To prove that talks always fail. // Nothing of the kind is claimed.
 ^ осторожная формула оставляет пространство для следующей встречи
 ? [detail] When, according to the author, does the problem begin?
 + When the code is no longer understood. // «Когда эту условность перестают понимать».
-~ When sanctions follow talks. // True as an example, but the cause is that the code is not understood.
+~ When officials use the code too often. // The breakdown occurs when its meaning is lost.
 - When diplomats speak too politely. // The politeness is the code itself, which the author defends.
 x When ministers hold joint press conferences. // A missing press conference is a signal, not the problem.
 ^ Проблема начинается тогда, когда эту условность перестают понимать
 ? [tone] How does the author view diplomats' move to social media?
-+ Warily. // They «рискуют забыть, зачем этот код был нужен».
-~ As a new trend. // True, but the author sees a risk in it.
++ He is wary of what may be lost. // They «рискуют забыть, зачем этот код был нужен».
+~ He thinks the gains outweigh the risks. // The writer sees a risk of forgetting why the conventions exist.
 - With approval: it makes diplomacy more honest. // Social media prize «резкость», and the author warns about it.
 x With indifference. // The essay ends on this risk.
 ^ рискуют забыть, зачем этот код был нужен
@@ -114,38 +114,38 @@ x With indifference. // The essay ends on this risk.
 = I am not calling for the cameras to be taken down. That is as naive as demanding that the internet be abolished. But there are simple things that one can demand. To know what data is kept and for how long. To know who gets access to it and by whose decision. To have an independent overseer who can check whether the search for criminals is turning into surveillance of citizens. In most countries where such systems have long been in use, all this is set down in law. Here only one thing is set down so far: the convenience of passing through the turnstile.
 * распознавание лиц — face recognition; возражение — objection; удобство — convenience; турникет — turnstile; заодно — along the way; числиться в розыске — to be on the wanted list; впечатлять — to impress; сравнивать — to compare; база — database; согласованный митинг — authorized rally; обеденный перерыв — lunch break; психотерапевт — psychotherapist; сторонник — supporter; скрывать — to hide; аргумент — argument; задуматься — to stop and think; злоупотреблять — to abuse; злоупотребление — abuse; раз и навсегда — once and for all; инфраструктура — infrastructure; поимка — catching; карманник — pickpocket; постепенно — gradually; распространяться — to be extended; неудобный — inconvenient; призывать — to call for; демонтировать — to take down; наивно — naive; доступ — access; независимый — independent; контролёр — overseer, inspector; наблюдение — surveillance; закреплено законом — set down in law; подозреваться — to be suspected; алгоритм — algorithm; неравномерно — unevenly; исследование — study; задержание — detention; отделение полиции — police station; запись — entry, record; удалить — to delete
 ? [main] What is the author's main concern?
-+ A system that sees everyone needs rules. // It «узнаёт и всех остальных», so the author asks for limits and an overseer.
-~ The cameras recognize ordinary people as well as criminals. // True, but that is the starting point; the column asks for rules.
++ He wants oversight because the system identifies ordinary citizens too. // It «узнаёт и всех остальных», so the author asks for limits and an overseer.
+~ He wants limits on recognizing suspects alone. // The concern extends to everyone the system sees.
 - The authorities are already abusing the system. // «Беда не в том, что сегодняшние власти злоупотребляют».
 x The cameras should be taken down at once. // «Я не призываю демонтировать камеры».
 ^ камера, которая узнаёт преступника, узнаёт и всех остальных | Но есть простые вещи, которых можно требовать
 ? [infer] Why, in the author's view, is there hardly any debate about the system?
 + Its successes against crime are hard to argue with. // «Цифра впечатляет, и спорить с ней трудно. Поэтому…»
-~ It was presented as a convenience. // True, and part of it, but the author ties the silence to the impressive figure.
+~ Its collection of data is too small to trouble most people. // It is the impressive record against crime that discourages objections.
 - Most people agree that honest people have nothing to hide. // That is the supporters' reply, not the reason for the silence.
 x The system was installed without anyone being told about it. // It was presented openly, as a convenience.
 ^ Цифра впечатляет, и спорить с ней трудно | Поэтому, наверное, о другом почти не спорят
 ? [purpose] Why does the author mention the doctor who visits a psychotherapist at lunch?
 + To show how private the things it records can be. // A lunchtime visit to a therapist is the kind of thing no one means to share.
-~ To give one more example of a person the camera sees. // True, but the example is chosen for how private it is.
+~ To show that the system captures private conversations. // The system reveals the visit to a therapist through location data. The author says nothing about recording the conversation.
 - To show that doctors are under special watch. // The doctor is one of millions scanned.
 x To argue that psychotherapy should be free. // Nothing is said about its cost.
 ^ врача, который в обеденный перерыв зашёл к психотерапевту
 ? [infer] What does the author imply about the argument «честному человеку нечего скрывать»?
 + Who defines "honest" is left open. // It works «пока не задумаешься, кто решает, что именно считается честным».
-~ It is an old argument. // True, but the author's objection is who decides.
+~ Honest behavior is easy to define but hard to prove. // The author questions who gets to decide what counts as honest.
 - It is true and settles the matter. // He says it is good only until one stops to think.
 x It was invented by the system's makers. // He calls it old, not theirs.
 ^ он хорош только до тех пор, пока не задумаешься, кто решает, что именно считается честным
 ? [vocab] What does «технологии не бывают временными» mean in the text?
 + The system stays in use and takes on new tasks. // The infrastructure «останется и тогда, когда у неё появятся другие задачи».
-~ Technology lasts a very long time. // True, but the point is that new uses follow.
+~ The hardware lasts but its original purpose stays fixed. // The same infrastructure can later serve other goals.
 - Technologies quickly go out of date. // The opposite: they stay.
 x The system is only being tested. // It has worked for a year.
 ^ инфраструктура, построенная для поимки карманников, останется и тогда, когда у неё появятся другие задачи
 ? [tone] Where is the irony in the final sentence?
-+ Only convenience is in the law. // Safeguards are «закреплено законом» elsewhere; here only the turnstile is.
-~ The column ends where it began, with the turnstile. // True, but the irony lies in what is and is not in the law.
++ The law protects convenience and leaves privacy open. // Safeguards are «закреплено законом» elsewhere; here only the turnstile is.
+~ Only the safeguards are binding. // It is the convenient turnstile that has legal backing in the author's example.
 - The author is glad passage is quick. // The convenience is set against the missing safeguards.
 x Other countries have no turnstiles. // The comparison is about laws, not turnstiles.
 ^ У нас пока закреплено лишь одно — удобство прохода через турникет
@@ -164,37 +164,37 @@ x Other countries have no turnstiles. // The comparison is about laws, not turns
 * публичный — public; дискуссия — debate; утешительный — comforting; глобальное потепление — global warming; тропический — tropical; отопительный сезон — heating season; пригодный — fit, suitable; привлекательный — attractive; достоинство — merit; вечная мерзлота — permafrost; трубопровод — pipeline; аэродром — airfield; в расчёте на — on the assumption that; оттаивать — to thaw; грунт — soil, ground; прочность — strength; свая — pile; мерзлотоведение — permafrost science; СО РАН — the Siberian Branch of the Russian Academy of Sciences; деформация — deformation; исчисляться — to run into, amount to; триллион — trillion; без учёта — without counting; разлив — spill; просевший — sunken; опора — support; плодородный — fertile; почва — soil; провал — sinkhole; засуха — drought; паводок — flood; аномальный — abnormal; живучий — hard to kill, tenacious; дивиденды — dividends; перерезать ленточку — to cut a ribbon; укреплённый — reinforced; фундамент — foundation; отсрочка — delay; авария — accident; подвижками грунта — shifts in the ground; освобождаться — to become free; очевидный — obvious; ледокол — icebreaker; причал — wharf
 ? [main] What is the commentary's main argument?
 + The "gift" idea is wrong and delays preparation. // Simplicity is «её единственное достоинство», and the comfort lets costs be put off.
-~ Permafrost thaw is damaging northern buildings. // True, but that is one of the arguments against the comforting view.
+~ The benefits are real but too distant to justify preparing now. // The author challenges the promise of benefits and wants preparation now.
 - Warming will help Russia, but not as much as expected. // The author rejects the idea, not just its scale.
 x Russia should move its northern cities south before mid-century. // No such proposal is made.
 ^ К сожалению, простота — её единственное достоинство | будем ли мы к этому готовы
 ? [tone] What is the effect of «простота — её единственное достоинство»?
 + It dismisses the idea with irony. // Praise for simplicity turns into a verdict: there is nothing else to praise.
-~ It notes that the idea is easy to understand. // True, but it is a put-down: simplicity is all it has.
+~ Grudging praise of a simple but effective solution. // Simplicity is the only merit conceded.
 - It praises the idea for being clear. // «Единственное» makes it a criticism.
 x It admits the author was wrong. // The author is criticizing others' view.
 ^ К сожалению, простота — её единственное достоинство
 ? [cause] Why is thawing permafrost dangerous for northern cities?
-+ They were built for frozen ground. // «В расчёте на то, что земля под ними всегда будет твёрдой».
-~ Buildings in some cities already show damage. // True, but that is the result; the cause is how they were built.
++ They rely on frozen soil. // «В расчёте на то, что земля под ними всегда будет твёрдой».
+~ They were built for a regular cycle of freezing and thawing. // Their foundations depend on ground remaining frozen.
 - The thaw causes earthquakes in the north. // Earthquakes are not mentioned.
 x The cities have no heating in summer. // Heating has nothing to do with it.
 ^ все они построены в расчёте на то, что земля под ними всегда будет твёрдой | Когда мерзлота оттаивает, грунт теряет прочность
 ? [detail] What does the author say about the promised Siberian grain?
-+ The soils are too poor. // «Северные почвы бедны», and thawed land turns to swamps.
-~ It is less likely than people think. // True, but the author gives the reasons: poor soils and swamps.
++ Warming alone cannot improve poor soil. // «Северные почвы бедны», and thawed land turns to swamps.
+~ The summers are too short. // He emphasizes soil quality even if temperatures rise.
 - Siberia will grow wheat, but only in summer. // The author doubts the land will be fit for it at all.
 x Grain prices will fall sharply. // Prices are not discussed.
 ^ Тепло само по себе ещё не делает землю плодородной: северные почвы бедны
 ? [vocab] What does the author imply by «аномалии давно стали нормой»?
-+ Disasters are now routine. // Fires, droughts and floods are regular, though still called «аномальный».
-~ The emergencies ministry uses the word often. // True, but the point is that the events are regular now.
++ Extreme events recur. // Fires, droughts and floods are regular, though still called «аномальный».
+~ Disasters have become predictable. // The author is talking about frequency. Predicting when a disaster will strike is a different matter.
 - Weather has returned to normal. // The opposite.
 x Officials exaggerate the disasters. // The author says the word understates them.
 ^ хотя аномалии давно стали нормой
 ? [infer] Why, according to the author, does the comforting view survive?
-+ It excuses inaction. // «Если потепление нам выгодно, к нему не нужно готовиться», and preparing brings no dividends.
-~ It is simple. // True, but the author goes further: it is convenient.
++ It justifies inaction. // «Если потепление нам выгодно, к нему не нужно готовиться», and preparing brings no dividends.
+~ It makes preparation seem cheap. // The appeal is the excuse to avoid paying for preparation at all.
 - Scientists have proved it right. // The scientists' estimates argue against it.
 x People like cold winters. // Nothing of the kind is said.
 ^ если потепление нам выгодно, к нему не нужно готовиться | никто не перережет ленточку у укреплённого фундамента
@@ -213,37 +213,37 @@ x People like cold winters. // Nothing of the kind is said.
 * санкции — sanctions; исключительный — exceptional; мера — measure; инструмент — tool; внешняя политика — foreign policy; расширять — to widen; продлевать — to extend; отменять — to lift, cancel; прийти к выводу — to reach a conclusion; подсчёт — count; отделить — to separate; эмбарго — embargo; пережить — to outlast; ЮАР — South Africa; апартеид — apartheid; давление извне — pressure from outside; приспосабливаться — to adapt; налаживать — to set up; обходить ограничения — to get around restrictions; сплачивать — to rally, unite; происки — schemes, intrigues; издержки — costs; рядовой — ordinary; аудитория — audience; вариант — option; решимость — resolve; всерьёз — seriously; бессмысленный — pointless; ядерная программа — nuclear program; непрочный — fragile; посредник — middleman; фиктивные компании — shell companies; параллельный импорт — parallel imports; отмена — lifting
 ? [main] What is the main idea of the analysis?
 + Sanctions can serve other purposes even when their stated goals go unmet. // They succeed «редко», but always «показать решимость».
-~ Sanctions have become a common tool of foreign policy. // True, but that is the starting observation.
+~ They serve domestic goals only after their official aims succeed. // Those political purposes can be served even when the official objectives fail.
 - Sanctions never work and should be abolished. // The author says they are not «бессмысленны», and success is rare, not absent.
 x Sanctions always topple the governments they target. // Cuba's system outlasted many presidents.
 ^ добиться с их помощью того, о чём заявлено, удаётся редко | В этом смысле они работают всегда — просто не так, как об этом говорят
 ? [num] What share of cases do researchers count as successes?
 + A quarter to a third. // «От четверти до трети случаев».
-~ A minority. // True, but the range is given.
+~ A third to a half. // The lower estimate is a quarter, the upper one a third.
 - Almost none. // A quarter to a third is rare, but not none.
 x Two thirds. // Misreading «трети».
 ^ успешными можно назвать от четверти до трети случаев
 ? [purpose] Why does the author mention South Africa?
 + Even the classic success is disputed. // Sanctions «помогли», «но и здесь историки спорят».
-~ As an example of sanctions. // True, but it is chosen as the best-known success, and even that is disputed.
+~ Even critics credit sanctions alone in this case. // The author points to disagreement over their contribution.
 - To prove that sanctions ended apartheid. // «Историки спорят».
 x To show that Cuba should follow its path. // The two are separate examples.
 ^ но и здесь историки спорят, что было важнее — давление извне или кризис внутри страны
 ? [infer] According to the analysis, how can sanctions strengthen a government?
-+ People rally around it. // Pressure «сплачивает общество вокруг власти», and hardship is blamed on enemies.
-~ The target country finds new partners. // True, but that is adaptation, a different reason.
++ Citizens back their own leaders. // Pressure «сплачивает общество вокруг власти», and hardship is blamed on enemies.
+~ Citizens back the country imposing them. // The rallying effect can favor the government under pressure.
 - They make its leaders richer. // The costs fall on ordinary citizens; enrichment is not mentioned.
 x They are always lifted quickly. // They are «почти никогда не отменяют».
 ^ внешнее давление нередко сплачивает общество вокруг власти, которую оно должно было ослабить
 ? [vocab] What does «работают всегда — просто не так, как об этом говорят» mean?
 + They consistently serve their underlying domestic purpose. // They let a politician show resolve at home «ничем всерьёз не рискуя».
-~ They always produce some kind of effect somewhere. // True, but the author means a specific effect: showing resolve.
+~ They usually succeed in their declared foreign policy aims. // The quoted claim refers to a different, domestic function.
 - They always change the target's behavior. // That is what the analysis says they seldom do.
 x They never impose any cost on the countries using them. // Their costs fall on ordinary citizens.
 ^ Санкции оказываются тем самым средним путём, который позволяет показать решимость, ничем всерьёз не рискуя
 ? [tone] What is the author's attitude in the last paragraph?
 + Skeptical but fair. // Sanctions are not «бессмысленны», but their aims must be stated honestly.
-~ Critical. // True, but the author stops short of rejecting sanctions.
+~ Confident in the results, skeptical of the motives. // The author doubts how success is being measured and asks for honest goals.
 - Fully dismissive of sanctions. // «Это не значит, что санкции бессмысленны».
 x Enthusiastic about new sanctions. // The paragraph asks for honesty about aims.
 ^ Это не значит, что санкции бессмысленны | чего именно мы хотим добиться и как поймём, что добились
@@ -264,37 +264,37 @@ x Enthusiastic about new sanctions. // The paragraph asks for honesty about aims
 * корреспондент — correspondent; очевидец — eyewitness; редактор — editor; взрыв — explosion; задержание — arrest, detention; мессенджер — messaging app; безусловный — unqualified; достижение — achievement; включая — including; редакция — newsroom; разойтись — to spread; исправление — correction; сенсационный — sensational; перепостят — will repost; уточнение — clarification; отчасти — partly; опровержение — denial; подтверждение — confirmation; репутация — reputation; анонимный — anonymous; канал — channel; оговорка — caveat; неподтверждённый — unconfirmed; пролистывающий ленту — scrolling through the feed; заголовок — headline; пересылать — to forward; подозреваемый — suspect; принадлежать — to belong; работодатель — employer; соцсети — social media; усиливать — to add to, increase; эмоция — emotion
 ? [main] What is the essay mainly about?
 + Speed and the price paid for it. // Fast news means wrong first versions, weak corrections and newsrooms in a trap.
-~ How news used to reach people. // True, but that is the contrast it starts with.
+~ The high financial cost of checking a report. // The price of speed is paid in accuracy and trust.
 - Journalists who invent news. // The author says errors come «не потому, что кто-то лжёт».
 x The decline of messaging apps. // Messaging apps are where news now starts.
 ^ Однако у неё есть цена, о которой говорят реже | Первая версия события почти всегда неверна
 ? [cause] Why, according to the author, is the first version usually wrong?
-+ Nobody knows the facts yet. // «В первые часы никто, включая самих участников, ещё не знает, что произошло».
-~ It is published very quickly. // True, but the reason is that the facts are not yet known.
++ Key facts are still unclear. // «В первые часы никто, включая самих участников, ещё не знает, что произошло».
+~ Reporters misread known facts. // At the earliest stage reliable facts have yet to emerge.
 - Witnesses tend to lie about what they saw. // «Не потому, что кто-то лжёт».
 x Editors change it on purpose. // Editors are not blamed.
 ^ не потому, что кто-то лжёт, а потому, что в первые часы никто, включая самих участников, ещё не знает, что произошло
 ? [purpose] Why does the author contrast the «десятках погибших» with the «скучное уточнение»?
 + To show that corrections spread less than errors. // The first is reposted thousands of times, the second read by almost no one.
-~ To give an example of a mistaken report. // True, but the point is how differently the two spread.
+~ To show that corrections travel faster when they contain figures. // The dramatic error circulates far beyond the later correction.
 - To show that accidents are less serious than reported. // The example is about how news spreads, not about accidents.
 x To criticize the police for releasing figures late. // The police are not mentioned here.
 ^ исправление распространяется хуже ошибки | не прочтёт почти никто
 ? [infer] What is the trap the newsrooms are in?
 + They risk losing readers by waiting or credibility by rushing. // «Читатель уйдёт», or «рискуешь репутацией».
-~ They have to compete with anonymous channels for readers. // True, but the trap is the choice between two risks.
+~ Speed costs them readers and waiting costs credibility. // The two risks are reversed. Delay loses attention while haste can erode trust.
 - They are forced by law to publish quickly. // No law is mentioned.
 x Their large reporting staff makes the news hard to manage. // Staff numbers are not discussed.
 ^ Если ждать подтверждения, читатель уйдёт к тем, кто не ждёт | Если не ждать, рискуешь репутацией
 ? [infer] Why don't caveats like «по предварительным данным» solve the problem?
 + Readers see only the headline. // «Читатель, пролистывающий ленту, оговорок не видит».
-~ They are only a compromise between speed and accuracy. // True, but the author says why it fails.
+~ Readers distrust the qualifications they notice. // The problem arises before interpretation. Many readers never see the caveats.
 - They make the news sound boring. // The problem is that readers do not see them at all.
 x They are against the law. // No law is mentioned.
 ^ Беда в том, что читатель, пролистывающий ленту, оговорок не видит | Он видит заголовок
 ? [vocab] What does the author mean by «она впервые станет новостью»?
 + Only then will it be reliable. // An hour lets the first version be corrected: only then is it news in the true sense.
-~ It will be read for the first time. // True in a sense, but the point is that it will finally be reliable.
+~ Only then will it be widely read. // Verification finally makes the report dependable, regardless of its audience.
 - It will become more exciting. // The author promises accuracy, not excitement.
 x It will be shorter. // Length is not discussed.
 ^ Скорее наоборот — она впервые станет новостью

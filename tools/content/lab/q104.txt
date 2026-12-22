@@ -2,7 +2,7 @@
 = The fish in the river died not because of the factory, as the newspapers first wrote. Scientists established that the cause was the heat: warm water is short of oxygen.
 ? Why did the fish die?
 + The heat left the water without enough oxygen.
-~ Because of a natural cause.
+~ The heat caused a shortage of food for the fish.
 - The factory upstream polluted the river with its waste.
 x Poachers poisoned the water to catch more fish.
 ! «Не из-за завода, как сначала писали» corrects the first reports; the colon then explains how heat kills fish.
@@ -11,7 +11,7 @@ x Poachers poisoned the water to catch more fish.
 = The city produces a thousand tons of trash a day. Only every tenth ton of it is recycled.
 ? How much trash goes unrecycled each day?
 + Nine hundred tons.
-~ Most of it.
+~ Eight hundred tons.
 - A hundred tons.
 x The whole thousand tons.
 ! Every tenth ton of a thousand is a hundred recycled, leaving nine hundred. A hundred is what is recycled.
@@ -20,7 +20,7 @@ x The whole thousand tons.
 = The company planted a thousand trees and announced it in all the newspapers. Of the fact that in the same year it cut down a hundred hectares of forest there was not a word in the papers.
 ? What does the comparison suggest?
 + The planting served as publicity that hid far greater damage.
-~ The company told only part of the story.
+~ News of the planting came after criticism of the logging.
 - The company restored more forest than it cut.
 x The newspapers refused to print the company's news.
 ! A thousand trees against a hundred hectares, loud about one and silent about the other: the contrast is the point.
@@ -29,7 +29,7 @@ x The newspapers refused to print the company's news.
 = Twenty years ago it was not safe to swim in our river. Every summer schoolchildren cleaned its banks, wrote letters and went to the factory. Yesterday we saw trout in the river for the first time.
 ? What is the writer's tone?
 + Quiet pride: years of work have brought the river back.
-~ Pleased.
+~ Relief that the river has begun to recover on its own.
 - Ironic: a single fish after twenty years of effort.
 x Worried about the state of the river.
 ! The last sentence is the reward for the twenty years before it: trout live only in clean water. Nothing is mocked.
@@ -38,7 +38,7 @@ x Worried about the state of the river.
 = This species of bird is under threat of extinction: fewer than a hundred pairs remain in the wild.
 ? What is said about the species?
 + So few birds remain that the species may disappear.
-~ The species has become rare in the wild.
+~ Its numbers have stabilized just above the danger level.
 - It has already died out completely in the wild.
 x Its numbers are growing again after years of decline.
 ! «Под угрозой исчезновения» is a threat, not a fact accomplished: under a hundred pairs still live.
@@ -47,7 +47,7 @@ x Its numbers are growing again after years of decline.
 = An electric car emits no exhaust gases. But the electricity for it is often obtained by burning coal. The pollution does not disappear: it moves from the city to the power station.
 ? What is the main point?
 + Electric cars can shift pollution to another place without removing it.
-~ Electric cars are not as clean as they seem.
+~ They remove pollution from the city by eliminating it at the power station.
 - Electric cars produce no pollution of any kind.
 x Electric cars pollute cities more than ordinary cars.
 ! «Но» qualifies the first sentence, and the last one states the thesis with the image of pollution moving house.
@@ -56,7 +56,7 @@ x Electric cars pollute cities more than ordinary cars.
 = In the reserve hunting, fishing and mushroom-picking are forbidden. Tourists may walk only along three routes and only with a member of the reserve's staff.
 ? What may a tourist do in the reserve?
 + Walk a set route with a staff member.
-~ Visit it, but only under someone's supervision.
+~ Follow a marked route without a guide.
 - Walk anywhere he likes, as long as he does not hunt or fish there.
 x Pick mushrooms along the three marked routes.
 ! «Только… и только…» sets two limits at once: the routes and the escort. Mushroom-picking is banned outright.
@@ -65,7 +65,7 @@ x Pick mushrooms along the three marked routes.
 = The glacier is retreating by fifty meters a year. The sign "Edge of the glacier, 1990" now stands in the middle of a meadow, and from it the ice is half an hour's walk away.
 ? What does the sign show?
 + How far the ice has retreated since 1990.
-~ That the glacier has shrunk.
+~ The distance the ice has moved forward since 1990.
 - That the glacier has advanced right over the meadow since the sign was put up.
 x That the sign was put up in the wrong place.
 ! The sign marked the edge in 1990 and has not moved; the ice has, by half an hour's walk.

@@ -18,31 +18,31 @@
 * прежде всего — above all; успевать — to have time (to); чем больше, тем лучше — the more, the better; за сорок — over forty; ученик — pupil
 ? [main] What is the coach's central message?
 + Interest and work matter more than winning. // She begins with interest, calls sport work, and plays down victories and champions throughout.
-~ Children should enjoy sport. // True, but it leaves out what she says about work and about losing.
+~ Working hard matters only when it leads to victories. // She treats effort and enjoyment as worthwhile apart from results.
 - Children should not compete at all, she says. // She speaks of victories coming in time; she does not reject competition.
 x Winning is the whole point of sport. // That is the interviewer's suggestion, which she corrects.
 ^ С интереса | Спорт — это прежде всего работа
 ? [purpose] Why does she mention her best student?
 + Those who can bear losing may win later. // He is her proof for «победы приходят к тем, кто умеет проигрывать».
-~ To give an example of a student who succeeded. // True, but the point of the example is his two years of defeats.
+~ Early winners learn to tolerate defeat more quickly. // Her example starts with losing and shows how persistence can pay off.
 - To show that talent can be seen from the first day. // He lost to everyone for two years.
 x To show that a child who keeps losing ought to be moved to another sport. // He stayed and reached the national team.
 ^ Мой лучший ученик первые два года проигрывал всем
 ? [detail] What does she advise parents to ask their child?
 + Whether it was interesting. // «Спросите, было ли ему интересно», not whether he won.
-~ How the training went. // True in spirit, but she names the exact question.
+~ Whether it was easy. // She values interest over ease or results.
 - Whether the coach was strict. // Strictness is not mentioned.
 x How many points he scored. // That is the kind of question she warns against.
 ^ Спросите, было ли ему интересно
 ? [infer] What does she think of the training load for a ten-year-old?
 + Limited, with time left for play. // She quotes the parents' rule and answers it with «на самом деле».
-~ It should be limited. // True, but she says why and how.
+~ An adult schedule with extra play afterward. // The load itself should be limited for a child.
 - It should be as heavy as possible, since that is how champions are made. // That is the view she argues against.
 x Children of ten should not train at all. // She recommends two or three times a week.
 ^ в десять лет ребёнок должен ещё успевать играть во дворе и читать книги
 ? [detail] What is she proud of?
 + That her former students still do sport in their forties. // «Я горжусь тем, что…» says so directly.
-~ That her students came to love sport for good. // True, but the text gives the fact that shows it.
+~ Her students still win competitions in their forties. // She is proud that they keep exercising. Competition is incidental.
 - The champions she has trained. // «Не чемпионами» rules this out in two words.
 x Her own victories as an athlete, which she lists one by one. // Her own career is not mentioned.
 ^ мои бывшие ученики до сих пор занимаются спортом
@@ -61,31 +61,31 @@ x Her own victories as an athlete, which she lists one by one. // Her own career
 * поражение — defeat; физкультура — physical education; восьмиклассник — eighth-grader; девятиклассник — ninth-grader; ноль — nil, zero; ученик — pupil
 ? [num] How many matches did 9B win?
 + Four. // Each class played five matches, and 9B lost only to the champion.
-~ All but one. // True, but the text lets you give the number.
+~ Three. // One loss in five games leaves four wins.
 - Five. // Five wins is the champion's record.
-x Three. // Three wins is the eighth-graders' record.
+x Two. // Two was 9B's lead in the deciding game. The class won four matches.
 ^ Играли шесть классов, каждый с каждым | проиграл только чемпиону
 ? [infer] What is unusual about the best player?
 + A girl from 9B beat even the winning captain. // «Из девятого „Б“» and «даже у капитана чемпионов».
-~ She did not lose a single game. // True, but the surprise is where she comes from and whom she beat.
+~ She plays for the champions but beat their captain. // She represents 9B, which did not win the tournament.
 - She is the captain of the winning class. // She beat that captain; she plays for 9B.
 x She was a teacher playing against the students. // Teachers will play only in the next tournament.
 ^ Она выиграла все свои игры, даже у капитана чемпионов
 ? [seq] How did the key match go?
 + 9B lost 2–3 after leading 2–0. // The third paragraph gives the turn in these words.
-~ The ninth-graders were ahead at first. // True, but it stops before the ending.
+~ 9B led 2–1 before losing 2–3. // They had a two-goal lead before the comeback.
 - The tenth-graders led throughout the match. // They were two–nothing down.
 x Both teams finished with the same score. // 10A won three–two.
 ^ Девятиклассники выигрывали два — ноль, но потом устали и проиграли
 ? [detail] What will be new about the next tournament?
 + Spring, and teachers may play. // Both points are in the last sentence.
-~ More people will be able to take part. // True, but the text says who.
+~ Spring, with teachers as referees. // The change lets teachers take part as players.
 - It will be for teachers only. // «Не только ученики, но и учителя»: both.
 x It will be a soccer tournament, held outdoors on the school field. // The sport is not said to change.
 ^ играть смогут не только ученики, но и учителя
 ? [num] How many matches did each class play?
 + Five. // Six classes, «каждый с каждым»: one match against each of the other five.
-~ Several. // True, but the number can be worked out.
+~ Four. // The loss counts toward matches played too.
 - Six. // There are six classes, and no class plays itself.
 x Three. // Three is the eighth-graders' number of wins.
 ^ Играли шесть классов, каждый с каждым

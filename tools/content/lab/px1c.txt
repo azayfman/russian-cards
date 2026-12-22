@@ -10,25 +10,25 @@
 * няня — babysitter, nanny; согласиться — to agree; сладкое — sweets, candy; конфета — a piece of candy; полежать — to lie for a while; двор — courtyard; ремонт — repair works; забрать — to pick up; совещание — meeting; ремонт — construction, repairs
 ? [detail] What is the rule about candy?
 + One, and only after lunch. // «Только после обеда и не больше одной конфеты».
-~ Only a little, and not before her meal. // True, but how many is said.
+~ One just before lunch. // The timing is after lunch.
 - None at all today. // One is allowed after lunch.
 x As many as she likes, once she has had her sleep. // The limit is one, after lunch.
 ^ Сладкое можно только после обеда и не больше одной конфеты
 ? [cause] Why should they not walk in the park?
 + There is construction going on there. // «Там сейчас ремонт».
-~ The park is not a good place just now. // True, but the note says why.
+~ Work starts in the park tomorrow. // The construction is already underway.
 - The park is too far for Masha to walk. // Distance is not mentioned; the reason is the works.
 x The courtyard is being repaired. // The works are in the park; the courtyard is where they are told to go.
 ^ Гулять идите во двор, а не в парк: там сейчас ремонт
 ? [infer] When is there no point in calling the writer of the note?
 + From two to three. // «С двух до трёх я на совещании и ответить не смогу».
-~ For part of the afternoon. // True, but the hour is given.
+~ Between three and four. // The unavailable hour ends at three.
 - After five, once Grandma has come. // Nothing says she cannot answer then.
 x At any time: no number has been left. // The number is on the table.
 ^ с двух до трёх я на совещании и ответить не смогу
 ? [seq] How does Masha's day go, and at what times?
 + Lunch at one, rest till three, Grandma at five. // Each time is given in the note.
-~ Lunch, then a rest, then Grandma. // True, but the hours are stated.
+~ Lunch at one, rest until four, Grandma at five. // The rest ends at three.
 - A walk, lunch at three and sleep until five. // Three is when her rest ends, and five is when Grandma comes.
 x Lunch at one, and Grandma takes her straight after. // Grandma comes only at five.
 ^ Маша обедает в час | После еды она спит до трёх | В пять придёт бабушка и заберёт Машу
@@ -41,21 +41,21 @@ x Lunch at one, and Grandma takes her straight after. // Grandma comes only at f
 * репетитор — tutor; курс — year (of university); домашнее задание — homework; контрольной — test; занятие — lesson; будни — weekdays; онлайн — online; стоить — to cost; идёт час — lasts an hour
 ? [detail] Where can a lesson take place?
 + At her place or online, not at the student's. // «У меня дома или онлайн»; «к ученикам домой не езжу».
-~ At the tutor's home, for 800 rubles a lesson. // True, but there is a second way.
+~ At the teacher's home only. // She also offers lessons online.
 - At the student's own home, for 800 rubles, or online for 600. // «К ученикам домой не езжу».
 x Online only. // Lessons at her home are offered too.
 ^ Занятия у меня дома или онлайн | К ученикам домой не езжу
 ? [detail] How can a family pay less?
 + Online lessons, or a month paid at once. // Online lessons cost less, and with a month paid at once every fifth lesson is free.
-~ By choosing online lessons. // True, but there is a second saving.
+~ Book a month and pay after the last class. // The monthly reduction depends on paying up front.
 - By taking the lessons on Saturday. // Saturday is only a time when she is free.
 x In no way: a lesson always costs 800 rubles. // Online it costs 600.
 ^ онлайн — 600 | Если заплатить сразу за месяц, каждый пятый урок бесплатный
 ? [infer] Which schedule rules out lessons with Darya?
-+ Weekday mornings only. // She offers weekdays after four and Saturday before lunch.
-~ Weekdays at an unspecified time. // Some weekday slots work. We would need to know the hour.
-- Saturdays before lunch. // That is one of the times she offers.
-x Weekdays after 4 p.m. // Those times are explicitly available.
++ Only weekday mornings before lunch. // She offers weekdays after four and Saturday before lunch.
+~ Saturday mornings. // Darya offers Saturday lessons before lunch.
+- Weekdays at five. // Five is after four, when Darya is available.
+x Fridays after six. // Friday evening fits her weekday schedule.
 ^ Свободное время есть в будни после четырёх и в субботу до обеда
 
 @ Парковка у торгового центра | объявление | The parking lot at the shopping center
@@ -66,19 +66,19 @@ x Weekdays after 4 p.m. // Those times are explicitly available.
 * водитель — driver; парковка — parking lot, parking; покупатель — customer; чек — receipt; выезд — exit (for cars); оплатить — to pay for; автомат — machine; талон — ticket; штраф — fine; выехать — to drive out; оплата — payment; отсканируйте — scan; до того, как — before; торгового центра — of the shopping center
 ? [num] A driver who bought nothing parks for four hours. What does he pay?
 + 200 rubles. // Two hours are free, then two hours at 100 rubles each.
-~ Something for the last two hours. // True, but the sum can be worked out.
+~ 150 rubles. // Four hours without a purchase comes to 200 rubles.
 - 400 rubles. // The first two hours are free.
 x Nothing. // Only the first two hours are free.
 ^ Первые два часа парковка бесплатная | Каждый следующий час стоит 100 рублей
 ? [detail] Where and when is the parking paid for?
 + At the machine by the entrance, before getting into the car. // «В автомате у входа до того, как вы сядете в машину».
-~ Before driving away. // True, but the place is named.
+~ At the exit machine after getting into the car. // Payment is on foot by the entrance.
 - At the exit, on the way out. // «На выезде оплаты нет».
 x At the supermarket checkout. // The supermarket gives a receipt, not a parking payment.
 ^ Оплатить парковку нужно в автомате у входа до того, как вы сядете в машину | На выезде оплаты нет
 ? [infer] Why is it unwise to leave a car there late in the evening?
 + The car is locked in from eleven at night until seven in the morning. // «Парковка закрыта, и выехать нельзя».
-~ The lot closes for the night and reopens in the morning. // True, but the consequence is that the car is shut in.
+~ The car is inaccessible from midnight to seven. // Lockup starts an hour earlier.
 - Parking there at night costs five hundred rubles more. // Five hundred rubles is the fine for a lost ticket.
 x The parking lot is free only at night. // At night it is closed.
 ^ Ночью, с 23:00 до 7:00, парковка закрыта, и выехать нельзя
@@ -91,19 +91,19 @@ x The parking lot is free only at night. // At night it is closed.
 * ветеринарный — veterinary; приём — appointment; по записи — by booking; животное — animal; тяжёлое состояние — serious condition; очередь — line; прививка — vaccination; бешенство — rabies; поводок — leash; переноска — carrier; кормить — to feed; кошка — cat
 ? [detail] Which animals are seen without waiting?
 + Those in a serious condition. // «Животных в тяжёлом состоянии принимаем без очереди».
-~ Certain animals, as an exception. // True, but the notice says which.
+~ Those with appointments for the same day. // Urgency, rather than a booked time, determines priority.
 - Dogs and cats that come for a vaccination. // Nothing exempts them from booking.
 x None: everything is by booking only. // An exception is made for serious cases.
 ^ животных в тяжёлом состоянии принимаем без очереди
 ? [detail] What is free on October 12?
 + Rabies vaccinations for dogs and cats. // «Прививки от бешенства для собак и кошек делаем бесплатно».
-~ Vaccinations, on one day only. // True, but which, and for which animals, is said.
+~ Rabies shots for dogs alone. // Cats are included too.
 - Every appointment for cats, dogs and birds. // Only the rabies vaccination, and birds are not included.
 x Passports for animals. // The passport is something to bring.
 ^ прививки от бешенства для собак и кошек делаем бесплатно
 ? [detail] How should an owner prepare a cat for the vaccination?
 + Bring the cat in a carrier with its passport after a two-hour fast. // All three are in the notice.
-~ Use a carrier to transport the cat to the vaccination center. // True, but there is more.
+~ Bring a carrier and passport after one hour without food. // The required fast is two hours.
 - Feed the cat well and bring it to the appointment on a leash. // The leash is for dogs, and the animal should not be fed beforehand.
 x Take the cat's passport to the appointment and leave the cat at home. // The animal itself must come.
 ^ кошки — в переноске | не кормите животное за два часа до прививки | С собой возьмите паспорт животного
@@ -122,19 +122,19 @@ x Take the cat's passport to the appointment and leave the cat at home. // The a
 * лифт — elevator; управляющую компанию — the management company; мастер — repairman; деталь — part; грузовой — freight (elevator); включить — to switch on; чётный — even-numbered; этаж — floor; пешком — on foot; то есть — so, that is
 ? [seq] When will the broken elevator work again?
 + On Thursday at the earliest. // «Её привезут только в четверг».
-~ Not today, though the repairman comes. // True, but the day is given.
+~ By Thursday at the latest. // Thursday is the earliest possible date.
 - Today after two, as soon as the repairman has come. // He comes today, but the part he needs arrives only on Thursday.
 x It is already working. // «Лифт опять не работает».
 ^ нужна новая деталь, а её привезут только в четверг
 ? [detail] What will the neighbors be able to use from this evening, and what is the catch?
 + The freight elevator, even floors only. // «Включат уже сегодня вечером»; «только на чётных этажах».
-~ The second elevator, which is for freight. // True, but with a limitation.
+~ The freight lift serving odd floors only. // It stops at even numbers.
 - The freight elevator, which stops on every floor. // It stops on even-numbered floors only.
 x Only the stairs. // A second elevator is switched on this evening.
 ^ второй лифт, грузовой, включат уже сегодня вечером | он останавливается только на чётных этажах
 ? [infer] Why will Irina walk one floor?
 + The freight elevator skips odd floors like hers. // She can ride to an even floor next to hers and walk one flight.
-~ The freight elevator does not stop at her floor. // True, but why not can be worked out.
+~ The elevator stops only on odd floors. // It skips odd floors, including hers.
 - The freight elevator goes no higher than the eighth floor. // It stops on even floors; nothing says where it ends.
 x She would rather walk than use an elevator. // She complains about having to walk.
 ^ Мне на девятый | он останавливается только на чётных этажах
@@ -147,19 +147,19 @@ x She would rather walk than use an elevator. // She complains about having to w
 * расписание — schedule; будни — weekdays; отправляться — to depart; рейс — run, service; пенсионер — senior, retiree; водитель — driver; оплата — payment; наличные — cash; дневной — midday, daytime
 ? [num] How many buses leave the station on a Sunday?
 + Two buses leave at 7:15 and 18:00. // The midday run does not operate on weekends.
-~ Fewer than on a weekday. // True, but the number can be worked out.
+~ Two, at 7:15 and 19:10. // The second departure from the station is at 18:00. The later time is for the return.
 - Three buses, including the midday departure. // «В выходные дневного рейса нет».
 x None, because the route closes on Sundays. // Only the midday run is dropped.
 ^ В выходные дневного рейса нет | отправляется от вокзала в 7:15, 12:40 и 18:00
 ? [detail] What has changed about the last bus back to town?
 + It now leaves at 19:10 instead of the summer time of 20:30. // «В 19:10, а не в 20:30, как летом».
-~ The winter schedule has moved the departure to an earlier time. // True, but both times are given.
+~ It leaves at 19:30 instead of 20:30. // The departure moves up by eighty minutes from 20:30 to 19:10.
 - It now leaves at 20:30 instead of the former time of 19:10. // That was the summer time.
 x The winter timetable has dropped the final departure altogether. // It runs, only earlier.
 ^ Последний автобус из Ключей в город уходит в 19:10, а не в 20:30, как летом
 ? [detail] What does a senior need for the trip?
 + 45 rubles in cash, to pay the driver. // Half fare; «оплата только наличными».
-~ Half the usual fare, which is 45 rubles. // True, but how it is paid matters too.
+~ Pay the driver 45 rubles by card. // The driver takes cash.
 - A bank card, to pay 45 rubles at the station. // The driver sells the tickets, and for cash only.
 x 90 rubles. // That is the full fare.
 ^ для школьников и пенсионеров — 45 | Билеты продаёт водитель, оплата только наличными
@@ -172,25 +172,25 @@ x 90 rubles. // That is the full fare.
 * посетитель — visitor; посылка — package; выдавать — to give out; окно — window, counter; марка — stamp; код — code; храниться — to be kept; обратно — back; доверенность — written authorization; её — it
 ? [detail] Where does one go now to pick up a package?
 + To window 4. // «Посылки выдают в окне № 4, а не в окне № 1».
-~ To a different window from before. // True, but its number is given.
+~ At window 3. // Collection has moved to window four.
 - To window 1, where packages and stamps are now handled together. // Window 1 is now only for letters and stamps.
 x Nowhere: packages are no longer given out here. // They are given out at window 4.
 ^ посылки выдают в окне № 4, а не в окне № 1
 ? [detail] What is needed to pick up one's own package?
 + A passport and the code from the text message. // «Нужен паспорт и код из сообщения».
-~ A document. // True, but a code is needed too.
+~ A passport and a printed receipt. // The other required item is the code sent by text.
 - A passport and a written authorization from the sender. // The authorization is needed only when picking up for someone else.
 x Stamps. // Stamps are simply sold at window 1.
 ^ нужен паспорт и код из сообщения, которое пришло на ваш телефон
 ? [infer] What has happened to a package that nobody has come for in three weeks?
 + It has been sent back. // It is kept for fifteen days and then returned.
-~ It is no longer at the post office. // True, but the notice says where it went.
+~ It is waiting for the sender to collect it there. // The post office has already returned the parcel.
 - It is still waiting at window 4. // A package is kept only fifteen days.
 x It has been given to a neighbor. // Without a written authorization nobody else can pick it up.
 ^ Посылка хранится на почте пятнадцать дней | После этого её отправляют обратно
 ? [vocab] What does «по доверенности» mean in the last sentence?
 + With a written authorization. // «Доверенность» is a signed paper that lets one person act for another.
-~ With that person's permission. // True, but it must be in writing: a formal document.
+~ With the owner's verbal permission. // The authorization must be in writing.
 - With that person's passport and code. // The passport and code are what you need for your own package.
 x In that person's presence. // The point is that the other person is not there.
 ^ Получить посылку за другого человека можно только по доверенности
@@ -203,25 +203,25 @@ x In that person's presence. // The point is that the other person is not there.
 * дача — dacha, summer house; ведро — bucket; крыльцо — porch; кран — faucet (tap); мытьё — washing; питьевой — drinking; печка — stove; топить — to light, heat; обогреватель — heater; мусор — trash; участок — plot; лаять — to bark; кусаться — to bite; его — it; увезти — to take away
 ? [detail] Which water may guests drink?
 + Only the bottled water in the kitchen. // «Питьевая вода — в больших бутылках на кухне».
-~ Not the water from the kitchen faucet. // True, but the note also says which water to drink.
+~ Kitchen tap water once boiled. // The note specifies bottled water for drinking.
 - Water from the tap, once it has been boiled for tea. // Boiling is not mentioned; tap water is for washing only.
 x Any water in the house. // «Вода из крана только для мытья».
 ^ Питьевая вода — в больших бутылках на кухне | Вода из крана только для мытья
 ? [cause] Why should guests take their trash away with them?
 + It is collected only once a month. // «Машина за ним приезжает только раз в месяц».
-~ It would otherwise lie there for a long time. // True, but the note says why.
+~ The truck comes twice a month. // Collection is monthly.
 - There are no trash cans on the plot. // Trash cans are not mentioned; the reason is the rare collection.
 x The trash truck never comes there. // It comes once a month.
 ^ машина за ним приезжает только раз в месяц
 ? [detail] How should guests keep warm?
 + With the electric heaters, not the stove. // «Печку… не топите: в доме есть электрические обогреватели».
-~ With what the house provides. // True, but one way is asked for and one ruled out.
+~ Use the stove once the heaters are on. // The instructions exclude using the stove.
 - By lighting the stove in the evenings, when it gets cold. // Guests are asked not to light it.
 x In no way: the house has no heating. // There are electric heaters.
 ^ Печку, пожалуйста, не топите: в доме есть электрические обогреватели
 ? [purpose] Why does the note mention the neighbors' dog?
 + So its barking won't scare them. // «Громко лает, но не кусается».
-~ To tell the guests about the dog next door. // True, but the point is to reassure them.
+~ To warn that the barking signals danger. // The note is meant to reassure guests about the sound.
 - To warn the guests to keep well away from it and from the fence. // It does not bite; the note reassures rather than warns.
 x To ask the guests to feed it. // Nothing is asked of them.
 ^ он громко лает, но не кусается
@@ -234,25 +234,25 @@ x To ask the guests to feed it. // Nothing is asked of them.
 * столовая — cafeteria; младший — junior; старший — senior; наличные — cash; оплачиваться — to be paid for; пополнить — to top up; накормить — to feed; сообщение — message; сайт — website; всё равно — all the same; карта — card; есть — to eat; её — it
 ? [detail] How is food paid for now?
 + With the school card, topped up online. // «Еда оплачивается школьной картой».
-~ Without cash. // True, but the notice says how instead.
+~ Top up the school card in cash at lunch. // The balance is replenished online.
 - In cash or with the school card, whichever the family finds easier. // «Платить наличными больше нельзя».
 x It is not: meals are now free for everyone. // Meals are paid for with the card.
 ^ еда оплачивается школьной картой | Платить наличными больше нельзя
 ? [detail] What happens to a child whose card is empty?
 + The child still gets lunch and the parents are notified. // «Всё равно накормят, а родителям придёт сообщение».
-~ The child gets something to eat at school. // True, but the parents hear about it too.
+~ Lunch is served after a parent adds funds. // The child eats even before the balance is restored.
 - The child must bring food from home that day. // Bringing food is allowed, not required.
 x The child is turned away without a meal. // «Ребёнка всё равно накормят».
 ^ ребёнка всё равно накормят, а родителям придёт сообщение
 ? [detail] When do the older students have breakfast?
 + After the second lesson. // «Для старших — после второго».
-~ Later than the younger ones. // True, but the lesson is named.
+~ Before the second lesson. // Older students eat after that lesson.
 - After the first lesson. // That is breakfast for the lower grades.
 x At 12:30. // That is when lunch begins.
 ^ Завтрак для младших классов — после первого урока, для старших — после второго
 ? [main] What is the notice mainly about?
 + New rules for meals and paying at school. // Breakfast times, payment by card, what happens with an empty card, food from home.
-~ A school card that parents top up online. // True, but that is one of the new rules.
+~ Changes to meal times with payment staying the same. // The notice changes both arrangements.
 - Free meals for every student from Monday. // Meals are paid for with the card.
 x The cafeteria closing for repairs. // It works «по-новому»; it does not close.
 ^ С понедельника столовая работает по-новому
@@ -265,19 +265,19 @@ x The cafeteria closing for repairs. // It works «по-новому»; it does 
 * автосервис — garage, car repair shop; масло — oil; передний — front; задний — rear; шина — tire; состояние — condition; мастер — mechanic; заметить — to notice; фара — headlight; лампа — bulb; сумма — total, sum; забрать — to pick up; стоить — to cost
 ? [detail] What work has been done on the car?
 + The oil and the two front tires have been changed. // «Мы поменяли масло и две передние шины».
-~ What Viktor asked for. // True, but the message says what that was.
+~ Oil and both rear tires were replaced. // The two replacements were at the front.
 - The oil, all four tires and a bulb have been changed. // The rear tires did not need it, and the bulb has not been changed yet.
 x None yet: the car is not ready. // «Ваша машина готова».
 ^ Мы поменяли масло и две передние шины, как вы просили
 ? [num] What will Viktor pay if he agrees to the new bulb?
 + 9,600 rubles. // 9,200 and 400.
-~ A little more than 9,200 rubles. // True, but the sum can be worked out.
+~ 9,500 rubles. // The extra bulb brings the bill to 9,600.
 - 9,200 rubles. // That is the total «без лампы».
 x 400 rubles. // That is the bulb alone.
 ^ Общая сумма без лампы — 9200 рублей | Лампа стоит 400 рублей
 ? [detail] When can he pick up the car?
 + Today by eight or from nine tomorrow. // «Сегодня до восьми или завтра с девяти».
-~ Today or tomorrow, but not on Sunday. // True, but the hours are given.
+~ Until nine today or from eight tomorrow. // The closing and opening hours are reversed.
 - On Sunday from nine, when the garage is quiet. // On Sunday the garage is closed.
 x Not before next week. // It is ready today.
 ^ Забрать машину можно сегодня до восьми или завтра с девяти

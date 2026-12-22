@@ -2,25 +2,25 @@
 = Our apartment is big and light. There are three rooms in the apartment. My room is small but beautiful.
 ? What is said about the speaker's own room?
 + It is small, but the speaker finds it beautiful.
-~ It is one of three rooms.
+~ A small room that he finds too dark.
 - It is big and light, like the whole apartment.
 x It is ugly.
 ! «Большая и светлая» describes the apartment; the room is «маленькая, но красивая».
 
 [infer] — Какая сегодня погода? — Дождь и ветер. — А в Москве? — В Москве снег.
 = "What is the weather like today?" "Rain and wind." "And in Moscow?" "In Moscow there is snow."
-? Where are the speakers?
-+ Not in Moscow.
-~ In a rainy place.
-- In Moscow.
-x Somewhere near Moscow with heavy snow.
+? What can you infer from the question about Moscow?
++ Rain and wind here, snow in Moscow.
+~ Snow here, rain in Moscow.
+- They are in Moscow with wind and snow.
+x The snow has stopped and it is now raining in both places.
 ! «А в Москве?» sets Moscow apart from where they are; the snow is there, the rain here.
 
 [ref] В комнате диван и стол. Он новый, а диван старый.
 = In the room there are a sofa and a table. It is new, and the sofa is old.
 ? What is new?
 + The table.
-~ One piece of furniture.
+~ The table and the sofa.
 - The sofa.
 x The room itself.
 ! «Он новый, а диван старый»: the sofa is named as the old one, so «он» is the table.
@@ -28,17 +28,17 @@ x The room itself.
 [num] Наша квартира на восьмом этаже. Мой брат тоже тут: его квартира — на шестом.
 = Our apartment is on the eighth floor. My brother is here too: his apartment is on the sixth.
 ? How many floors apart are the two apartments?
-+ Two.
-~ A few floors.
++ Two floors.
+~ Three floors.
 - Six floors.
-x No floors apart.
+x They share a floor.
 ! Eight minus six is two. Six is the brother's floor, not the distance between them.
 
 [detail] В нашей квартире две комнаты. Первая комната большая, там диван и полка. Вторая — маленькая: там только стол и стул.
 = There are two rooms in our apartment. The first room is big; there is a couch and a shelf there. The second is small: there are only a table and a chair.
 ? What is in the small room?
 + Only a table and a chair.
-~ Some furniture.
+~ A table and a shelf.
 - A couch and a shelf.
 x Nothing at all.
 ! «Вторая — маленькая: там только стол и стул». The couch and the shelf are in the first, big room.
@@ -47,43 +47,43 @@ x Nothing at all.
 = The boy is already at home, and the girl is still at school.
 ? What do «уже» and «ещё» tell us?
 + Only the boy has made it home so far.
-~ The children are in different places.
+~ The boy is home and the girl has just left school.
 - Both children are already at home.
 x Both children are still at school.
 ! «Уже дома»: he is home by now. «Ещё в школе»: she is still there.
 
 [ref] — Где мой новый синий журнал? — Он на полке. — А старый? — Старый — на диване.
 = "Where is my new blue magazine?" "It is on the shelf." "And the old one?" "The old one is on the couch."
-? Where is the old magazine?
-+ On the couch.
-~ Not on the shelf.
-- On the shelf with the new one.
-x Out in the yard.
+? How are the two magazines arranged?
++ Old on the sofa, new on the shelf.
+~ Both are on the couch.
+- New on the couch, old on the shelf.
+x Both outside in the yard.
 ! «Он на полке» is the new blue one; «старый — на диване».
 
 [detail] Это мой двор. Тут новая белая машина и старая чёрная машина. Белая — моя, а чёрная — не моя.
 = This is my yard. Here are a new white car and an old black car. The white one is mine, and the black one is not mine.
 ? Which car is the speaker's?
 + The new white one.
-~ A car in the yard.
+~ The old white one.
 - The old black one.
 x Neither of them.
 ! «Белая — моя», and the white car is the new one. «Чёрная — не моя».
 
 [detail] — Где девочка? — Она в магазине. — А мальчик? — Мальчик на улице, во дворе.
 = "Where is the girl?" "She is in the store." "And the boy?" "The boy is outside, in the yard."
-? Where is the boy?
-+ Out in the yard.
-~ Not in the store.
-- In the store.
-x At school.
+? Where are the two children?
++ The boy is in the yard, the girl in the store.
+~ Both children are in the yard.
+- Both children are in the store.
+x The boy is in the store, the girl in the yard.
 ! «Мальчик на улице, во дворе». The store is where the girl is.
 
 [ref] Это наш новый дом, а это старый. Новый дом большой и красивый, а старый — маленький.
 = This is our new house, and this is the old one. The new house is big and beautiful, and the old one is small.
-? Which house is small?
-+ The old one.
-~ Not the new one.
-- The beautiful new one.
-x Both of them.
+? How do the two houses differ?
++ The old one is small and the new one is large.
+~ The old one is larger but less attractive.
+- The old house is large and the new one small.
+x Both houses are small.
 ! «А старый — маленький». «Большой и красивый» describe the new house.

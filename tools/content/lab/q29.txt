@@ -2,7 +2,7 @@
 = The apartment costs forty thousand rubles a month, and utilities another five thousand. The landlord asks for the first and last month to be paid at once, utilities included.
 ? How much has to be paid at the start?
 + Ninety thousand rubles.
-~ More than two months' bare rent.
+~ Ninety-five thousand rubles.
 - Eighty thousand rubles for two months.
 x Forty-five thousand rubles.
 ! One month with utilities is 45 thousand, and two months are asked for at once. Eighty thousand leaves out the utilities; forty-five is a single month.
@@ -11,7 +11,7 @@ x Forty-five thousand rubles.
 = The advertisement said: "a cozy apartment near the metro". It turned out that "near" meant twenty minutes by bus and "cozy" meant eighteen square meters.
 ? What does the speaker think of the advertisement?
 + It dressed up a small, badly placed apartment in flattering words.
-~ It did not describe the apartment accurately.
+~ The apartment was as spacious as advertised but poorly located.
 - It was accurate: the apartment is cozy and near the metro.
 x It hid the fact that the apartment had no kitchen.
 ! The quotation marks around «рядом» and «уютная» set the ad's words against the facts. No kitchen is mentioned.
@@ -20,7 +20,7 @@ x It hid the fact that the apartment had no kitchen.
 = We moved not because the old apartment was bad. It was simply that our son started school, and the school was right across town.
 ? Why did the family move?
 + To live closer to their son's school.
-~ For family reasons.
+~ To move their son to a better school.
 - Because the old apartment was in poor condition.
 x Because the rent on the old place had gone up.
 ! «Не потому, что… плохая» rules out the apartment itself; «просто» introduces the real reason. Rent is not mentioned.
@@ -29,7 +29,7 @@ x Because the rent on the old place had gone up.
 = In the living room there are a sofa, two armchairs and a coffee table. There is no television: the hosts believe that guests come to talk.
 ? Why is there no television in the living room?
 + The room is meant for talk.
-~ It is the hosts' own choice.
+~ They keep it free for listening to music.
 - There is no space for one in the room.
 x The television is away being repaired this week.
 ! The colon introduces the reason: guests come to talk. Nothing is said about space or repairs.
@@ -38,7 +38,7 @@ x The television is away being repaired this week.
 = First we painted the walls, then laid a new floor, and only after that brought the furniture. The neighbors advised doing it the other way around, and it is a good thing we did not listen to them.
 ? What did they do last?
 + Brought in the furniture.
-~ Furnished the apartment.
+~ Moved the furniture out.
 - Painted the walls, after the new floor.
 x Laid the new floor, after the furniture had been brought in and arranged.
 ! «Только после этого привезли мебель». The neighbors' advice was the reverse order, and it was not followed.
@@ -47,7 +47,7 @@ x Laid the new floor, after the furniture had been brought in and arranged.
 = The neighbor upstairs has been renovating for a third year now. I know his schedule better than my own: at eight in the morning he starts, at nine in the evening he finishes. On Sundays he rests, and I cannot fall asleep for the silence.
 ? What is the speaker's tone?
 + Weary humor: the speaker has grown so used to the noise that he jokes about missing it.
-~ Fatigue: the speaker is tired of listening to the noise.
+~ Dry amusement at the one day the neighbor actually makes noise.
 - Gratitude: the speaker appreciates the peace and quiet on Sundays.
 x Admiration: the speaker thinks highly of the neighbor's hard work.
 ! «Не могу уснуть от тишины» is a joke built on exasperation: three years of noise have become the norm.
@@ -56,7 +56,7 @@ x Admiration: the speaker thinks highly of the neighbor's hard work.
 = We hung the rug on the wall, and stood the painting on the floor by the window: it turned out to be too heavy for the nail.
 ? What was too heavy for the nail?
 + The painting.
-~ Something meant for the wall.
+~ The painting and the rug together.
 - The rug.
 x The window frame.
 ! «Она… тяжёлой» is feminine, like «картина»; «ковёр» is masculine and is already on the wall.
@@ -65,7 +65,7 @@ x The window frame.
 = The rental agreement forbids keeping animals. The landlady came without warning, saw a cat on the sofa and said only: "What a beauty. What is her name?"
 ? What does the landlady's reaction show?
 + She will let the breach pass.
-~ She likes the cat.
+~ She will allow it if the tenants pay extra.
 - She is about to end the rental agreement and look for other tenants.
 x She did not notice the cat on the sofa.
 ! «Сказала только» stresses what she did not say: nothing about the agreement. Liking the cat is true, but the point is the rule she lets pass.
@@ -74,7 +74,7 @@ x She did not notice the cat on the sofa.
 = We rent a two-room apartment on the third floor, and rent out our own one-room apartment to students.
 ? What does «сдаём» mean here?
 + We rent it out to students.
-~ Other people live in it.
+~ We sublet a room from students.
 - We rent it ourselves: we pay the students for it.
 x We have sold it.
 ! «Снимать» is to rent from someone; «сдавать» is to rent out to someone. The apartment is «свою», so the family owns it.
@@ -83,7 +83,7 @@ x We have sold it.
 = Young families more and more often choose not the center but the new districts on the outskirts. The apartments there are bigger and cheaper, and there are playgrounds and schools nearby. True, the journey to work takes more than an hour.
 ? What is the main idea?
 + Young families accept a long commute in exchange for bigger, cheaper homes with schools and playgrounds nearby.
-~ Young families increasingly prefer the outskirts.
+~ Families accept smaller homes outside town to save money and shorten the trip to school.
 - Apartments on the outskirts are bigger and cheaper, with schools and playgrounds nearby.
 x Young families are moving back to the center.
 ! The text gives the choice, its reasons and, after «правда», its price. The drawback is part of the picture.
@@ -92,7 +92,7 @@ x Young families are moving back to the center.
 = Dear residents! On May 12 and 13 there will be no hot water in the building: repairs. Please draw water in advance. We apologize for the inconvenience.
 ? What is this notice for?
 + To warn residents of two days without hot water.
-~ To tell residents about repairs in the building.
+~ To announce a two-day cutoff of both hot and cold water.
 - To ask residents to use less hot water starting on May 12.
 x To complain about residents who waste water.
 ! The dates and «не будет горячей воды» are the news, and «просим набрать воду заранее» says how to prepare. The outage lasts two days, not for good.
@@ -101,7 +101,7 @@ x To complain about residents who waste water.
 = Grandmother has lived in the same apartment for forty years. Her children suggest she move to a new building with an elevator. She answers: "Here I know every step. And who will know me there?"
 ? Why does she not want to move?
 + She values being known by the people around her more than the comfort of an elevator.
-~ She is attached to her old home.
+~ She knows her neighbors but would move if the new building had a lift.
 - She is afraid of elevators.
 x She cannot afford a new apartment and has been unable to borrow the money for one.
 ! Her second sentence turns from the stairs to people: «кто будет знать меня?» Fear of elevators and money are not mentioned.

@@ -12,31 +12,31 @@
 * залог — deposit; пластиковый — plastic; напиток — drink; автомат — machine; превзойти ожидания — to exceed expectations; переработка — recycling; берег — bank; прежде — formerly; заметно — noticeably; очиститься — to become clean; неожиданный — unexpected; прибавка — supplement; карманные деньги — spending money; убираться — to be removed; брошенный — dropped, thrown away; критик — critic; окраина — outskirts; чистота — cleanliness; удвоить — to double; пенсионер — retiree; покупая — when buying; вернув — on returning; нашлись — turned up; обратная сторона — the downside
 ? [main] What is the overall assessment of the deposit scheme?
 + It helps the environment but distributes the cost unfairly. // Success in paragraphs two and three; the critics' point in paragraph four; the promise at the end.
-~ A success that has cleaned the river banks. // True, but the text gives a whole paragraph to its unfairness.
+~ It spreads the cost fairly but barely improves recycling. // The report praises the effect and questions the distribution of costs.
 - It has failed to improve conditions along the river. // Recycling rose from one bottle in ten to eight in ten.
 x The scheme has been abandoned for lack of machines. // More machines are promised.
 ^ Результат превзошёл ожидания | те, кому до автомата далеко, платят за чистоту больше остальных
 ? [infer] Why do people on the outskirts end up paying more?
 + Many never claim their deposit back. // «Многие не везут и просто теряют свои пять рублей».
-~ Returning bottles is harder for them. // True, but the text says what that costs them.
+~ They pay a higher deposit on each bottle. // The same deposit costs them more because fewer recover it.
 - Drinks cost more in their stores. // The deposit is the same five rubles everywhere.
 x They are fined monthly for unreturned bottles. // They lose the deposit; no fine is mentioned.
 ^ Автоматы стоят только в крупных магазинах, и жителям окраин приходится везти бутылки через весь город
 ? [infer] Why do ecologists value the retirees and schoolchildren?
 + They pick up scattered litter. // «Тот мусор, который труднее всего собрать, — брошенный в парках и на пляжах».
-~ They help clean the town and earn a little. // True, but the text says which trash they reach.
+~ They return only the bottles they buy themselves. // They collect discarded bottles left by others.
 - They buy the most drinks. // They collect other people's bottles.
 x They repair the machines. // Nothing of the kind is said.
 ^ так убирается именно тот мусор, который труднее всего собрать
 ? [num] By what factor has the share of recycled bottles grown?
 + Eightfold. // From one in ten to eight in ten.
-~ Several times over. // True, but the figures give the factor.
+~ Eight percentage points. // The final share is eight times the starting share.
 - Tenfold. // Ten is the number of bottles in the comparison.
 x Twofold, as with the machines. // Doubling refers to the promised number of machines.
 ^ Раньше на переработку попадала каждая десятая бутылка, теперь — восемь из десяти
 ? [detail] How does the deposit work?
 + People get their five-ruble deposit back when they return a bottle. // First paragraph.
-~ People get money when they return a bottle. // True, but it is their own deposit coming back, which the text spells out.
+~ Stores give five rubles above the original deposit. // The customer recovers the same five rubles previously paid.
 - The town pays five rubles from its own budget for each returned bottle. // The money returned is the deposit paid at purchase.
 x Bottles cost five rubles less if brought back. // The price rises by five rubles at purchase.
 ^ Покупая напиток, человек платит на пять рублей больше; вернув пустую бутылку в автомат, он получает эти деньги обратно

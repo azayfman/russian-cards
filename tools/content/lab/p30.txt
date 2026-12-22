@@ -12,31 +12,31 @@
 * назначена — scheduled; поужинать — to have dinner; лёгкий — light; полночь — midnight; постоянно — regularly; давление — blood pressure; запить — to wash down; глоток — sip; исключение — exception; украшение — jewelry; забрать — to pick up; взрослый — adult; садиться за руль — to get behind the wheel; сутки — twenty-four hours; накануне — the day before; возможно — possibly; перенести — to postpone; целые сутки — a full twenty-four hours
 ? [infer] A patient takes blood-pressure tablets every day. What may he swallow on Wednesday morning?
 + His usual tablets with one sip of water. // «Это единственное исключение».
-~ The tablets he takes every morning. // True, but the leaflet also allows one sip of water to wash them down.
+~ His regular tablets with a small breakfast. // The special allowance extends to one sip of water.
 - His tablets and a glass of water. // After midnight there is no water beyond the one sip.
 x Nothing at all, not even the tablets. // The tablets are the stated exception.
 ^ примите их утром как обычно и запейте одним глотком воды — это единственное исключение
 ? [infer] On which day can the patient expect to go home?
 + On Thursday. // The operation is on Wednesday, followed by one night in the hospital.
-~ The day after the operation. // True, but the day can be named.
+~ On Friday. // One night after Wednesday's surgery takes the patient to Thursday.
 - On Wednesday evening. // One night in the hospital is required.
-x On Friday. // Only one night is mentioned.
+x On Tuesday. // Tuesday comes before the scheduled operation.
 ^ Ваша операция назначена на среду | После операции вы проведёте в больнице одну ночь
 ? [cause] Why must someone else take the patient home?
 + He may not drive for a full day. // Given after the colon: «садиться за руль нельзя целые сутки».
-~ He will have spent a night in the hospital after an operation. // True, but the leaflet gives the actual rule: no driving for twenty-four hours.
+~ He must avoid driving for the rest of that morning. // The restriction lasts twenty-four hours.
 - He may not drive or take a bus for a day. // Only driving is forbidden; buses are not mentioned.
 x He will not be able to walk yet. // Only driving is forbidden.
 ^ садиться за руль нельзя целые сутки
 ? [seq] How long before the operation should the patient arrive?
 + An hour and a half. // Arrival by 7:30, operation at 9:00.
-~ Early on Wednesday morning. // True, but it does not say how long before: 7:30 against 9:00.
+~ An hour. // The interval from 7:30 to 9:00 is ninety minutes.
 - Half an hour. // That would be 8:30.
 x The evening before, on Tuesday. // The patient comes on Wednesday morning.
 ^ В среду приезжайте к 7:30
 ? [infer] What should a patient do who starts coughing on Tuesday?
 + Call the hospital. // «Позвоните нам: операцию, возможно, придётся перенести».
-~ Expect that the operation may have to be moved. // True, but it leaves out what he must do: call.
+~ Call only if a fever develops too. // Either a cough or a fever is enough to require a call.
 - Call the hospital to cancel the operation. // The operation may be postponed, not canceled, and the hospital decides.
 x Come as planned and tell the surgeon on Wednesday. // He must call the day before.
 ^ Если накануне у вас поднялась температура или начался кашель, позвоните нам
@@ -52,32 +52,32 @@ x Come as planned and tell the surgeon on Wednesday. // He must call the day bef
 = A year has passed. I still sometimes feel like a cigarette, usually after coffee. But non-smokers too sometimes feel like something. They simply do not do it.
 * бросать — to give up; хватать — to be enough, to last; измерить — to measure; анализ — test; удивиться — to be surprised; объяснить — to explain; некурящий — non-smoker; сигарета — cigarette; пройти — to pass; пугать — to frighten; по-прежнему — still, as before
 ? [main] What, in the narrator's view, finally worked?
-+ He began to think of himself as a nonsmoker. // «Он просто дал мне другое слово».
-~ What a doctor told him last year. // True, but the story says what was special about it: another word for himself.
++ He came to see himself as someone who no longer smoked. // «Он просто дал мне другое слово».
+~ He saw himself as an occasional smoker. // He identifies as a nonsmoker even when the urge returns.
 - The doctor's advice to stop trying to quit. // He did say «бросать курить вам не надо», but he meant that the narrator no longer smokes.
 x He started a new course of medication. // No medicine is mentioned.
 ^ Он просто дал мне другое слово
 ? [vocab] What does «меня хватало на месяц» mean?
 + Each attempt lasted about a month. // Six attempts, each lasting a month.
-~ He kept going back to smoking after a while. // True, but the phrase gives the length: a month.
+~ He tried again every month. // The month measures how long an attempt lasted.
 - He smoked one pack a month. // The phrase is about how long he held out, not about how much he smoked.
 x He needed a month to prepare for each attempt. // The month is how long each attempt lasted.
 ^ Каждый раз меня хватало на месяц
 ? [infer] What was the doctor trying to change when he said «бросать курить вам не надо»?
 + How his patient thought of himself. // He calls his patient a nonsmoker who sometimes wants a cigarette.
-~ How often his patient smoked. // Stopping was the aim. The question asks what the doctor hoped to change by using different words.
+~ How long his patient could go between cigarettes. // The doctor's distinction concerns identity rather than a timetable for smoking.
 - How his patient understood the test results. // The doctor had seen the results, but he did not explain them in this exchange.
 x How his patient measured his blood pressure. // The doctor took that measurement himself.
 ^ А вы просто больше не курите
 ? [infer] What is the point of the last two sentences?
 + Wanting a cigarette doesn't make him a smoker. // «Они просто этого не делают».
-~ He still feels like smoking after coffee. // True, but that is the sentence before; the point is that he does not act on it.
+~ The urge disappeared when he quit. // He can still want a cigarette without considering himself a smoker.
 - He expects to start smoking again within a year. // He places himself among those who «этого не делают».
 x Non-smokers secretly smoke too. // They want things and do not do them.
 ^ Но некурящим людям тоже иногда чего-то хочется
 ? [detail] What did the doctor not do, which the narrator thinks mattered?
 + He didn't scare him with illnesses. // «Он не пугал меня болезнями: о них я знал и сам».
-~ He didn't tell him things he already knew. // True, but vaguer: the text names what those things were, illnesses.
+~ He avoided asking about smoking. // He discussed smoking without resorting to frightening predictions.
 - He didn't examine him. // He took his blood pressure and looked at the tests.
 x He didn't explain what he meant. // «Бросают те, кто хочет вернуться, — объяснил он».
 ^ он не пугал меня болезнями

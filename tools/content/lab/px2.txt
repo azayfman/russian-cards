@@ -10,31 +10,31 @@
 * окраина — outskirts; загореться — to catch fire; склад — warehouse; строительные материалы — building materials; поступить — to come in; пожарный — fire (adj.), firefighter; охватить — to engulf; тушить — to extinguish; пламя — flames; переброситься — to jump across; гараж — garage; грузовик — truck; вывезти — to drive out, remove; на всякий случай — just in case; разместить — to accommodate; предварительный — preliminary; пострадать — to be hurt; сторож — watchman; хлопок — bang, pop; неисправный — faulty; электропроводка — wiring; исключать — to rule out; поджог — arson; владелец — owner; угрожать — to threaten; ущерб — damage; оцениваться — to be estimated; прибыть — to arrive; дом — building; около — about; потушен — put out
 ? [infer] What is known about the cause of the fire?
 + Wiring may be to blame, or arson. // «Могла стать» and «не исключают и поджог» are both hedged; the threats explain the second.
-~ Investigators have not settled on one cause yet. // True, but the report names the two versions and why the second exists.
+~ The threats make arson the leading theory. // They explain why the investigation includes arson. The report gives neither theory priority.
 - Faulty wiring, as investigators have firmly established. // «Могла стать» is a possibility, not a finding.
 x The watchman started it. // He only reported a bang and the fire.
 ^ Причиной пожара могла стать неисправная электропроводка, однако следователи не исключают и поджог
 ? [cause] Why were the residents of the nearby house moved?
 + As a precaution, as the wind spread the fire. // «На всякий случай»; the flames had already jumped to the garage.
-~ For their safety, since the fire was near their house. // True, but the text shows it was precaution, not rescue.
+~ The wind had already driven flames onto their roof. // The fire reached the garage. The evacuation was precautionary.
 - Because their house had caught fire. // Only the warehouse and the garage burned.
 x Because the school next to their house was on fire. // The school is where they sheltered.
 ^ Жителей ближайшего дома, около сорока человек, на всякий случай вывели на улицу и разместили в школе | пламя перебросилось на соседний гараж
-? [num] What happened to the trucks?
-+ One was lost. // Three stood there; «два из них удалось вывезти».
-~ Most of them were driven out in time. // True, but the count is given.
-- All three were saved. // Only two were driven out.
-x Two burned, and one was driven out. // The numbers are reversed.
+? [num] How many trucks did they manage to drive out?
++ Two trucks. // Three stood there; «два из них удалось вывезти».
+~ Only one of the three. // The account says that two trucks were driven out in time.
+- All three. // Only two were driven out.
+x None. // The report says they managed to drive two of the trucks out.
 ^ где стояли три грузовика | Два из них удалось вывезти
 ? [seq] How long did it take to put the fire out, counting from the first report?
 + Some three and a half hours. // From 2:40 to about six.
-~ Several hours, until the early morning. // True, but the times are given.
+~ About two hours and twenty minutes. // From 2:40 to 5:00 is two hours twenty. The fire was out around six.
 - Eight minutes, until the engines came. // That is how long the first engines took to arrive.
 x It burned until Wednesday evening, more than half a day. // By six in the morning it was out.
 ^ Сообщение о пожаре поступило в 2:40 | К шести утра пожар был потушен
 ? [infer] How firm is the statement that no one was hurt?
 + It is a first report and may still be corrected. // «По предварительным данным».
-~ It is what the officials on the spot are currently saying. // True, but the wording marks it as provisional.
+~ It is an estimate from the watchman. // The report labels the figure preliminary. The watchman describes the start of the fire.
 - It is certain. // «Предварительным» means preliminary.
 x It is false: forty people were injured. // Forty is the number moved to safety.
 ^ По предварительным данным, никто не пострадал
@@ -51,31 +51,31 @@ x It is false: forty people were injured. // Forty is the number moved to safety
 * возить — to transport; районный центр — district center; в одну сторону — one way; администрация — administration; объяснять — to explain; содержать — to maintain; физика — physics; заместитель главы — deputy head; заносить — to cover with snow; неделями — for weeks on end; оттуда — from there; старик — old man; проработавшая — who has worked; комментарий — comment; отказаться — to decline; учебный — school (adj.); колокол — bell; сосновка — (village name, from «сосна», pine); Вера — Vera (a name); молодые — the young; позвонить — to ring; двоих — two (children); проработавшая — who had worked
 ? [main] What is the central conflict in the report?
 + Schooling elsewhere versus the road and the village's future. // The parents grant the point about teachers but «боятся другого»: a snowbound road and the young leaving.
-~ The administration and the parents disagree about closing the school. // True, but they disagree about different things, which is the point.
+~ Parents favor a transfer while officials doubt the road is safe. // The officials favor moving students. The concerns about transport come from the village.
 - Parents deny that the big school teaches any better. // They agree that the village school lacks teachers.
 x Teachers are striking against the closure. // No strike is mentioned.
 ^ Родители согласны, что учителей не хватает, но боятся другого
 ? [infer] What do the parents accept in the officials' argument?
 + That the village school lacks teachers. // «Родители согласны, что учителей не хватает».
-~ Part of the argument, though not all of it. // True, but the text shows which part.
+~ That the larger school has too few teachers. // The shortage parents recognize is at their own village school.
 - That the building costs too much to keep. // That is the administration's argument; the parents agree only about the teachers.
 x Nothing: they reject all of it. // «Согласны» says otherwise.
 ^ Родители согласны, что учителей не хватает | учителей по физике и английскому в Сосновке нет уже три года
 ? [infer] What is Vera Kuznetsova's deeper fear?
 + That without a school the young will leave. // «Где нет школы, оттуда уезжают молодые… останутся одни старики».
-~ That the village has no future without its school. // True, but she explains the mechanism: the young leave.
+~ Closing the school will persuade older residents to move. // Her fear concerns the departure of younger generations.
 - That her children will have to board in town and come home only on weekends. // Boarding is not mentioned; the children are to travel daily.
 x That the teachers will lose their jobs. // She does not speak about the teachers.
 ^ где нет школы, оттуда уезжают молодые
 ? [tone] What does the last paragraph suggest about the principal?
 + The closure moves her too deeply for words. // Thirty years, no comment, and she rings the bell herself.
-~ She did not want to speak to the press. // True, but the bell shows her feeling.
+~ Her silence suggests relief that a decision has been made. // The emotional pause suggests distress over the loss of her school.
 - She agrees with the closure and is glad it is over. // Ringing the last bell herself after thirty years is not indifference.
 x She has already taken a job in the district center. // Nothing is said of her plans.
 ^ от комментариев отказалась | она сама позвонила в школьный колокол
 ? [detail] What practical problem with the bus do parents name?
 + In winter snow can stop it for weeks at a time. // «Автобус не ходит неделями».
-~ The winter road is unreliable. // True, but the text says how badly.
+~ The bus route shuts down throughout the winter. // Snow can interrupt it for weeks. A closure for the whole season goes further.
 - The journey costs more than most families in the village can pay. // Cost is not raised by the parents.
 x There is no bus at all. // A bus is planned from September.
 ^ Зимой дорогу заносит так, что автобус не ходит неделями
@@ -90,31 +90,31 @@ x There is no bus at all. // A bus is planned from September.
 * подорожать — to go up in price; в среднем — on average; пекарня — bakery; мука — flour; урожай — harvest; пшеница — wheat; подешеветь — to get cheaper; перевозка — transport, haulage; тариф — tariff; предприятие — business, enterprise; в отличие от — unlike; развозить — to deliver around; не хватать — to be short of; работник — worker; повышать — to raise; зарплата — wages; хлебозавод — bread factory; сорт — kind, variety; бюджет — budget; рассчитана — planned, designed; продлить — to extend; кроме того — besides; по словам — according to
 ? [main] What explains the rise in bread prices?
 + Higher electricity, daily delivery and labor costs. // The text denies the flour explanation and names the three real ones.
-~ Higher costs of power and transport since July. // True, but there is a third cause, wages, and the point that flour is not to blame.
+~ Power and transport rose along with the cost of flour. // Flour actually became a little cheaper. Wages are the other rising expense.
 - A poor harvest, which raised the price of flour. // The harvest was good and flour got cheaper.
 x An end to the financial assistance from the budget. // The assistance is still being paid; its end is a future risk.
 ^ Пекарни объясняют это не ценой муки | Главная причина — электричество и перевозки
 ? [cause] Why does transport weigh more on bread than on many other goods?
 + Bread has to be delivered fresh every morning. // «Нельзя привезти один раз в неделю: его развозят… каждое утро».
-~ Bread is delivered more often. // True, but the text explains how often and why it matters.
+~ It needs several deliveries during the night. // The requirement is for fresh bread each morning.
 - Bread is heavier to carry. // Weight is not mentioned.
 x Bread comes from other regions. // Nothing says it is brought from far away.
 ^ его развозят по магазинам каждое утро
 ? [cause] Why has the cheapest bread not yet gone up?
 + Regional aid lets the big factories hold prices down for now. // «Пока держат цены… потому что получают помощь».
-~ The big producers are holding their prices for now. // True, but the text says what allows them to.
+~ The region guarantees the price through next year. // The support currently runs only through this year.
 - The big factories pay less for electricity. // Tariffs rose for all businesses.
 x A regional law forbids raising their price. // No such law is mentioned.
 ^ Крупные хлебозаводы пока держат цены на самые простые сорта, потому что получают помощь из областного бюджета
 ? [infer] How should Gromov's remark about January be taken?
 + As conditional. // «Если её не продлят…»: it hinges on the aid.
-~ As a warning about prices next year. // True, but the condition is the essence of it.
+~ As a forecast if aid continues. // The risk he describes follows a failure to renew the aid.
 - As a firm announcement that prices rise in January. // He says «если» and «считает».
 x As a promise that the aid will be extended. // He does not say it will be.
 ^ Если её не продлят, в январе подорожает и самый дешёвый хлеб
 ? [detail] What extra difficulty do small bakeries have?
 + A shortage of workers that forces wages up. // «Не хватает работников, и им приходится повышать зарплаты».
-~ Higher wage costs. // True, but the text gives the reason for them.
+~ Falling wages are making staff leave. // The shortage pushes wages upward.
 - They get no flour from the new harvest. // Flour supply is not a problem.
 x They are closing one after another across the region. // Closures are not mentioned.
 ^ небольшим пекарням не хватает работников, и им приходится повышать зарплаты
@@ -135,31 +135,31 @@ x They are closing one after another across the region. // Closures are not ment
 * фельдшер — paramedic; скорая помощь — ambulance service; смена — shift; привыкать — to get used to; ожидание — expectation; вызывать — to call out; чудо — miracle; волшебник — wizard; беда — misfortune, trouble; смотря что — depending on what; одинокий — lonely; давление — blood pressure; формально — formally; ложный вызов — false call; сердиться — to be angry; спокойнее — quieter; выдержать — to last, endure; полгода — half a year; пациент — patient; история болезни — case history; анализ — test; работать на линии — to work on ambulance crews; самое трудное — the hardest thing; смотря — it depends
 ? [main] What does Laptev find hardest in his work?
 + People's hopes of a miracle. // «Труднее всего — ожидания людей… ждут чуда».
-~ The pressure put on him by patients. // True, but he says what kind of pressure.
+~ His own hopes of a miracle. // He means the expectations placed on the crew by others.
 - The blood, the night shifts and the lack of sleep that go with the job. // He names these only to set them aside.
 x False calls from lonely people. // He refuses to be angry about those.
 ^ Труднее всего — ожидания людей
 ? [infer] How does he regard the old woman's repeated calls?
 + As neglect by others. // «Сердиться надо на то, что к ней больше никто не приходит».
-~ With understanding, and without anger. // True, but he also says where the blame belongs.
+~ As a sign she needs regular hospital stays. // He sees the calls as evidence of isolation and lack of attention.
 - As false calls that waste the service's time. // He grants the formal label and rejects the anger.
 x As a medical emergency. // Her pressure and heart are normal.
 ^ Сердиться надо на то, что к ней больше никто не приходит
 ? [infer] Why did he return from the hospital to the ambulance?
 + He learns more seeing how people live. // «Здесь я вижу, как человек живёт. Иногда это объясняет больше, чем анализы».
-~ He found hospital work less satisfying. // True, but he says what was missing.
+~ He could learn more about hospital routines on the road. // Seeing patients' living conditions is what matters to him.
 - The hospital was too tiring. // The interviewer calls the hospital «спокойнее», and he does not dispute it.
 x He was dismissed from the hospital after half a year and had nowhere else to go. // «Выдержал полгода» means he endured it that long, by his own choice.
 ^ А здесь я вижу, как человек живёт
 ? [vocab] What does «мы приезжаем в чужую беду с одним чемоданом» convey?
 + How little a crew brings against how much is hoped of it. // It follows «мы не волшебники».
-~ That paramedics carry only a limited amount of equipment with them. // True literally, but the sentence is about the gap between hope and means.
+~ That the crew should bring a second case of equipment. // The single case illustrates the gap between means and expectations.
 - That paramedics travel a great deal. // The case is a medical bag, not luggage.
 x That paramedics are indifferent to strangers. // The whole interview shows the opposite.
 ^ А мы не волшебники
 ? [detail] What does he say a newcomer gets used to within a year?
 + Blood and night shifts. // «К этому привыкаешь за год».
-~ The physical side of the job. // True, but he names the two things.
+~ Blood and families' expectations. // Night work becomes familiar. Expectations remain difficult.
 - People's expectations. // That is what he calls hardest of all.
 x False calls. // He does not say one gets used to them.
 ^ Не кровь и не ночные смены, к этому привыкаешь за год
@@ -176,37 +176,37 @@ x False calls. // He does not say one gets used to them.
 * археолог — archaeologist; обнаружить — to discover; остатки — remains; деревянный — wooden; оценка — estimate; подтвердиться — to be confirmed; раскопки — excavation, dig; случайно — by chance; площадка — site; подземный — underground; парковка — parking lot; наткнуться — to come upon; бревно — log; экскаватор — excavator; предмет — object; посуда — crockery; игрушка — toy; кожаный — leather; находка — find; дощечка — small board, tablet; вырезанный — carved; похоже — it looks as if; вывод — conclusion; экспедиция — expedition; неясно — unclear; как минимум — at least; до сих пор — until now; пока — for now; найдено — have been found; работающие — working; мэрия — mayor's office; посуда — pottery, dishes
 ? [infer] How should the claim about the town's age be understood?
 + As a possibility, if the estimate holds. // «По первой оценке… Если она подтвердится».
-~ As a new theory about the town's history. // True, but the text stresses that it is not yet confirmed.
+~ As a date confirmed for the houses and the town. // Even the age of the houses is still a first estimate.
 - As an established fact: the town has been proved a hundred years older. // «Если» and «окажется» keep it conditional.
 x As disproved by the finds. // The finds are what suggest it.
 ^ Если она подтвердится, город окажется почти на сто лет старше
 ? [cause] How did the excavation come about?
 + By accident, when builders of a parking lot struck old timbers. // «Начались случайно… наткнулись на тёмные брёвна».
-~ Because of building work in the center. // True, but the text says what the builders hit.
+~ Work began after a planned search for the market's foundations. // Builders stumbled across timbers during work on a parking lot.
 - Archaeologists had long planned to dig under the market. // «Случайно» rules out a plan.
 x The mayor's office ordered a search for the old town. // The mayor's office appears only in connection with the parking lot.
 ^ строители готовили площадку для подземной парковки и наткнулись на тёмные брёвна
 ? [infer] What is Sedova's attitude to the carved tablet?
 + Intrigued, but careful not to conclude. // «Похоже…» then «делать выводы рано».
-~ She thinks it is worth studying. // True, but her caution is the notable part.
+~ Hopeful that it will confirm a school already found. // She is interested but has yet to draw a conclusion about a school.
 - She is sure it proves there was a school there. // She says only «похоже» and warns against conclusions.
 x She thinks it is a modern fake. // Nothing suggests doubt about its age.
 ^ Но делать выводы рано: дощечку ещё должны изучить специалисты
 ? [infer] What is the likely fate of the parking lot?
 + Undecided until fall. // The decision comes after the dig, which lasts «как минимум до осени».
-~ It is on hold while the dig goes on. // True, but the text also tells us for how long at least.
+~ Construction resumes in the fall. // A decision is expected then, without a commitment to build.
 - It has been canceled. // «Пока неясно».
 x Building resumes next month, once the dig is over. // The dig goes on at least until fall.
 ^ Мэрия обещает принять решение после окончания раскопок, а они продлятся как минимум до осени
 ? [detail] What kinds of things have been found?
 + Everyday objects and a tablet bearing letters. // Pottery, knives, toys, footwear, and the tablet.
-~ More than three hundred objects in two months. // True, but the question is what kind.
+~ Household goods and a tablet with a complete school text. // Letters have been identified. Their interpretation remains open.
 - Weapons and gold suggesting a wealthy trading town. // Knives are listed among household things; no gold is mentioned.
 x Only the logs used to build the old houses. // Three hundred objects were found besides.
 ^ посуда, ножи, детские игрушки, кожаная обувь
 ? [ref] In «Если она подтвердится», what is «она»?
 + The first estimate of the houses' age. // «По первой оценке, им около восьмисот лет. Если она подтвердится…»
-~ A claim about the town's age. // True in effect, but «она» points back to «первой оценке».
+~ The first estimate of the market's age. // The estimate refers to wooden houses found beneath the market.
 - The old market. // «Рынок» is masculine; «она» is the estimate.
 x The leader of the expedition. // Sedova is mentioned later, in another paragraph.
 ^ По первой оценке, им около восьмисот лет | Если она подтвердится
@@ -225,31 +225,31 @@ x The leader of the expedition. // Sedova is mentioned later, in another paragra
 * марафон — marathon; несмотря на — in spite of; старт — start; инженер — engineer; обойти — to overtake, beat; прошлогодний — last year's; чемпион — champion; секунда — second; собираться — to intend; добежать — to run to the end; признаться — to admit; спина — back; лидер — leader; физкультура — physical education; обойтись без — to pass without; ограждение — barrier; участник — participant; тротуар — sidewalk; организатор — organizer; извинение — apology; повлиять — to affect; поскольку — since; задержка — delay; одинаковый — the same; всего — only; самому старшему — the oldest; исполнилось — (he) had turned
 ? [infer] What made Akhmetov's win surprising?
 + He beat the champion in his first marathon without aiming to win. // First marathon, «не собирался выигрывать», and the champion beaten by four seconds.
-~ He won the very first marathon he had ever entered. // True, but the report gives two more reasons.
+~ He had aimed to beat the titleholder on his first attempt. // He was a first-time marathon runner whose aim was simply to finish.
 - He won despite suffering an injury before the race. // No injury is mentioned.
 x He finished first even though he was the oldest runner in the field. // The oldest participant was eighty-two.
 ^ для которого это был первый марафон в жизни | Я не собирался выигрывать, я хотел просто добежать | Он обошёл прошлогоднего чемпиона
 ? [detail] How did the women's race end?
 + With the same winner as last year. // «Как и год назад».
-~ A teacher won it. // True, but the report stresses that she repeated her win.
+~ Last year's runner-up took first place. // The previous winner retained her title.
 - A newcomer won it, as in the men's race. // Demina had won the year before.
 x It was canceled because of the weather. // A winner is named.
 ^ У женщин первой, как и год назад, стала учительница физкультуры Ольга Демина
 ? [cause] Why do the organizers say the fallen barrier did not change the results?
 + The delay was the same for every leader. // «Задержка была одинаковой для всех лидеров».
-~ The delay lasted only minutes. // True, but that is not the reason they give: the delay was equal for every leader.
+~ All leaders gained the same amount of time. // The runners lost time equally rather than gaining it.
 - The sidewalk detour was no longer than the road. // Length is not mentioned; the reason given is the equal delay.
 x Because the race was restarted. // No restart is mentioned.
 ^ поскольку задержка была одинаковой для всех лидеров
 ? [num] About how many people started last year?
 + Around seventeen hundred. // Almost two thousand this year, three hundred more than last year.
-~ Fewer than this year. // True, but the figures let us calculate.
+~ About nineteen hundred. // The comparison with this year puts the earlier field near 1,700.
 - Around two thousand three hundred. // The three hundred must be subtracted, not added.
 x Three hundred. // That is the difference between the years.
 ^ почти две тысячи человек — на триста больше, чем в прошлом году
 ? [detail] What did the eighty-two-year-old do?
 + He ran ten kilometers. // «Пробежал десять километров», not the full marathon.
-~ He took part in the race at eighty-two. // True, but the distance is given.
+~ He ran twenty kilometers. // The oldest runner covered ten kilometers.
 - He finished the marathon. // Ten kilometers is not a marathon.
 x He started the marathon but dropped out halfway. // Nothing of the kind is said.
 ^ Самому старшему участнику, который пробежал десять километров, исполнилось восемьдесят два года
@@ -266,31 +266,31 @@ x He started the marathon but dropped out halfway. // Nothing of the kind is sai
 * электричка — suburban electric train; пригородный — suburban; движение — traffic, service; перевозчик — operator, carrier; заявить — to declare; убытки — losses; согласиться — to agree; оплачивать — to pay for; расходов — costs; прежний — former; расписание — schedule; пара — pair; пустить — to put into service; треть — a third; маршрутка — minibus; оговорка — reservation; тут и думать нечего — there is nothing to think about; смена — shift; посчитать — to count; достаточно — enough; добавить — to add; рейс — service, run; одни убытки — nothing but losses
 ? [main] What is the report's main point?
 + Trains return, but fewer and dearer. // «Но не все»: three round trips instead of six, a third more expensive, and only with the region's money.
-~ Suburban trains are returning to Ozyorsk. // True, but the limits are half the story.
+~ A smaller train service at the former fares. // Both the frequency and the fare changed. Passengers will pay more.
 - The trains return exactly as they were two years ago, with the old schedule and the old fares. // «Прежнего расписания не будет».
 x The line is being closed for good. // It is reopening.
 ^ Однако прежнего расписания не будет: вместо шести пар поездов в день пустят три
 ? [cause] Why did the trains stop running two years ago?
 + The operator said the route lost money. // «Маршрут приносит одни убытки».
-~ For financial reasons. // True, but the text says whose decision and why.
+~ The route made money only during the summer. // The operator cited losses without identifying a profitable summer period.
 - The regional government refused to go on paying for them. // The region's money is what brought them back; nothing is said of a refusal then.
 x The line needed repairs. // Repairs are not mentioned.
 ^ перевозчик заявил, что маршрут приносит одни убытки
 ? [infer] Why is Alla Zhukova only partly pleased?
 + The faster train leaves too early for her. // Fifty minutes against two hours; shift ends at ten, last train at eight.
-~ The new schedule does not fit her work hours. // True, but she also explains why she wants the train at all.
+~ The journey is shorter but the train leaves too late. // She needs a later departure, not an earlier one.
 - The ticket is too expensive for her. // She does not mention the price.
 x She prefers the bus. // «Тут и думать нечего» is said in favor of the train.
 ^ Но моя смена кончается в десять вечера, а последний поезд будет уходить в восемь
 ? [detail] On what does a later train depend?
 + A count in six months. // «Посчитают пассажиров и, если их окажется достаточно».
-~ On how popular the line proves. // True, but the text gives the timing and the measure.
+~ A passenger count after three months. // The review comes after half a year.
 - On a decision that the ministry has already taken and will announce soon. // The ministry promises only a count.
 x On the operator's profit this month. // The count comes in half a year.
 ^ через полгода посчитают пассажиров и, если их окажется достаточно, добавят поздний рейс
 ? [num] How much time does the train save a commuter on one journey, compared with the bus?
 + An hour and ten minutes. // Two hours by bus, fifty minutes by train.
-~ More than an hour. // True, but the figures allow an exact answer.
+~ An hour and twenty minutes. // Subtract fifty minutes from two hours to get seventy minutes.
 - Fifty minutes. // That is the length of the train journey.
 x Two hours. // That is the length of the bus journey.
 ^ Автобус идёт два часа, электричка — пятьдесят минут
@@ -307,31 +307,31 @@ x Two hours. // That is the length of the bus journey.
 * возглавить — to take charge of; первым делом — first of all; табличка — sign; соблюдать тишину — to keep silence; читальный зал — reading room; склад — warehouse; кружок — club, circle; программирование — programming; любитель — enthusiast; настольная игра — board game; грамотность — literacy; пожилой — elderly; вдвое — twofold; причём — and what is more; роман — novel; постоянный — regular; жаловаться — to complain; тесно — cramped; посетительница — (female) visitor; управление — department; превратить — to turn into; проверка — inspection; нарушение — violation; жалоба — complaint; отнестись — to react, regard; пенсионер — retiree
 ? [main] What has the library become under Melnikova?
 + A meeting place that still draws people to books. // «Место, где люди встречаются»; silence remains in the reading room; borrowing has grown.
-~ A place where people meet, not just a store of books. // True, but it leaves out that reading has gained and the quiet room remains.
+~ A place for clubs where book lending is declining. // Club activity has grown alongside borrowing.
 - A games club with no need of silence or books. // Silence stays in the reading room, and more books are borrowed.
 x A quiet place for retirees and students. // That is what the library used to be.
 ^ Тишина нужна в читальном зале, и там она осталась | Это место, где люди встречаются
 ? [infer] What does the text suggest about the fear that clubs push out reading?
 + The figures contradict it: borrowing is up. // «Книг стали брать больше, а не меньше».
-~ It has not come true, judging by the figures. // True, but the text also shows the mechanism: people come for a game and leave with a novel.
+~ Visitor numbers are up but book loans are flat. // The evidence includes an increase in borrowing itself.
 - It is justified: people now come to the library to play games, not to read. // The same people leave with books.
 x The text gives no information on it. // It gives the borrowing figures.
 ^ причём книг стали брать больше, а не меньше
 ? [tone] What does Melnikova's last remark show?
 + Dry humor at the complaint. // No complaints before «потому что к нам никто не ходил»: she treats it as proof the library is alive.
-~ She is not worried by the complaint. // True, but the remark also turns it into a compliment.
+~ She is genuinely puzzled by the objection. // The contrast in her reply signals a dry joke.
 - She is hurt and angry at the visitor. // She reacts «спокойно».
 x She admits the complaint is fair. // The inspection found nothing, and she concedes nothing.
 ^ Раньше на нас никто не жаловался, потому что к нам никто не ходил
 ? [detail] What action followed the complaint and what was the finding?
 + It inspected the library and found no violations. // «Проверка нарушений не нашла» gives the outcome of the inspection.
-~ It arranged an inspection of the library. // This gives the action but leaves out what the inspection found.
+~ It found a minor breach but let the clubs continue. // The inspectors found no violations at all.
 - It found a noise violation and suspended the clubs. // Readers complained about noise. The inspection found no violation.
 x It found the director at fault and dismissed her. // The inspection cleared the library.
 ^ Проверка нарушений не нашла
 ? [detail] What do the regular readers object to?
 + The library has become crowded. // «Стало тесно».
-~ The changes. // True, but they name one thing.
+~ Too few people now come to read. // Their objection is to how busy the library has become.
 - The reading room is no longer quiet. // Silence remains there.
 x There are fewer books. // Nothing says the stock has shrunk.
 ^ Постоянные читатели жалуются, что стало тесно
@@ -350,31 +350,31 @@ x There are fewer books. // Nothing says the stock has shrunk.
 * иск — lawsuit; добиваться — to seek, strive for; отмена — cancellation; разрешение — permit; участок — plot; застройщик — developer; пустырь — waste ground; граничить — to border; ссылаться — to refer; представить — to present; граница — boundary; общественные слушания — public hearings; вложить — to invest; намерен — intends; апелляция — appeal; чиновник — official; аргумент — argument; устоять — to stand, hold; возмещение — compensation; выдать — to issue; вырубить — to cut down; парк — park; подать апелляцию — to file an appeal; отвечать за — to be responsible for; то есть — that is; тем же — the same; юрист — lawyer; мэрия — mayor's office; изменены — were changed
 ? [main] What did the court decide, and on what ground?
 + The court banned construction because the boundary changed without hearings. // «Границы парка были изменены на плане без обязательных общественных слушаний».
-~ It sided with the residents against the developer. // True, but the ground of the decision is the essential part.
+~ It halted building because the developer ignored a public hearing. // The change to the boundary was made without holding the required hearings.
 - It blocked construction because the developer had bought the land illegally. // The court's ground concerns the plan, not the purchase.
 x It allowed the developer to continue building the hotel on the site. // It forbade it.
 ^ Суд согласился с жителями: по его мнению, границы парка были изменены на плане без обязательных общественных слушаний
 ? [infer] What irony does the report point out about a possible compensation claim?
 + The winning residents would pay through the city budget. // «Из городского бюджета — то есть тем же жителям».
-~ The city might have to pay the company. // True, but the report stresses who stands behind the city's money.
+~ Residents would collect damages from the city they sued. // The city could owe the developer money, with residents funding the payment.
 - The losing company would pay the residents for the trees. // The possible claim runs from the company to the mayor's office.
 x Nobody would pay anything. // Compensation is called probable if the decision stands.
 ^ Платить в этом случае придётся из городского бюджета — то есть тем же жителям
 ? [infer] What does the last sentence add?
 + The ruling came too late for the trees. // They were cut down a year before the ruling.
-~ That the plot has already been changed for good. // True, and the point is that the ruling cannot undo it.
+~ The court ordered the trees removed despite the ban. // The trees had been cut before the judgment.
 - That the old trees on the plot will be cut down at once if the company's appeal succeeds. // They are already gone.
 x That the residents cut the trees down themselves. // Nothing suggests this.
 ^ Деревья на участке успели вырубить ещё в прошлом году
 ? [detail] How did each side try to prove its case?
 + The developer cited the 2015 plan and residents presented an older map and photos. // Second paragraph.
-~ Both the developer and the residents produced documents to support their claims. // True, but the text says which.
+~ Residents cited the 2015 plan while the developer supplied earlier photographs. // The developer relied on the newer plan. Residents produced the older material.
 - Both sides relied on the same plan from 2015 to support their case. // The residents brought an older map.
 x Neither the developer nor the residents had documents to support their position. // Both did.
 ^ ссылался на план города 2015 года | Жители представили более старую карту и фотографии
 ? [infer] How final is the decision?
 + Not final: an appeal is coming. // «Намерена подать апелляцию»; «если решение устоит».
-~ It may still be challenged. // True, and the text gives reasons to take the challenge seriously.
+~ An appeal has already failed. // The appeal is still ahead.
 - Final: no appeal is possible. // An appeal is announced.
 x Already overturned by a higher court. // The appeal has not yet been lodged.
 ^ намерена подать апелляцию | Если решение устоит
@@ -393,31 +393,31 @@ x Already overturned by a higher court. // The appeal has not yet been lodged.
 * киномеханик — projectionist; плёнка — film (stock); цифровой — digital; проектор — projector; запускать — to start; сеанс — screening; должность — post; техник — technician; скрывать — to hide; рваться — to tear; клеить — to glue, splice; на ходу — on the run; ожог — burn; аппарат — machine; фойе — foyer; механизм — mechanism; потрогать — to touch; обида — resentment; жалеть — to regret; заслуга — merit, doing; ничей — nobody's; по словам — according to; больше всего — most of all; о другом — about something else; технике — equipment; проработавший — who worked
 ? [main] What does Lunin regret about the change to digital projection?
 + That a good screening no longer owes anything to a person's skill. // «Теперь он идёт хорошо всегда — и ничей».
-~ That his work has lost its importance. // True, but he puts it more exactly: the result is now nobody's.
+~ It takes longer to learn the skills needed for a good screening. // What he misses is the contribution of human skill during the show.
 - That the picture has become worse. // «Картинка лучше, спорить глупо».
 x That he was dismissed as soon as the digital projector was installed. // He still works there, as a technician.
 ^ Раньше, если фильм шёл хорошо, это была немного и моя заслуга | Теперь он идёт хорошо всегда — и ничей
 ? [tone] How does he speak of the new technology?
 + Fairly, while naming what was lost. // «Без обиды»; he grants the better picture.
-~ Calmly, and he grants the picture is better. // True, and the text shows his regret as well.
+~ With grudging praise but no sense of loss. // He acknowledges the gains and still mourns the loss of craft.
 - With anger at being replaced. // The text says «без обиды».
 x With enthusiasm and no regrets. // «Я жалею о другом».
 ^ О цифровой технике он говорит без обиды
 ? [infer] What does the children's surprise tell us?
 + To them film was never something you could hold. // They marvel that cinema «можно потрогать руками».
-~ That children today know only digital cinema. // True, and the detail shows what exactly they have never met.
+~ They know film as a physical object but have never seen it run. // It is the physical existence of film that surprises them.
 - The old projector's mechanism fascinates them most. // «Не механизму».
 x That they have never been to a movie theater. // They are surprised by film stock, not by cinema as such.
 ^ Дети, по его словам, больше всего удивляются не механизму, а тому, что кино можно потрогать руками
 ? [infer] What does the last paragraph imply?
 + The trade ends with him. // «Нового техника искать не будут».
-~ He will not be replaced in December. // True, and the implication is that the trade ends with him.
+~ Someone else will inherit the trade at another cinema. // The ending gives no indication of a successor to his work.
 - The movie theater is closing in December. // Only his post ends.
 x A younger projectionist is already being trained to take over from him in December. // No one will be sought.
 ^ Нового техника искать не будут
 ? [detail] What did the audience not know was going on during a show?
 + The projectionist mending torn and burning film. // «Зритель в зале ничего не знал».
-~ That someone was at work in the booth. // True, and the text says what work.
+~ The projectionist repairing the film between screenings. // He had to keep the picture going during the show.
 - That the film came from a digital file. // There was no digital projector then.
 x That the projector in the foyer was running. // It was in the booth then; the foyer came later.
 ^ Плёнка рвалась, горела, её надо было клеить на ходу | Зритель в зале ничего не знал
@@ -434,31 +434,31 @@ x That the projector in the foyer was running. // It was in the booth then; the 
 * съёмное жильё — rented accommodation; в среднем — on average; стипендия — student grant; риелтор — real estate agent; приезжий — incoming, from elsewhere; общежитие — dormitory; прибавляться — to increase; иногородний — from another town; рассчитаны — designed for; приспосабливаться — to adapt; селиться — to settle; пригород — suburb; опрос — survey; лекция — lecture; налоговая льгота — tax concession; рынок — market; сомневаться — to doubt; аренда — rent; стоить — to cost; около — about; рост — rise; одни — some (одни… другие — some… others); спящих — sleeping
 ? [main] What is the root of the problem, according to the article?
 + More students come than the dormitories hold. // Twelve thousand against five thousand places.
-~ A shortage of student housing, as the agents say. // True, and the article gives its size.
+~ Dormitory places are empty because rents are high. // Demand for places exceeds the supply.
 - Greedy landlords who raise prices for no reason. // The agents' explanation is demand, and the article does not dispute it.
 x A fall in the number of students. // Their number is growing.
 ^ В Приволжском университете учатся двенадцать тысяч иногородних, а общежития рассчитаны на пять тысяч
 ? [num] After the new dormitory is built, how many out-of-town students will still be without a dormitory place, at today's numbers?
 + Five thousand. // Twelve thousand, less five thousand places now, less two thousand new ones.
-~ Still several thousand. // True, and the figures give the number.
+~ Four thousand. // Subtract the planned capacity from the current shortage to get five thousand.
 - Seven thousand. // That is today's shortfall, before the new building.
 x None. // Two thousand places do not close a gap of seven thousand.
 ^ новое общежитие на две тысячи мест | учатся двенадцать тысяч иногородних, а общежития рассчитаны на пять тысяч
 ? [infer] Why would the city struggle to enforce the proposed tax break?
 + It could hardly verify the actual rent. // «Проверить настоящую цену аренды почти невозможно» means verification is nearly impossible.
-~ Landlords could qualify easily. // That describes getting the concession. The obstacle to enforcement is checking what tenants actually pay.
+~ It could verify payments but not the students' enrollment. // What tenants really pay is the hard part to establish.
 - It could not afford the lost revenue. // The city’s loss of revenue is not discussed.
 x Students objected to lower rents. // No student objects to paying less.
 ^ льготу получить легко, а проверить настоящую цену аренды почти невозможно
 ? [infer] What link does the article suggest between rents and morning lectures?
 + Evening jobs to pay rent leave students sleepy. // More than half work in the evenings; more sleepers in the morning.
-~ High rents affect students' studies. // True, and the article shows how.
+~ Morning jobs to pay rent keep students away from evening lectures. // They work evenings and struggle to stay alert the next morning.
 - Lectures have been moved to the evening so that students can work during the day. // No such change is mentioned.
 x Students skip lectures to look for rooms. // They are present, but asleep.
 ^ Растёт и число тех, кто работает по вечерам | на утренних лекциях стало больше спящих
 ? [detail] How do students cope with the prices?
 + They share rooms, live farther out and take evening jobs. // Third paragraph.
-~ They look for rooms, trying various ways to keep rent low. // True, but the article lists the ways.
+~ They move farther away, share rooms and work before lectures. // The extra work takes place in the evening.
 - They give up their rented rooms and move back to their home towns. // That is not among the ways listed.
 x They move into college dormitories where they can stay for free. // There are far too few places.
 ^ Одни снимают квартиру втроём или вчетвером, другие селятся в пригороде | Растёт и число тех, кто работает по вечерам

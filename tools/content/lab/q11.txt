@@ -2,7 +2,7 @@
 = Anna loves to tell stories, and Nina loves to listen. That is why they are good friends.
 ? Why are Anna and Nina good friends?
 + They suit each other: one talks and the other listens.
-~ They get on well together.
+~ Anna enjoys listening to Nina's stories.
 - They both love to talk, and they talk to each other for hours.
 x They work together.
 ! «Поэтому» makes the friendship follow from the first sentence. Only Anna is the talker.
@@ -11,7 +11,7 @@ x They work together.
 = "Are you both students?" "No. I am a student, and he already works."
 ? What do we learn about the two men?
 + Only the speaker is a student; the other has a job.
-~ They are not both students.
+~ The speaker works and the other man is a student.
 - Both are students.
 x Neither of them is a student: both have jobs in the city.
 ! «Нет» denies «оба»; the next sentence divides them.
@@ -20,7 +20,7 @@ x Neither of them is a student: both have jobs in the city.
 = My friend always thinks about work, even when he is out for a walk. His wife says: "You are walking in the park, and your head is at the office."
 ? What does the wife mean?
 + Even on a walk his thoughts stay at work.
-~ He thinks about work too much.
+~ He is mentally planning his walk while still at work.
 - He walks in the park instead of going to work.
 x He has left something important at the office.
 ! «Твоя голова в офисе» is a figure of speech for his thoughts; the first sentence says the same thing plainly.
@@ -29,7 +29,7 @@ x He has left something important at the office.
 = Viktor goes to the gym often, and Pavel rarely. But it is always Pavel who talks about sport, and Viktor never.
 ? What is odd about the two friends?
 + The one who trains least talks about sport most.
-~ They behave differently.
+~ The regular gym visitor talks most about sport.
 - Viktor talks about sport all the time.
 x Neither of them goes to the gym.
 ! «Но» sets talking against doing: Pavel rarely goes and always talks; Viktor often goes and never talks.
@@ -38,7 +38,7 @@ x Neither of them goes to the gym.
 = I have a close friend. We talk rarely: he lives far away. But I know that he thinks of me.
 ? What does the speaker say about this friendship?
 + Distance has reduced their talks but not their closeness.
-~ They are still friends.
+~ They rarely talk now because their friendship has weakened.
 - They have stopped being friends since one of them moved away.
 x They talk every day.
 ! «Редко» is explained by the distance, and «но» adds that the bond remains.
@@ -47,7 +47,7 @@ x They talk every day.
 = Oleg is an accountant, and his friend Ivan is a doctor. They often go for walks together and talk about work.
 ? What do the two friends do together?
 + Go for walks and talk about their work.
-~ Spend time together.
+~ Take walks to discuss their patients.
 - Work side by side in the very same office.
 x Play sport.
 ! «Гуляют вместе и разговаривают о работе». Their jobs are different, so they do not work together.
@@ -56,7 +56,7 @@ x Play sport.
 = Oleg and I both love soccer. I play soccer every Saturday, and he only watches.
 ? What do the speaker and Oleg have in common?
 + They both love soccer.
-~ A sport.
+~ They watch every Saturday together.
 - They both play soccer every Saturday.
 x Neither of them likes soccer.
 ! «Оба любим футбол», but only the speaker plays; Oleg «только смотрит».
@@ -65,7 +65,7 @@ x Neither of them likes soccer.
 = Every day Ivan goes to the Moskva Hotel, but he does not live there. He knows everybody there, and everybody knows him.
 ? What is Ivan's link to the hotel, most probably?
 + He works there.
-~ He is there often.
+~ He is staying there on business.
 - He lives at the hotel.
 x He has never been there.
 ! He goes every day, does not live there and knows everyone: most probably he works there.
@@ -73,8 +73,8 @@ x He has never been there.
 [detail] — Вы оба врачи? — Нет, только он врач, а я бухгалтер. — А ваши жёны? — Они обе врачи.
 = "Are you both doctors?" "No, only he is a doctor, and I am an accountant." "And your wives?" "They are both doctors."
 ? Which of them are doctors?
-+ He and both wives.
-~ More than one of them.
++ The other man and both wives.
+~ The other man and only his own wife.
 - Both men, as the first question assumes.
 x Only the speaker himself.
 ! «Только он врач, а я бухгалтер», and «они обе врачи»: «обе» takes in both wives.
@@ -83,7 +83,7 @@ x Only the speaker himself.
 = My friend and I go for a walk every evening, but today we are not walking: unfortunately, he is working late.
 ? Why are they not walking today?
 + The friend is working late.
-~ Something has come up for the friend.
+~ They both have to stay at work late.
 - The weather is bad.
 x They never walk together in the evening.
 ! The colon gives the reason: «он работает поздно», and «к сожалению» shows the speaker is sorry about it. The weather is not mentioned.

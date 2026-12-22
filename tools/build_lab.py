@@ -22,7 +22,7 @@ A letter after the number only splits a long file: s18.txt, s18b.txt.
       = English
       ? Question
       + best answer
-      ~ partial answer (at least one relevant detail)
+      ~ near miss (one specific error in an otherwise plausible answer)
       - tempting, not quite true
       x plainly wrong
       ! why
@@ -36,11 +36,14 @@ A letter after the number only splits a long file: s18.txt, s18b.txt.
       * word — gloss; word — gloss      (a phrase glosses its words only where they stand together in a sentence)
       ? [type] Question
       + best // why
-      ~ partial // why
+      ~ near miss // name the decisive detail and explain the error
       - tempting // why
       x wrong // why
       ^ words quoted from the passage that hold the answer | a second quote
 
+Make the near miss as specific as the best answer. Change a time, person, condition or inference.
+A true but vague summary makes the question too easy. Check that the prompt tests the difference
+and that the passage supports exactly one choice. Keep all four choices similar in style.
 Question types: main detail infer cause purpose tone vocab seq ref num.
 The English is American (apartment, elevator, schedule, color), like the course's own word lists.
 After adding questions run tools/lab_lengths.py: the best answer should be the longest choice about one time in four, not most of the time.

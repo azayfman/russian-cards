@@ -10,31 +10,31 @@
 * родиться — to be born; мирный — peaceful, of peacetime; мамин — Mom's; сорок пятый — forty-fifth (here: the year 1945); прийти — to come
 ? [detail] In what does the narrator differ from his grandfather in looks?
 + His eyes, which are brown. // «Только глаза у меня мамины — карие»: the one exception to the likeness.
-~ In one feature of his face. // True, but the text names the feature.
+~ His eyes, which are blue. // The narrator's eyes are brown.
 - In his hair, which is dark. // Dark hair is the grandfather's; nothing says the narrator's differs.
 x In everything: the two of them are not at all alike. // The grandmother says he is very like him.
 ^ только глаза у меня мамины — карие
 ? [num] How old was the grandfather when his father came home in 1945?
 + About fifteen. // He was born in May 1930.
-~ In his middle teens. // True, but the two dates give the age.
+~ About sixteen. // The dates place him at roughly fifteen on his father's return.
 - Eleven. // Eleven was his age when the war began.
 x Twenty-five. // Twenty-five is his age in the photograph.
 ^ родился девятого мая 1930 года | в сорок пятом году пришёл домой его отец
 ? [infer] What do we learn about the grandfather's memories?
 + He recalls his father's return more clearly than life before the war. // «Плохо помнил… но хорошо помнил…» sets the two against each other.
-~ Some memories of his childhood had faded with the years. // True, but the text says which.
+~ His first memories before the war are clearer than the homecoming. // The return in 1945 is the more vivid memory.
 - He lost all memory of what happened during the war. // He remembered its end very well.
 x He remembered life before the war best of all. // That is what he remembered poorly.
 ^ Он плохо помнил мирную жизнь до войны, но хорошо помнил
 ? [ref] What is «этот мост» in the last sentence?
 + The bridge in town that he built. // It points back to the bridge of the paragraph before.
-~ A bridge somewhere in the narrator's town. // True, but it is one particular bridge, and the text says whose work it is.
+~ The bridge his father built. // The grandfather himself built the bridge in town.
 - A bridge near Kazan, in the town where the grandfather was born. // Kazan is where he was born; the bridge is «в центре нашего города».
 x The bridge in the old photograph. // The photograph shows the grandfather, not a bridge.
 ^ Мост, который стоит в центре нашего города, тоже построил он
 ? [tone] What is the feeling of the last paragraph?
 + The bridge quietly keeps the grandfather's memory alive. // The fact of his death is followed by «но» and by what still calls him to mind.
-~ Sadness that the grandfather has died. // True, but the paragraph does not stop at the loss.
+~ Pride that the bridge now bears his name. // The bridge serves as a personal reminder. There is no claim about a formal dedication.
 - Pride in having helped build the bridge. // The grandfather built it; the narrator only crosses it.
 x Indifference to the bridge and its history. // «Всегда вспоминаю его» is the opposite.
 ^ когда я иду через этот мост, я всегда вспоминаю его
@@ -55,31 +55,31 @@ x Indifference to the bridge and its history. // «Всегда вспомина
 * приметы — distinguishing features; палец — finger; одет — dressed; вернуться — to return; в последний раз — the last time; уйти — to leave
 ? [infer] Where is it most sensible to look for him first?
 + At the port, where he was heading. // His last known question and his one firm memory, the navy, point to the same place.
-~ Somewhere near the place he was asking the way to. // True, but the text names it and gives a second reason.
+~ At the port, where he was last seen. // He was heading there but was last seen at the station.
 - At the station where the trains arrive. // He was leaving the station for somewhere else.
 x At the house where he lives. // He has not come back.
 ^ он спрашивал, как попасть в порт | раньше служил на флоте
 ? [detail] Which feature marks him out most surely?
 + The missing finger on his left hand. // It is the one detail that cannot be shared by many people or changed.
-~ Something about his hands and his fingers. // True, but the notice says exactly what.
+~ A finger missing from his right hand. // The notice specifies the left hand.
 - The gray coat and the dark hat he was wearing. // Clothes are common and can be taken off.
 x His red beard. // No beard is mentioned.
 ^ На левой руке нет одного пальца
 ? [cause] Why might he be unable to find his way home?
 + He forgets his address. // The notice says so directly.
-~ His memory sometimes fails him, the notice says. // True, but the text says what it is that he forgets.
+~ He remembers the street but forgets his own name. // The address is what he may be unable to recall.
 - He does not hear well. // True of him, but poor hearing is not what keeps a man from finding his home.
 x He does not know the town at all yet. // Nothing suggests that; he lives there.
 ^ иногда забывает свой адрес
 ? [infer] What would be a good way to begin talking to him?
 + About his navy days. // It is what he always remembers and likes to talk about.
-~ Talk to him about the past. // True, but the notice points to one subject in particular.
+~ Ask about his army service. // He served in the navy.
 - Ask him for his address. // That is the very thing he forgets.
 x Speak to him very quietly. // He is hard of hearing.
 ^ любит о нём рассказывать
 ? [detail] When and where was he last seen?
 + At the station, around ten a.m. // «На вокзале около десяти часов утра».
-~ At the station, in the morning. // True, but the hour is given.
+~ At the station around ten p.m. // «Утра» puts the sighting in the morning.
 - At the port at ten in the morning. // The port is where he wanted to go.
 x At home, late on the evening of the twelfth. // He left home that day and did not return.
 ^ его видели на вокзале около десяти часов утра

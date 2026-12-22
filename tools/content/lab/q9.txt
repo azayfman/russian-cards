@@ -1,17 +1,17 @@
 [detail] Джон — американец, но живёт в Москве и по-русски говорит быстро. Его жена — русская, но дома они говорят по-английски.
 = John is an American, but he lives in Moscow and speaks Russian fast. His wife is Russian, but at home they speak English.
-? What language does the couple speak at home?
-+ English.
-~ The husband's native language.
-- Russian.
-x Both languages equally.
+? How do John and his wife talk to each other at home?
++ Both speak English.
+~ John speaks English, his wife Russian.
+- Both speak Russian.
+x They both switch languages equally often.
 ! «Но дома они говорят по-английски»: the second «но» overturns what one would expect from a Russian wife in Moscow.
 
 [detail] Преподаватель спрашивает по-русски. Курсант отвечает медленно, но правильно.
 = The teacher asks in Russian. The cadet answers slowly but correctly.
 ? How does the cadet answer?
 + Without mistakes, though not quickly.
-~ Slowly.
+~ Slowly, with a few mistakes.
 - Quickly, but with a good many mistakes.
 x He does not answer.
 ! «Медленно, но правильно»: «но» puts the weight on «правильно».
@@ -20,7 +20,7 @@ x He does not answer.
 = "Do you smoke?" "No." "And your brother?" "He smokes, but not at home."
 ? What do we learn about the brother?
 + He is a smoker who does not smoke at home.
-~ He smokes.
+~ He smokes at home as well as outside.
 - He does not smoke.
 x He smokes only at home, never anywhere else.
 ! «Он курит, но не дома»: the answer has two parts, and the second limits the first.
@@ -29,7 +29,7 @@ x He smokes only at home, never anywhere else.
 = Anna is walking to the library. She is going there for the first time, so she asks where the entrance is.
 ? Why does Anna ask where the entrance is?
 + She has never been to this library before.
-~ She does not know the building.
+~ She has used the library before but not this entrance.
 - She cannot read the sign.
 x The library is closed.
 ! «В первый раз, поэтому…» gives the reason directly.
@@ -38,7 +38,7 @@ x The library is closed.
 = We are talking about the new film. Ivan is listening but does not answer: he does not know this film.
 ? Why is Ivan silent?
 + He has nothing to say about a film he does not know.
-~ He is only listening.
+~ He has seen the film but missed the ending.
 - He does not like the film.
 x He does not understand Russian well enough to join in.
 ! The colon gives the reason: he does not know the film. Nothing suggests a language problem.
@@ -47,7 +47,7 @@ x He does not understand Russian well enough to join in.
 = Tom is English, and Maria is Spanish. They both study Russian and together speak only Russian: Tom does not know Spanish, nor Maria English.
 ? Why do Tom and Maria speak Russian to each other?
 + It is the only language they have in common.
-~ Tom does not know Spanish.
+~ Maria understands English but can only reply in Russian.
 - Their teacher forbids them to use other languages.
 x They are both Russian.
 ! Tom has no Spanish and Maria no English, which leaves the one language both are learning.
@@ -56,7 +56,7 @@ x They are both Russian.
 = "May I smoke?" "Not here. You may over there, outside."
 ? Where may one smoke?
 + Outside, over there.
-~ Somewhere other than here.
+~ Just inside the door.
 - Right here.
 x Nowhere at all, inside or out.
 ! «Здесь нельзя. Можно там, на улице.»
@@ -65,25 +65,25 @@ x Nowhere at all, inside or out.
 = The cadet speaks English fast and Russian slowly. He is an American.
 ? Why does the cadet speak English faster?
 + English is his own language.
-~ He knows English better.
+~ He is studying English more intensively than Russian.
 - He speaks Russian better than English.
 x He does not speak English at all.
 ! He is «американец», so English is his own language; Russian he still speaks «медленно».
 
 [detail] — Куда вы идёте? — Домой. — А Анна? — Она идёт на встречу.
 = "Where are you going?" "Home." "And Anna?" "She is going to a meeting."
-? Where is Anna going?
-+ To a meeting.
-~ Not home, but somewhere else.
-- Home.
-x To the library.
+? Where are Anna and the person answering headed?
++ Anna to a meeting, the other person home.
+~ Both are going to the meeting.
+- Both are going home.
+x Anna home, the other person to a meeting.
 ! «Она идёт на встречу». «Домой» is where the first speaker is going.
 
 [detail] На уроке мы много слушаем и читаем, но мало говорим. Дома мы делаем домашнюю работу: пишем упражнение.
 = In class we listen and read a lot but speak little. At home we do our homework: we write an exercise.
-? What do they do little of in class?
-+ Speak.
-~ Something other than listening and reading.
-- Read.
-x They do plenty of everything.
+? Which skill gets little practice during class?
++ Speaking.
+~ Writing.
+- Reading.
+x Listening.
 ! «Много слушаем и читаем, но мало говорим»: «но» sets speaking apart. The exercise is written at home.

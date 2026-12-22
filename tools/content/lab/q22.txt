@@ -1,17 +1,17 @@
 [ref] Бабушка подарила внуку часы, которые ей оставил дедушка. Он носит их каждый день.
 = Grandmother gave her grandson the watch that Grandfather had left her. He wears it every day.
-? Who wears the watch every day?
-+ The grandson.
-~ A man in the family.
-- The grandfather.
-x The grandmother.
+? How did the watch reach its present wearer?
++ Grandmother passed it on to her grandson.
+~ From his grandfather directly to the grandson.
+- His grandson returned it to Grandfather.
+x Grandfather left it to Grandmother, who wears it.
 ! The grandfather «оставил» the watch, so he is no longer the one wearing it; the grandson is the one who received it. «Он» cannot be the grandmother.
 
 [infer] Олег женат уже пять лет, а его младший брат до сих пор холостяк. Мама каждый праздник спрашивает его: «Ну когда же?»
 = Oleg has been married for five years, and his younger brother is still a bachelor. Every holiday Mom asks him: "Well, when?"
 ? What is the mother asking about?
 + When her younger son will finally get married.
-~ When there will next be a wedding in the family.
+~ When the younger son will have his first child.
 - When Oleg and his wife will at last have children.
 x When Oleg will get divorced.
 ! «Его» follows «младший брат… холостяк», and «до сих пор» shows that this is what she is waiting for. Oleg is already married; children are not mentioned.
@@ -20,7 +20,7 @@ x When Oleg will get divorced.
 = Sixty guests were invited to the wedding. The groom had twenty relatives there, the bride five more than that, and the rest were friends.
 ? How many friends were invited?
 + Fifteen.
-~ Fewer than the relatives of either family.
+~ Twenty.
 - Thirty-five.
 x Forty-five.
 ! The bride's side is 20 + 5 = 25, so relatives are 45 and friends 60 − 45 = 15. Forty-five is the relatives; thirty-five forgets the groom's side.
@@ -29,7 +29,7 @@ x Forty-five.
 = Marina got angry with her husband not because he forgot to buy the cake but because he said: "Never mind, it's only a birthday."
 ? Why was Marina angry?
 + Because he brushed her birthday aside as unimportant.
-~ Because of something her husband said.
+~ He treated the birthday as important but got the date wrong.
 - Because he forgot to buy the cake.
 x Because he bought the wrong cake.
 ! «Не потому, что… а потому, что…» rejects the first reason and gives the second. The forgotten cake is the cause the sentence rules out.
@@ -38,7 +38,7 @@ x Because he bought the wrong cake.
 = "Is Uncle Kolya going to sing again?" "Of course. What is a wedding without Uncle Kolya! The guests, it's true, leave a little earlier each time."
 ? What is implied about Uncle Kolya's singing?
 + It is a family tradition that the guests do not enjoy.
-~ He sings at every wedding.
+~ The guests enjoy the tradition but wish he would sing earlier.
 - The whole family is trying to stop him from singing at all.
 x The guests stay late to hear him.
 ! «Какая же свадьба без…» accepts him as tradition; the last sentence, with «правда», quietly admits the effect on the guests. Nobody is stopping him.
@@ -47,7 +47,7 @@ x The guests stay late to hear him.
 = Aunt Vera gave her niece a doll and her nephew a ball. But an hour later the girl was playing soccer and the boy was sitting with the doll.
 ? What became of the presents?
 + The children swapped them.
-~ The children did not play with their own presents.
+~ The aunt swapped the gifts before handing them out.
 - The aunt gave the ball to the girl by mistake.
 x Each child played happily with the very toy that he or she had been given.
 ! The first sentence says who got what; «но через час» shows the exchange. The aunt made no mistake: the children did the swapping.
@@ -56,7 +56,7 @@ x Each child played happily with the very toy that he or she had been given.
 = They met in May, got married in September, and a year later their daughter was born.
 ? When was the daughter born?
 + In the September of the following year.
-~ The year after the wedding.
+~ That same September.
 - In May a year after they met.
 x Before the wedding.
 ! «Через год» counts from the event just named, the September wedding.
@@ -65,7 +65,7 @@ x Before the wedding.
 = My sister has long been married, and I am still not married.
 ? What do we learn about the speaker?
 + The speaker is an unmarried man.
-~ The speaker is not married yet.
+~ He and his sister are both unmarried.
 - She is a woman who has never married.
 x He got married a long time ago.
 ! «Женат» is said only of a man; a woman is «замужем». So the form of the word gives the speaker's sex as well.
@@ -74,7 +74,7 @@ x He got married a long time ago.
 = In our family a birthday is the main holiday. On that day you may not work, you may not get angry, and everyone must call, even those who live at the other end of the country.
 ? What is the main idea?
 + In this family a birthday is a serious occasion with rules that everyone keeps.
-~ Birthdays matter a great deal in this family.
+~ The family insists that only major birthdays follow a fixed ritual.
 - Everyone in the family has to travel home for every single birthday of the year.
 x The family pays little attention to birthdays.
 ! The first sentence states the idea and the rest lists the rules. Calling is required; traveling home is not.
@@ -82,8 +82,8 @@ x The family pays little attention to birthdays.
 [infer] — Что подарить папе? Галстук у него есть, часы тоже. — Подари ему билет на футбол: он давно говорит, что хочет пойти на стадион.
 = "What should I give Dad? He has a tie, and a watch too." "Give him a soccer ticket: he has been saying for a long time that he wants to go to the stadium."
 ? Why is the ticket suggested?
-+ It is something he wants and does not already have.
-~ He likes soccer.
++ He wants to see a match and already has the other gifts.
+~ He wants to go and has already bought a ticket.
 - He has neither a tie nor a watch.
 x He has never liked ties.
 ! The first speaker rules out what he already owns; the second names a wish he has voiced for a long time.
@@ -92,7 +92,7 @@ x He has never liked ties.
 = Dear Anna Petrovna! Happy birthday! We wish you health, happiness, and that your grandchildren may call every day. Your neighbors the Ivanovs.
 ? What is this text?
 + Her neighbors' birthday wishes for her.
-~ A greeting card.
+~ Birthday wishes from her to the neighbors.
 - An invitation from the neighbors to a birthday party at their home.
 x A letter from her grandchildren.
 ! «Поздравляем» and «желаем» make it a greeting; the signature says who sends it. No one is invited anywhere.
@@ -101,7 +101,7 @@ x A letter from her grandchildren.
 = The wedding was celebrated not in a restaurant but at home: the bride said that her grandmother is ninety and finds it hard to travel.
 ? Why was the wedding held at home?
 + To let the ninety-year-old grandmother attend.
-~ For the sake of an elderly relative.
+~ So Grandmother could help organize the reception.
 - Because a restaurant would have cost the family too much.
 x Because the grandmother refused to come.
 ! The reason follows the colon. Money is not mentioned, and the grandmother's difficulty is in traveling, not in willingness.
@@ -110,7 +110,7 @@ x Because the grandmother refused to come.
 = His mother-in-law tells everyone that her son-in-law is pure gold. True, she has never once said so to him.
 ? What do we learn about the mother-in-law?
 + She praises her son-in-law to others but never to his face.
-~ She thinks well of her son-in-law.
+~ She compliments him in private but criticizes him in company.
 - She dislikes her son-in-law.
 x She tells him every day how good he is.
 ! «Правда» introduces the catch: the praise is real, but he is the one person who does not hear it.
@@ -119,7 +119,7 @@ x She tells him every day how good he is.
 = Grandmother has five children, and each of them has two of their own. This year her first great-grandchild was born.
 ? How many grandchildren does Grandmother have?
 + Ten.
-~ Twice as many as children.
+~ Eleven.
 - Five.
 x One great-grandson.
 ! Five children with two each make ten grandchildren. One is the great-grandchild.
@@ -128,7 +128,7 @@ x One great-grandson.
 = Our father is strict: he himself was brought up the same way, and he is sure that it is right. And he loves us very much.
 ? How does the father come to be strict?
 + He was raised that way and believes in it.
-~ It comes from his own childhood.
+~ He grew up with strict rules but doubts their value.
 - He wants his children to grow up differently from him.
 x He is not really strict; the children only think so.
 ! The colon gives the reason: his own upbringing and his belief in it. «А любит он нас очень» rules out coldness.
@@ -137,7 +137,7 @@ x He is not really strict; the children only think so.
 = For his milestone birthday Grandfather was given a watch, a fishing rod and a dog. He was most pleased with the dog, although he had asked for the rod.
 ? Which present pleased Grandfather most?
 + The dog, which he had not asked for.
-~ A present he had not asked for.
+~ The dog he had specifically requested.
 - The fishing rod.
 x The watch.
 ! «Больше всего он обрадовался собаке, хотя просил удочку».
@@ -146,7 +146,7 @@ x The watch.
 = "Have you forgotten our wedding anniversary again?" "No, I remember. It was yesterday."
 ? What does the husband's answer amount to?
 + He jokingly admits to remembering the occasion a day late.
-~ He did forget it on the day.
+~ He jokes about marking the date a day too early.
 - He insists that he remembered the date this year as he always has.
 x A denial that they are married.
 ! «Я помню» sounds like a defense, but «она была вчера» gives him away.
@@ -155,7 +155,7 @@ x A denial that they are married.
 = First the children congratulated the hero of the day, then the grandchildren, and last of all his old friend took the floor. His speech was the shortest and the best.
 ? Whose speech was the best?
 + The old friend's, who spoke last.
-~ A guest's, not a relative's.
+~ His old friend’s opening toast.
 - The children's.
 x The grandfather's own.
 ! «Последним слово взял его старый друг. Его речь…»: the second «его» continues from the friend.
@@ -164,7 +164,7 @@ x The grandfather's own.
 = My younger brother is very stubborn: if he has decided something, it is useless to argue with him.
 ? What does «упрямый» mean?
 + Unwilling to change his mind.
-~ Hard to argue with once he has decided.
+~ Reluctant to speak his mind.
 - Quick to understand new ideas.
 x Easily persuaded by anyone who argues with him.
 ! The colon explains the word: once he has decided, argument is useless.
@@ -173,7 +173,7 @@ x Easily persuaded by anyone who argues with him.
 = They say that character does not change. But my grandmother learned to drive at seventy and to apologize at seventy-five. The second, in her words, was harder.
 ? What is the point of the story?
 + Changing your character is difficult but possible even late in life.
-~ People sometimes succeed in changing their character.
+~ Change comes easily once people reach retirement.
 - A person's character never changes with age.
 x Learning to drive is the greatest challenge anyone faces.
 ! «Но» answers the saying with an example, and the last sentence ranks the two achievements.

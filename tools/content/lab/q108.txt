@@ -2,7 +2,7 @@
 = A hundred thousand people came to the exhibition. Judging by the photographs online, most of them stood with their backs to the pictures.
 ? What does the second sentence suggest?
 + Many came to take selfies, not to see the art.
-~ The visitors paid little attention to the paintings.
+~ Visitors took selfies after giving the paintings a careful look.
 - The paintings were hung on the wrong walls, and visitors could not see them properly.
 x Hardly anyone visited the exhibition.
 ! Backs to the pictures in photographs means posing in front of them. The attendance itself was huge.
@@ -11,7 +11,7 @@ x Hardly anyone visited the exhibition.
 = The critics praised the production, and the actors were called back to the stage five times. But every evening the hall was half empty, so the theater took the production off.
 ? Why was the production taken off?
 + Too few people came to see it.
-~ For reasons that had nothing to do with its quality.
+~ Only the opening performance sold well.
 - The people who did come did not like it.
 x The leading actor fell ill.
 ! «Поэтому» ties the decision to the half-empty hall. The critics praised it, and those who came applauded.
@@ -20,7 +20,7 @@ x The leading actor fell ill.
 = The director explained that in his production of "Three Sisters" there are five sisters, because "it is more honest that way". Chekhov, fortunately, cannot object.
 ? What is the critic's attitude to the production?
 + Mocking: the director takes liberties the author would have opposed.
-~ Disapproving: the critic objects to the director's treatment of the work.
+~ Wry approval of changes he thinks the author would have welcomed.
 - Admiring: the critic praises the director's honesty and fidelity to the text.
 x Indifferent: the director's changes leave the critic unmoved.
 ! «К счастью, возразить не может» pretends to be relieved on the director's behalf; the irony lies in whose luck it is.
@@ -29,7 +29,7 @@ x Indifferent: the director's changes leave the critic unmoved.
 = The company is leaving on a tour of Siberia and will be back only at the end of the month.
 ? What is the company going to do?
 + Give performances in a series of Siberian towns.
-~ Travel around Siberia.
+~ Perform for a month in one Siberian town.
 - Take a month's vacation.
 x Move to Siberia for good.
 ! «Гастроли» are performances given away from the home theater. «Вернётся» shows the trip is temporary.
@@ -38,7 +38,7 @@ x Move to Siberia for good.
 = The film was four years in the making. The shooting itself took half a year; all the rest of the time went on looking for money.
 ? How long was spent looking for money?
 + Three and a half years.
-~ Most of the four years, at least.
+~ Three years.
 - Half a year, and no more than that.
 x Four years, from start to finish.
 ! Four years less half a year of shooting leaves three and a half. Half a year is the shooting.
@@ -47,7 +47,7 @@ x Four years, from start to finish.
 = It is said that young people have stopped reading. In fact they read more than ever, only not books but texts on a screen. The question is not whether they read, but what exactly and for how long without a break.
 ? What is the main point?
 + Young people still read. What they read and for how long has changed.
-~ Reading is still part of young people's daily lives.
+~ Young people read the same things but in much shorter sessions.
 - Young people have given up reading altogether.
 x Reading on screens is better for the mind in every respect than reading books.
 ! «На самом деле» rejects the common claim, and the last sentence restates the question in its proper form.
@@ -56,7 +56,7 @@ x Reading on screens is better for the mind in every respect than reading books.
 = Admission to the museum is free on the first Sunday of the month. A guided tour is paid for separately on any day.
 ? What does a visitor pay on the first Sunday of the month?
 + Nothing for admission, but the usual price if he wants a guided tour.
-~ Less than on other days.
+~ The tour is free but admission costs extra.
 - Nothing at all, tour included.
 x The full price for admission.
 ! Free admission covers the entrance only: the tour is paid «в любой день».
@@ -65,7 +65,7 @@ x The full price for admission.
 = In his lifetime the artist sold one painting: to his own brother. Today a museum bears his name, and the line for it forms from the morning.
 ? What does the contrast show?
 + Recognition came to him only after his death.
-~ His fame today is far greater than it ever was.
+~ He became famous shortly before he died.
 - He was famous and wealthy during his lifetime.
 x His brother founded the museum.
 ! One sale, and that to a brother, against a museum with a line: fame arrived too late for him to see it.

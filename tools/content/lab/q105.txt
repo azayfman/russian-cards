@@ -2,7 +2,7 @@
 = On Monday the minister stated that he had no intention of resigning. On Wednesday the president "accepted his resignation".
 ? What most probably happened?
 + His apparent resignation likely concealed a dismissal.
-~ The minister left his post two days after denying he would.
+~ He was pressured to stay despite wanting to resign.
 - The minister changed his mind and chose to leave.
 x The minister remained in office despite the rumors.
 ! The quotation marks around «принял его отставку» signal a formula. Two days after a firm denial, a free choice is unlikely.
@@ -11,7 +11,7 @@ x The minister remained in office despite the rumors.
 = There are three hundred deputies in parliament. To pass a law, more than half of all the votes are needed. A hundred and fifty people voted for the law.
 ? Was the law passed?
 + No: a hundred and fifty is only half.
-~ No: there were not enough votes.
+~ No, it falls one vote short of half.
 - Yes: half of the deputies supported it.
 x Yes: a hundred and fifty votes is a clear majority of those who were present.
 ! «Больше половины всех голосов» of three hundred means at least 151. The rule counts all deputies, not those present.
@@ -20,7 +20,7 @@ x Yes: a hundred and fifty votes is a clear majority of those who were present.
 = The ambassador was recalled not because of the incident itself but because the neighboring country refused to apologize.
 ? What led to the ambassador's recall?
 + The other side's refusal to apologize.
-~ The other country's reaction.
+~ A refusal to accept the apology.
 - The incident itself, which caused an outcry.
 x A request by the ambassador himself to be allowed to go home.
 ! «Не из-за самого инцидента, а из-за того, что…» separates the event from the response to it.
@@ -29,7 +29,7 @@ x A request by the ambassador himself to be allowed to go home.
 = After ten years of hostility the ministers of the two countries shook hands for the first time. No one in the hall asked a single question: the journalists stood up and applauded.
 ? What was the mood in the hall?
 + Moved: people felt they were seeing a historic moment.
-~ Positive.
+~ Relief that the ministers had signed a peace agreement.
 - Skeptical: the journalists did not believe in the handshake.
 x Bored.
 ! Journalists who stop asking questions and stand to applaud are moved. Nothing suggests doubt.
@@ -37,8 +37,8 @@ x Bored.
 [vocab] Страны договорились о взаимном сокращении вооружений.
 = The countries agreed on a mutual reduction of armaments.
 ? What does «взаимном» add?
-+ Both sides will cut their arms, each in step.
-~ The reduction concerns more than one country.
++ Each country agrees to reduce its armaments.
+~ Both countries will reduce their arms by the same amount.
 - Only one of the two countries will reduce its armaments, and the other will watch.
 x The reduction is temporary.
 ! «Взаимный» is mutual: the obligation falls on both sides.
@@ -47,7 +47,7 @@ x The reduction is temporary.
 = The strike lasted three weeks and ended in a compromise: pay was raised not by twenty percent, as the union demanded, nor by five, as the company offered, but by twelve. Both sides called themselves the winners.
 ? How did the strike end?
 + With a rise between the two positions, which each side presented as its own victory.
-~ With a compromise on pay.
+~ A twelve percent compromise that only the union claimed as a win.
 - With the union getting everything it had demanded, and the management nothing at all.
 x With no rise at all.
 ! Twelve lies between five and twenty, and the last sentence adds how both sides described the result.
@@ -56,7 +56,7 @@ x With no rise at all.
 = The treaty will come into force after it has been approved by the parliaments of both countries. The parliament of the first did so yesterday; in the second the vote is set for the fall.
 ? What is the treaty's present status?
 + The treaty needs a vote in the second parliament before it takes effect.
-~ The treaty has made it partway through the approval process.
+~ Both parliaments approved it but it will take effect in the fall.
 - The treaty has been in force since the vote yesterday.
 x The second parliament voted against approving the treaty.
 ! Both parliaments must approve. One has; the other votes in the fall.
@@ -65,7 +65,7 @@ x The second parliament voted against approving the treaty.
 = Thirty percent of the voters came to the elections. The winner received sixty percent of the votes and said that he is supported by the majority of the people.
 ? How well founded is the winner's claim?
 + Poorly: that is under a fifth of all voters.
-~ It is an exaggeration.
+~ Poorly, because only thirty percent of all voters backed him.
 - Well: he received sixty percent of the votes cast.
 x It cannot be judged from the figures given, since they say nothing about turnout.
 ! Sixty percent of a thirty-percent turnout is eighteen percent of the electorate. He won the vote, not the majority of the people.

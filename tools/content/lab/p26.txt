@@ -10,31 +10,31 @@
 * полгода — half a year; казаться — to seem; взрослый — grown-up; случай — chance; альбом — sketchbook; зачем-то — for some reason; рисунок — drawing; ужасный — dreadful; ожидать — to expect; как ни странно — strangely enough; по-прежнему — as before, still; получаться — to come out; бумага — paper; лошадь — horse; повесить — to hang; холодильник — refrigerator
 ? [main] Why does Igor go on drawing?
 + For half an hour that is his own. // «Не важно, что получается на бумаге. Мне хочется, чтобы эти полчаса были моими».
-~ Because he enjoys it. // True, but he says exactly what he values in it.
+~ To spend half an hour with his daughter. // He values having that time to himself.
 - Because he has become good at it. // «Рисую я по-прежнему плохо».
 x Because his daughter needs a new drawing from him for school every single week. // She needed a sketchbook; his drawing is for himself.
 ^ Мне хочется, чтобы эти полчаса были моими
 ? [cause] How did he come to start?
 + By chance, buying his daughter a sketchbook. // «Всё изменил случай».
-~ Because of a visit to a store with his daughter. // True, but the text says what happened there.
+~ His daughter gave him her old sketchbook. // The chance purchase was for his daughter.
 - His wife gave him a sketchbook. // He bought it himself; his wife laughed at the results.
 x He had taken lessons as a child and decided, years later, to pick them up again. // He thought childhood was the time to learn, and he had missed it.
 ^ в магазине я зачем-то купил второй — себе
 ? [tone] How did his wife react to the first drawings?
 + She laughed in a friendly way. // «Смеялась, но добрее, чем я ожидал».
-~ She found them funny. // True, but the comparison is the point.
+~ She smiled politely but was embarrassed. // He describes her laughter as friendly.
 - She mocked him and told him to stop. // Her laughter was kind.
 x She was impressed by his talent. // The drawings were «ужасные».
 ^ Жена смеялась, но добрее, чем я ожидал
 ? [detail] What unexpected effects does he mention?
 + He watches less TV and sleeps better. // Both are in one sentence.
-~ His evenings with the family have changed. // True, but he names the changes.
+~ He watches less television but stays up later. // The second benefit he names is better sleep.
 - Drawing late has made him sleep worse. // «Стал лучше спать».
 x He has given up television entirely. // «Гораздо меньше» is not none at all.
 ^ Телевизор мы стали смотреть гораздо меньше, и, как ни странно, я стал лучше спать
 ? [infer] What does the last paragraph show?
 + His family likes the drawings despite his limited skill. // The horse came out as a dog and was hung up all the same.
-~ He has not learned to draw horses. // True, but the refrigerator shows how the family feels.
+~ His family is pleased at how quickly he has mastered drawing. // Their affection for the pictures coexists with his limited technique.
 - His daughter is disappointed and has hidden his drawing. // The drawing is put on display.
 x He has become a good artist. // A horse came out as a dog.
 ^ Получилась собака | Мы повесили её на холодильник
@@ -53,31 +53,31 @@ x He has become a good artist. // A horse came out as a dog.
 * забрать — to take away; запрет — ban; именно — exactly; оказаться — to turn out; программировать — to program; подросток — teenager; пусть — let; занят — occupied, busy; получше — a bit better; пробовать — to try; советовать — to advise; видео — video; подписчик — follower; научить — to teach
 ? [detail] Whose advice did Olga act on, and what came of it?
 + Nina's: asking her son revealed that he was making a video. // «Спросила сына, как советовала Нина. Оказалось, он делает видео».
-~ Nina's: Olga talked to her son about his activity. // True, but the question also asks for the result.
+~ Nina's advice led her to get her son a job making films. // She discovered an existing project by asking him.
 - Pavel's: her son found a job for a month. // Olga does not mention work at all.
 x Viktor's: she took the computer away and it helped. // She had tried that before, with a bad result.
 ^ Спросила сына, как советовала Нина
 ? [infer] What does Olga's reply to Viktor imply?
 + She had already tried his method with poor results. // «Так я уже пробовала — мы месяц не разговаривали».
-~ She does not accept Viktor's advice for her son. // True, but she says why.
+~ She tried it once and plans to keep using it. // Her earlier experience is why she rejects it.
 - She plans to try Viktor's method next. // She has tried it and rejects it.
 x She takes offense at the way he addresses her. // «Простите» is polite; her point is practical.
 ^ так я уже пробовала — мы месяц не разговаривали
 ? [detail] What was the son doing at the computer?
 + Making videos about their town. // «Делает видео о нашем городе, и у него уже двести подписчиков».
-~ Something creative that people watch. // True, but the text says what.
+~ Watching other people's films about their town. // He is producing the videos.
 - Learning to program. // That was Nina's son.
 x Playing computer games all day long instead of doing his homework. // No games are mentioned.
 ^ он делает видео о нашем городе
 ? [main] How do the three answers differ?
 + Ban it, ask first, or find him a job. // Take the computer away; ask what he does; let him get a job.
-~ The three offer different advice about the boy. // True, but the question is how they differ.
+~ Take it away, ask first, or get him a new computer. // The third suggestion is employment.
 - They all suggest a ban on using the computer. // Only Viktor does.
 x They agree the boy should be left alone. // None says that.
 ^ Заберите компьютер, и всё | Сначала узнайте, что именно он там делает | Пусть найдёт работу на месяц
 ? [tone] What does Olga's last sentence show?
 + Worry has turned to interest. // «Теперь прошу его научить меня».
-~ She is no longer worried about the computer. // True, but she has gone further than calm.
+~ She wants to take over the project. // Her curiosity points to interest in his work, without assuming control.
 - She means to check and control every single video that he makes from now on. // She asks to be taught, not to supervise.
 x She is still angry with him. // Nothing in her reply is angry.
 ^ Теперь прошу его научить меня

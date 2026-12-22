@@ -10,31 +10,31 @@
 * решить — to decide; нести — to carry; молодые — the newlyweds; прожить — to live (through); столько же — as many; к счастью — means good luck
 ? [cause] Why was the wedding held at the grandmother's?
 + Her house and garden are the biggest. // The reason follows the colon in the second paragraph.
-~ There was enough room there for everyone. // True, but the text says why there was room.
+~ She had the biggest house but no garden. // Both her house and her garden give them room.
 - As the oldest in the family, she had insisted on it. // Her wishes are not mentioned.
 x The young couple live in her house. // Nothing says where they live.
 ^ у неё самый большой дом и самый большой сад
 ? [seq] What went wrong first?
 + The groom forgot the rings. // «Сначала… Жених забыл кольца… Потом начался дождь.»
-~ Something happened before the rain. // True, but the text says what.
+~ The bride left the rings at home. // The groom was responsible for the rings.
 - It began to rain. // The rain came second: «потом».
 x The guests arrived more than an hour late. // No one is said to be late.
 ^ Жених забыл кольца дома
 ? [tone] How did the guests take the rain?
 + Cheerfully, after a joke. // They carried the tables in and laughed at Uncle Misha's words about a lucky sign.
-~ They did not let it spoil the day. // True, but the text shows what turned the mood.
+~ They laughed once the rain stopped. // A joke broke the tension while they dealt with the rain.
 - They were upset, and many went home. // No one leaves; the party goes on indoors.
 x They did not notice it. // They had to carry the tables into the house.
 ^ дождь на свадьбе — это к счастью, и все засмеялись
 ? [infer] What does the grandmother's gift mean?
 + The heirloom expresses a wish for a long marriage. // The mirror came from her own grandmother, and she ties it to her fifty years of marriage.
-~ The mirror continues a tradition in the family. // True, but her words say what she is wishing them.
+~ The mirror marks the couple's first year together. // The grandmother links the heirloom to her own fifty years of marriage.
 - She is glad to be rid of an old thing. // She treasures it enough to tell its story.
 x She doubts that the marriage will last. // «Желаю и вам столько же» is the opposite.
 ^ Мы с дедом прожили вместе пятьдесят лет | Желаю и вам столько же
 ? [detail] How long have Kostya and Vera known each other?
 + Since childhood. // «С детства»; they decided to marry only last year.
-~ For a long time now. // True, but the text is more exact.
+~ Since their school reunion. // They knew each other as children already.
 - Only since last year, when Kostya came back from the army and they first met. // Last year is when they decided to marry.
 x Since the wedding day. // They grew up in the same village.
 ^ Они знают друг друга с детства
@@ -51,31 +51,31 @@ x Since the wedding day. // They grew up in the same village.
 * моложе — younger; мамин — Mom's; голодный — hungry; двое — two (of people)
 ? [infer] Who is Ira to Tanya?
 + Her uncle Sasha's wife. // Ira is Uncle Sasha's wife, and Sasha is the mother's brother.
-~ A relative on her mother's side. // True, but the text lets you say exactly which.
+~ Her father's brother's wife. // Sasha is on Tanya's mother's side.
 - Her mother's sister. // The mother's sister is Olya.
 x Her cousin. // The cousins are Petya and Masha, Ira's children.
 ^ Дядя Саша женат, его жену зовут Ира
-? [num] How many grandchildren come to the village each summer?
-+ Three: Tanya, Petya and Masha. // «Все внуки»: the daughter's child and the son's two; Olya has none yet.
-~ All of them. // True, but you can count them.
-- Two: Petya and Masha, as every year. // Tanya is a grandchild too.
-x Four. // Tanya is an only child, and Petya and Masha are Ira's two.
+? [num] Which grandchildren visit the village each summer?
++ Tanya, Petya and Masha. // «Все внуки»: the daughter's child and the son's two; Olya has none yet.
+~ Olya, Petya and Masha. // Olya is a generation older. Tanya joins Petya and Masha.
+- Just Petya and Masha. // Tanya is a grandchild too.
+x Tanya, Petya, Olya and Masha. // Olya is a daughter of the couple. Only the three grandchildren are counted here.
 ^ Каждое лето все внуки приезжают к ним
 ? [cause] Why does Tanya call her aunt just Olya?
 + Her aunt is a decade younger than her mother and feels more like a friend. // The two facts are joined by «и»: the age gap, then «как подругу».
-~ Tanya and her aunt have a close and friendly relationship. // True, but the text gives the reason for it.
+~ Olya is ten years younger than Tanya. // The age comparison is with Tanya's mother.
 - Tanya uses Olya's first name because her aunt is unmarried. // Her being single is mentioned, but not as the reason.
 x Tanya has always called Olya that because they are really cousins. // Olya is her mother's sister.
 ^ Тётя Оля моложе мамы на десять лет
 ? [cause] Why does the father love the big family holidays?
 + He has no brothers or sisters. // «Поэтому» links the two sentences of the last paragraph.
-~ His own family is small. // True, but the text says in what way.
+~ He rarely sees his own siblings. // He grew up an only child.
 - He does not get on with his own relatives. // Nothing of the kind is said.
 x He comes from a large family himself. // The opposite.
 ^ У папы братьев и сестёр нет
 ? [detail] In what is Petya like his grandfather?
 + In height, and in temper when hungry. // «Такой же высокий и такой же сердитый, когда голодный».
-~ In looks and in character. // True, but the grandmother names two exact things.
+~ In height and temper when tired. // Hunger triggers the shared change in mood.
 - In his love of village life. // That is not mentioned.
 x In nothing: the two of them are quite different people. // The grandmother says he is very like him.
 ^ такой же высокий и такой же сердитый, когда голодный

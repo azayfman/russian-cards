@@ -2,25 +2,25 @@
 = Reveille at the unit is at six o'clock. First comes PT, then the soldiers wash and tidy the barracks. Breakfast begins at seven thirty.
 ? What do the soldiers do between PT and breakfast?
 + They wash and tidy the barracks.
-~ They are busy in and around the barracks.
+~ They wash and get ready for formation.
 - They have formation and then wash.
 x They do their morning exercises again.
 ! «Потом» places washing and tidying after PT, and breakfast is last. Formation is not in this text at all.
 
 [infer] Магазин в части открывается после обеда и закрывается в шесть, а занятия у курсантов заканчиваются в шесть тридцать.
 = The store at the unit opens after lunch and closes at six, and the cadets' classes end at six thirty.
-? What follows for the cadets?
-+ On a day of classes they cannot reach the store before it closes.
-~ The store's hours are inconvenient for them.
-- The store does not serve cadets.
-x They have a free half hour after class, which is enough to get to the store.
+? If the cadets go straight from class, what will happen?
++ The store will already be closed.
+~ They arrive just as the store closes.
+- They will be refused service because they are cadets.
+x They will have half an hour to make a purchase.
 ! The store shuts thirty minutes before classes end. The half hour runs the wrong way. Nothing says cadets are not served.
 
 [num] В роте четыре взвода, а в каждом взводе три отделения по десять человек.
 = There are four platoons in the company, and in each platoon three squads of ten men.
 ? How many soldiers are there in the company's squads?
 + 120.
-~ More than a hundred.
+~ 90.
 - 30.
 x Twelve in all.
 ! Four platoons times three squads times ten men is 120. Thirty is one platoon; twelve is the number of squads, not of men.
@@ -29,7 +29,7 @@ x Twelve in all.
 = The shooting was ended early today: after lunch heavy rain began and it grew dark on the range.
 ? Why did the shooting end early?
 + Heavy rain set in and the range grew dark.
-~ The weather turned bad.
+~ Rain made it too dark before the first shots were fired.
 - It grew dark early because evening had come.
 x The shooting had been planned to end before lunch.
 ! The colon introduces two linked causes, rain and darkness. The darkness came with the rain after lunch, not with the evening.
@@ -38,7 +38,7 @@ x The shooting had been planned to end before lunch.
 = Sergeant Orlov is teaching Private Belov to fire a machine gun. He is only in his third month of service, but he already shoots better than many.
 ? Who shoots better than many others?
 + Private Belov, the newcomer who is being taught.
-~ A soldier.
+~ Belov, who is training the new recruits.
 - Sergeant Orlov, the instructor who is teaching him.
 x Neither: both are beginners.
 ! «Служит только третий месяц» cannot describe a sergeant who instructs others, so «он» is the private. Meaning, not grammar, settles it.
@@ -47,7 +47,7 @@ x Neither: both are beginners.
 = Before his service Igor worked at a factory. After his service he studied at an institute, and now he teaches children at a school.
 ? What did Igor do straight after his military service?
 + He studied at an institute.
-~ He went on with his education.
+~ He taught at the institute.
 - He became a teacher at a school.
 x He worked at a factory.
 ! «До службы» is the factory, «после службы» the institute, «сейчас» the school. Teaching came later; the factory came before.
@@ -56,7 +56,7 @@ x He worked at a factory.
 = "Comrade First Sergeant, may I ask something?" "Go ahead. Only be quick: formation is in a minute."
 ? How does the first sergeant respond?
 + He allows the question but makes it plain there is almost no time.
-~ He allows the question.
+~ He asks for the question to wait until just after formation.
 - He refuses because formation is about to begin.
 x He is glad to have a long talk.
 ! «Спрашивайте» is permission; «только быстро» limits it. He does not refuse.
@@ -65,7 +65,7 @@ x He is glad to have a long talk.
 = My grandfather was a sailor, my father a pilot, and my older brother serves in the infantry. I study at a military institute and will be a translator. In our family everyone serves.
 ? What is the point of this text?
 + Service runs in the family, each man in his own branch.
-~ The speaker's family includes a sailor, a pilot and an infantryman.
+~ The men in the family follow one another into the same branch.
 - The speaker wants to be a pilot like his father and his grandfather before him.
 x The speaker is the first in his family to serve.
 ! The last sentence states the point; the list before it is its evidence. He will be a translator, not a pilot.
@@ -74,25 +74,25 @@ x The speaker is the first in his family to serve.
 = Our regiment has been stationed in the north, by the sea, for twenty years.
 ? What does «стоит» mean in this sentence?
 + Is stationed.
-~ Is located there.
+~ Is due to be stationed.
 - Is standing in formation.
 x Costs.
-! Of a military unit, «стоять» means to be based somewhere. "Is located" is true of any building or town; "stationed" is the exact sense here. Twenty years rules out a formation.
+! A unit that has been there for twenty years is already stationed there. «Стоять» describes where the unit is based.
 
 [infer] Занятие началось без рядового Смирнова: он был у врача. Командир взвода сказал, что знает об этом.
 = The class began without Private Smirnov: he was at the doctor's. The platoon commander said that he knew about it.
 ? What can be concluded?
-+ Smirnov's absence was known to the commander and accepted.
-~ Smirnov missed the beginning of the class.
++ The commander knew why Smirnov was missing.
+~ The commander had no idea where Smirnov was.
 - Smirnov will certainly be punished for coming late to class.
 x Smirnov was in class from the start.
-! «Знает об этом» means the absence was no surprise. Punishment is nowhere suggested.
+! Smirnov was at the doctor's. The commander said he knew about the visit, so the absence was no surprise.
 
 [purpose] Внимание! В пятницу с девяти до двух на полигоне стрельба. Дорога через лес будет закрыта. В город можно ехать только через мост.
 = Attention! On Friday from nine to two there is shooting on the range. The road through the forest will be closed. The only way to town is over the bridge.
 ? What is this notice for?
 + To warn that the forest road is closed during Friday's shooting and to name the other route.
-~ To announce shooting practice on Friday.
+~ To divert traffic from the forest road throughout Friday, even after firing ends.
 - To forbid all trips to town on Friday while the firing goes on.
 x To say that the bridge will be closed.
 ! The shooting is the reason; the closed road and the bridge route are what readers need to act on. Trips to town remain possible.
@@ -101,7 +101,7 @@ x To say that the bridge will be closed.
 = The first sergeant opens the storeroom at eight, but issues weapons only from nine, after formation.
 ? When can a soldier get his weapon?
 + From nine o'clock, once formation is over.
-~ Not as soon as the storeroom opens at eight.
+~ From half past eight, during formation.
 - From eight o'clock, when the storeroom opens.
 x Only before formation.
 ! «Открывает в восемь» and «выдаёт только с девяти» are two different times; the «но» between them is the trap.
@@ -110,7 +110,7 @@ x Only before formation.
 = Private Petrov wrote home: "The food is good, I sleep a lot, the sergeant is kind." His mother read it and said: "That means it is hard for him there."
 ? Why does the mother conclude that her son is having a hard time?
 + She reads a letter of nothing but good news as a sign of trouble.
-~ She does not take the letter at its word.
+~ She thinks he left out bad news because he was ordered to.
 - The letter says plainly that the food is bad and that the days are far too long.
 x The sergeant wrote to her.
 ! Every line of the letter is good news, and «значит» draws the opposite conclusion: she reads the reassurance itself as the sign.
@@ -119,7 +119,7 @@ x The sergeant wrote to her.
 = Reveille is at six in the morning, lights-out at ten in the evening. During the day the soldiers have two hours of free time.
 ? Between reveille and lights-out, how many hours are not free time?
 + Fourteen.
-~ Most of the day.
+~ Twelve.
 - Sixteen hours.
 x Ten.
 ! From six in the morning to ten at night is sixteen hours; two free hours leave fourteen.
@@ -128,7 +128,7 @@ x Ten.
 = Lieutenant Sokolov did not go on leave, and not because he did not want to. There was simply no other officer in the company.
 ? Why did the lieutenant stay?
 + There was no officer to take his place.
-~ He was needed in the company.
+~ His replacement was already on the way but delayed.
 - He did not want any leave.
 x He was ill.
 ! «Не потому, что не хотел» rules out his own wish; «просто» gives the reason.
@@ -137,7 +137,7 @@ x He was ill.
 = Forty soldiers live in the barracks. Each has a bed and a bedside locker, and there is one wardrobe for every four.
 ? How many wardrobes are there in the barracks?
 + Ten.
-~ Fewer than there are beds.
+~ Eight.
 - Forty.
 x Four.
 ! «Один на четверых» is one for four men; forty divided by four is ten.
@@ -146,7 +146,7 @@ x Four.
 = In the morning we ran three kilometers, then had breakfast, and after breakfast learned to shoot. Lunch was not until two.
 ? What did they do straight after breakfast?
 + Shooting practice.
-~ Training.
+~ A briefing for shooting practice.
 - A three-kilometer run.
 x Lunch.
 ! «После завтрака учились стрелять». The run came before breakfast.
@@ -155,25 +155,25 @@ x Lunch.
 = "Private Ivanov, why are you late?" "The bus left, Comrade Captain." "The bus left on time. It is you who came late."
 ? What is the captain doing in his reply?
 + He turns the excuse around by blaming the soldier for missing the bus.
-~ He dismisses the explanation that the soldier gives him.
+~ He blames the soldier for choosing the wrong bus.
 - He accepts the explanation and blames the bus for the delay.
 x He asks the soldier to explain where the bus went.
 ! He repeats «автобус ушёл» and adds «вовремя», then names the real cause with «это вы».
 
 [ref] Капитан дал сержанту карту и сказал, что тот должен вернуть её вечером.
 = The captain gave the sergeant a map and said that he must return it in the evening.
-? Who must return the map?
-+ The sergeant.
-~ Someone in the army.
-- The captain who gave it.
-x The two of them together.
-! «Тот» points to the person mentioned second, the sergeant; the captain is the one who lent it.
+? Who has to return the map, and when?
++ The sergeant that evening.
+~ The sergeant the next evening.
+- The captain that evening.
+x The captain the following day.
+! «Тот» points to the sergeant, who received the map. «Вечером» places the return that evening.
 
 [vocab] Мой брат служит по контракту уже пять лет и уходить не собирается.
 = My brother has been serving on contract for five years now and does not intend to leave.
 ? What does «уходить не собирается» mean?
 + He has no plans to leave the service.
-~ He is staying for now.
+~ He has decided to leave but has no date yet.
 - He is not allowed to leave the service.
 x He is leaving soon.
 ! «Собираться» with an infinitive is to intend; the negative says he has no such intention. Nothing says he is forbidden.
@@ -182,7 +182,7 @@ x He is leaving soon.
 = In the army they teach more than shooting. Here one learns to get up on time, to answer for a comrade and to do what one does not feel like doing. Many say that this is the main thing.
 ? What is the main idea?
 + What the army chiefly teaches is discipline and responsibility, more than weapons.
-~ The army teaches many things besides shooting.
+~ The main lesson is discipline, which soldiers acquire through weapons practice alone.
 - The army teaches only how to shoot, and it teaches that well.
 x Soldiers do whatever they feel like.
 ! «Не только стрелять» opens the list, and «это и есть главное» ranks it above shooting.
@@ -191,7 +191,7 @@ x Soldiers do whatever they feel like.
 = It is quiet on the range today: the tanks are standing in the vehicle park, and the soldiers have been washing them since early morning. The general arrives tomorrow.
 ? Why are the soldiers washing the tanks?
 + They are getting ready for the general's visit.
-~ Someone is coming.
+~ The general has just finished inspecting them.
 - The tanks are broken.
 x The tanks are needed on the firing range today.
 ! The last sentence is placed there to explain the first: no firing, a day of washing, a general tomorrow.

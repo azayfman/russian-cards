@@ -2,7 +2,7 @@
 = They married when he was twenty-five and she was three years younger. This year is their silver wedding: twenty-five years together.
 ? How old is the wife now?
 + Forty-seven.
-~ Younger than her husband.
+~ Forty-eight.
 - Fifty.
 x Twenty-two, as on their wedding day.
 ! She was twenty-two at the wedding; twenty-five years later she is forty-seven. Fifty is her husband's age.
@@ -11,7 +11,7 @@ x Twenty-two, as on their wedding day.
 = Asked what the secret of forty years of marriage was, Grandfather answered: "We never wanted to get divorced on the same day."
 ? What does Grandfather's answer imply?
 + Each of them had bad days, but never both at once, so one always held on.
-~ Their marriage went through some difficult periods.
+~ They both wanted to leave at the same time but neither acted.
 - Neither of them ever considered ending the marriage.
 x They have decided to end their marriage soon.
 ! «В один и тот же день» admits the wish existed on each side; the secret is that it never coincided.
@@ -20,7 +20,7 @@ x They have decided to end their marriage soon.
 = They have lived together for ten years and do not register their marriage, since both of them think that a stamp in the passport changes nothing.
 ? Why do they not register their marriage?
 + Both think a stamp changes nothing.
-~ They have lived together for a long time.
+~ One thinks a stamp makes no difference while the other wants to register.
 - They are waiting until they are sure of each other.
 x The registration fee is too high.
 ! «Так как» gives the reason: the stamp would change nothing for them. Ten years together shows no doubt.
@@ -29,7 +29,7 @@ x The registration fee is too high.
 = My mother-in-law tried my borshch and said: "Interesting. My son has never eaten anything like it." To this day I do not know whether that was a compliment.
 ? How does the narrator take the remark?
 + With wry uncertainty: it can be read as praise or as criticism.
-~ She is not sure what was meant.
+~ She takes it as faint praise and tries to hide her disappointment.
 - As a clear compliment, for which she thanks the speaker very warmly.
 x As an open insult.
 ! «Такого никогда не ел» can mean new and good, or strange and wrong. Her last sentence shows she sees both readings.
@@ -38,7 +38,7 @@ x As an open insult.
 = After her daughter was born Olga went on maternity leave for a year and a half, and afterwards combined work and study.
 ? What does «ушла в декрет» mean?
 + She took leave to care for her baby while keeping her job.
-~ She stayed home to look after her child.
+~ She left her job with a promise of a new one after the baby.
 - She resigned from her job permanently to raise her child.
 x She left work to continue her studies at university.
 ! «Декрет» is leave given for the birth and care of a child. «На полтора года» shows it was temporary.
@@ -47,7 +47,7 @@ x She left work to continue her studies at university.
 = Young couples more and more often conclude a marriage contract. The older generation sees distrust in it. The newlyweds themselves explain it otherwise: to agree about money in advance means not to quarrel over it later.
 ? How do young couples themselves see the marriage contract?
 + As a way of preventing future quarrels about money.
-~ As something sensible, and not at all a sign of distrust.
+~ To settle a dispute over money that has already started.
 - As proof that the two of them do not trust each other.
 x As a requirement of the law.
 ! «Объясняют иначе» sets their view against the older generation's, and the colon gives it.
@@ -56,7 +56,7 @@ x As a requirement of the law.
 = The application is submitted by both future spouses in person. The state fee is seven hundred rubles. The marriage is registered no sooner than a month after the application is submitted.
 ? A couple applies on June 1. When can the marriage be registered at the earliest?
 + On July 1.
-~ In about a month.
+~ On June 30.
 - The very same day on June 1.
 x After seven hundred days.
 ! «Не раньше чем через месяц» sets a minimum of one month. Seven hundred is the fee in rubles.
@@ -65,7 +65,7 @@ x After seven hundred days.
 = He dedicated a book to her, but was two hours late for the wedding. She said that of these two acts she would remember both.
 ? What does she mean?
 + She will remember both the gesture and his lateness.
-~ She will not forget that he was late.
+~ She'll remember the delay longer than the dedication.
 - The dedication in the book made her forgive him completely.
 x She has decided to call off the wedding.
 ! «Запомнит оба» refuses the trade: one does not cancel the other. Nothing is said about canceling.

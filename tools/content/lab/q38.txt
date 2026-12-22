@@ -1,8 +1,8 @@
 [infer] Задержанный утверждает, что нашёл кошелёк на улице. Однако камера в магазине показывает, как он достаёт его из чужой сумки.
 = The detained man maintains that he found the wallet on the street. However, the camera in the store shows him taking it out of someone else's bag.
 ? What follows from the second sentence?
-+ His story is a lie.
-~ His account does not fit the evidence.
++ The recording contradicts his story.
+~ He found it inside the store.
 - He did find the wallet on the street.
 x The camera recorded a different person, so his account may well be true.
 ! «Однако» sets the recording against his claim. «Достаёт его из чужой сумки» is theft, and it is he who is shown.
@@ -11,7 +11,7 @@ x The camera recorded a different person, so his account may well be true.
 = The court sentenced the swindler to four years' imprisonment. His female accomplice received a two-year suspended sentence.
 ? What punishment did the accomplice receive?
 + A two-year sentence that she will not serve in prison unless she offends again.
-~ A lighter sentence than the swindler's.
+~ A two-year term that begins after a delay of two years.
 - Two years in prison.
 x Four years in prison.
 ! «Условно» makes the sentence suspended. Four years in prison is the swindler's punishment.
@@ -20,7 +20,7 @@ x Four years in prison.
 = The crime was solved not thanks to witnesses (there were none) but thanks to a store receipt that the thief dropped in the apartment.
 ? What led to the crime being solved?
 + A store receipt the thief dropped at the scene.
-~ A piece of evidence left behind.
+~ A receipt discovered in the thief's home.
 - The testimony of witnesses who saw him leave the store.
 x A confession made by the thief after his arrest.
 ! «Не благодаря свидетелям… а благодаря чеку»: there were no witnesses at all, and no confession is mentioned.
@@ -29,7 +29,7 @@ x A confession made by the thief after his arrest.
 = Five paintings were stolen from the museum. Three were found a week later in a garage, and someone left one more at the museum door. Where the last one is, nobody knows yet.
 ? How many paintings are still missing?
 + One.
-~ Fewer than were recovered.
+~ Three.
 - Two of them.
 x Five.
 ! Three found plus one left at the door makes four of the five. «Последняя» is singular: one remains.
@@ -38,7 +38,7 @@ x Five.
 = On seeing the police, the robbers dropped the bags and ran. One was detained at once, the other two days later, when he came to his mother's.
 ? How was the second robber caught?
 + When he went to see his mother.
-~ Some time after the first robber was caught.
+~ On his way home from his mother's.
 - Immediately at the scene.
 x He gave himself up at the police station two days later.
 ! «Сразу» belongs to the first robber. The second was taken «через два дня, когда он пришёл к матери».
@@ -47,7 +47,7 @@ x He gave himself up at the police station two days later.
 = The lawyer said that his client "happened to find himself" in someone else's apartment at three in the morning with tools in his hands. The judge asked him to repeat that once more, slowly.
 ? What does the judge's request show?
 + The judge wants the lawyer to hear how absurd his own claim sounds.
-~ The judge has doubts about the lawyer's explanation.
+~ He uses irony to challenge the witness rather than the lawyer.
 - The judge had trouble hearing what the lawyer said.
 x The judge agrees with the account the lawyer has given.
 ! Asking for it «ещё раз, медленно» is not a hearing problem: said slowly, the excuse collapses.
@@ -56,7 +56,7 @@ x The judge agrees with the account the lawyer has given.
 = The suspect has been put on the wanted list: his photographs hang in all the train stations.
 ? What does «объявили в розыск» mean?
 + The police are openly searching for him.
-~ The police want to find him and bring him in.
+~ Police are questioning him about someone else.
 - He has been arrested.
 x He has been declared innocent, and the search for him has ended.
 ! «Розыск» is a search for a person. The photographs at the stations show he has not been caught.
@@ -65,7 +65,7 @@ x He has been declared innocent, and the search for him has ended.
 = Swindlers rarely deceive stupid people. Far more often their victims are smart people who are tired, frightened or in a hurry. The deception is aimed not at the mind but at the state a person is in.
 ? What is the main point?
 + Fraud works by catching people in a vulnerable state, not by outwitting the unintelligent.
-~ Smart people too fall victim to swindlers.
+~ Fear makes fraud easier only when the target lacks experience.
 - Only stupid people fall for swindlers.
 x Swindlers avoid people who are tired or frightened, because such people are careful with money.
 ! The last sentence states the thesis: «не на ум, а на состояние».
@@ -74,7 +74,7 @@ x Swindlers avoid people who are tired or frightened, because such people are ca
 = The witness said that he saw the criminal's face "perfectly clearly". It was two in the morning, the street lamp was not lit, and the witness was standing on the other side of the street.
 ? What does the second sentence suggest?
 + The poor visibility makes his certainty hard to trust.
-~ It was dark at the time.
+~ Poor light made him unsure of what he saw.
 - He was standing close enough to see every detail.
 x He was not at the scene at all.
 ! Night, an unlit lamp and the width of the street are listed against «совершенно ясно». He was there, only poorly placed to see.
@@ -83,7 +83,7 @@ x He was not at the scene at all.
 = The police warn: bank employees never ask you to give your password over the telephone. If someone calls you with such a request, hang up.
 ? What is the warning for?
 + To protect people from telephone fraud by telling them how to recognize it and what to do.
-~ To warn about swindlers.
+~ To tell people how to get back money lost in a scam.
 - To urge people to change their bank account passwords immediately.
 x To announce a new banking rule.
 ! It gives a sign, a request for the password by phone, and an action, hanging up. It is a warning, not a rule for banks.
@@ -92,7 +92,7 @@ x To announce a new banking rule.
 = The investigator questioned the victim's neighbor. He said that he heard nothing that night.
 ? Who heard nothing?
 + The neighbor.
-~ Someone other than the investigator.
+~ The neighbor and the victim.
 - The victim.
 x The investigator.
 ! The one questioned is the one who answers: «он сказал» continues from «соседа».
@@ -101,7 +101,7 @@ x The investigator.
 = The thief was not sent to prison: he is sixteen, it is his first offense, and he returned what he had stolen himself.
 ? Why was the thief not imprisoned?
 + His age, his clean record and his voluntary return of the goods all counted for him.
-~ The court was lenient with him.
+~ He got credit for his age and clean record even though the police recovered the goods.
 - The stolen goods were never found, so nothing could be proved against him at the trial.
 x The court found him not guilty.
 ! Three reasons follow the colon. Age, a first offense and returning the goods are reasons for leniency, not for acquittal.

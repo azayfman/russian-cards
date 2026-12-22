@@ -10,19 +10,19 @@
 * детский сад — kindergarten; новогодний — New Year; группа — group; выступать — to perform; костюм — costume; сменная обувь — indoor shoes; вспышка — flash; малыш — little one; подарок — present; разрешаться — to be allowed; выступление — performance; за — (with до) before: за пятнадцать минут до — fifteen minutes before; пожалуйста — please
 ? [num] When should the parents of a child in the senior group arrive?
 + By 11:15. // Fifteen minutes before 11:30.
-~ Shortly before half past eleven. // True, but how long before is said.
+~ By 11:30. // The performance starts then. Parents are due a quarter of an hour earlier.
 - By 9:45. // That is for the junior group, which performs at 10:00.
 x By 13:00. // That is when the kindergarten closes.
 ^ старшая — в 11:30 | Просим приходить за пятнадцать минут до выступления вашей группы
 ? [detail] What is the rule about photographs?
 + Allowed, but without flash. // «Разрешается, но… без вспышки: малыши её боятся».
-~ They may be taken at the party, on one condition. // True, but the notice says what the condition is: no flash.
+~ Allowed, with flash once the show begins. // The restriction on flash has no stated time limit.
 - Forbidden, because the children are afraid. // Only the flash is ruled out.
 x Allowed only with flash, since the hall is dark. // The flash is the one thing ruled out.
 ^ Фотографировать разрешается, но, пожалуйста, без вспышки: малыши её боятся
 ? [infer] What should a working parent plan for that Friday?
-+ To pick up the child by the early closing time of 13:00. // «В этот день сад работает до 13:00».
-~ To take the child home after the party. // True, that is allowed, but the early closing is what cannot be missed.
++ To collect the child by the early closing time of 13:00. // «В этот день сад работает до 13:00».
+~ To pick up the child at 13:00 when the senior group performs. // The early closing time is right. The senior group performs at 11:30.
 - To leave the child at kindergarten until the usual evening pickup. // On that day it is open only until 13:00.
 x To bring the child's costume to kindergarten on Friday morning. // Costumes are due by Wednesday.
 ^ В этот день сад работает до 13:00
@@ -37,19 +37,19 @@ x To bring the child's costume to kindergarten on Friday morning. // Costumes ar
 * клиент — client; папка — folder; подписать — to sign; экземпляр — copy; забирать — to take away; перезвонить — to call back; принтер — printer; печатать — to print; мастер — repairman; вызвать — to call (a repairman); банк — bank; моём — my; после двух — after two (o'clock)
 ? [detail] What must Oleg do when the client comes?
 + Have him sign both copies and keep one. // «Подпишет оба экземпляра: один он забирает, второй остаётся у нас».
-~ Find the documents in the red folder on Zhanna's desk. // True, but that is only where they are; he must also have both copies signed.
+~ Get both copies signed and file them together. // The client takes one signed copy away.
 - Have him sign one copy and take both away. // He signs both and takes one.
 x Ask him to come back after two. // After two is when Zhanna will call the bank.
 ^ Пусть он подпишет оба экземпляра: один он забирает, второй остаётся у нас | Документы для него лежат в красной папке на моём столе
 ? [detail] What should Oleg tell the bank?
 + That Zhanna will call back after two. // «Скажи, что я перезвоню после двух».
-~ That Zhanna is out of the office this morning. // True, but she leaves a definite message: she will call back after two.
+~ Ask the bank to call Zhanna after two. // Zhanna promises to make the return call herself.
 - That she will be back at eleven. // Eleven is when the client comes; she is out until lunchtime.
 x That the documents are in the red folder. // Those are for the client.
 ^ скажи, что я перезвоню после двух
 ? [detail] What is going on with the printer?
 + Broken again; Zhanna has already called the repairman. // «Мастера я уже вызвала».
-~ It is not printing again. // True, but something has been done about it.
+~ The repairman has already been in to inspect it. // Zhanna reports making a call. A visit has yet to be confirmed.
 - Broken again, and Oleg must call the repairman. // Zhanna has already called him.
 x It has been repaired. // «Опять не печатает».
 ^ Принтер опять не печатает, мастера я уже вызвала
@@ -68,19 +68,19 @@ x It has been repaired. // «Опять не печатает».
 * хозяйка — landlady; дозвониться — to get through (by phone); течь — to leak; кран — faucet (tap); подставить — to put under; ведро — bucket; наполняться — to fill; конфорка — burner (on a stove); плита — stove; починить — to repair; прокладка — washer; договор — contract; зарплата — pay; мастер — repairman; ванная — bathroom; стоить — to cost; написано — it says
 ? [main] Why is Denis writing?
 + To report two faults and ask to pay the rent late. // «В квартире две проблемы»; «можно ли… заплатить на неделю позже?»
-~ To tell the landlady about the leaking faucet and the stove. // True, but there is also a request about the rent.
+~ To report two faults and ask for a lower January payment. // He wants a change in the payment date. He proposes no reduction.
 - To give notice that he is moving out over the faults. // He offers to mend one of them and stays.
 x To complain that the rent is too high. // He asks only about the date of payment.
 ^ В квартире две проблемы | Можно ли в этот раз заплатить на неделю позже
 ? [detail] What does he propose to do about the faults?
 + Mend the faucet himself and get a repairman for the stove. // «Кран я могу починить сам, если вы не против… А плиту лучше показать мастеру».
-~ Fix the faucet himself with a cheap new washer, if she agrees. // True, but that is one of the two; the stove is for a repairman.
+~ Call someone for the faucet and fix the stove himself. // He can handle the tap. The stove needs a specialist.
 - Mend both himself, if she pays for the parts. // The stove is to be shown to a repairman, and payment for parts is not mentioned.
 x Leave both as they are. // He proposes a way to deal with each.
 ^ Кран я могу починить сам, если вы не против | А плиту лучше показать мастеру
 ? [cause] Why does he ask to pay late in January?
 + His pay comes on the tenth, after the rent is due. // The fifth is the date due; «зарплату только десятого».
-~ He will not have the money by the fifth this January. // True, but he says why.
+~ His salary arrives on the fifth, five days after the rent falls due. // The fifth is the rent deadline. His salary follows on the tenth.
 - He spent the money set aside for rent on fixing the faucet. // The washer is cheap and has not been bought yet.
 x His rental agreement lets him wait until the tenth to pay. // It says by the fifth.
 ^ В январе я получу зарплату только десятого | платить нужно до пятого числа
@@ -95,19 +95,19 @@ x His rental agreement lets him wait until the tenth to pay. // It says by the f
 * огород — vegetable garden; двор — yard; придумать — to think up; заметить — to notice; морковь — carrot; грядка — bed; сажать — to plant; клубника — strawberries; поливать — to water; огурец — cucumber; погибнуть — to die; редиска — radish; хватить — to be enough; ярмарка — fair; вырученный — raised (of money); теплица — greenhouse; Вера — Vera (a name); получиться — to work out; следить — to look after; третьеклассник — third-grader; пятиклассник — fifth-grader
 ? [cause] Why did the teacher start the garden?
 + Many city children don't know how a carrot grows. // «Не знают, как растёт морковь».
-~ She wanted the children to learn about plants. // True, but the report says what she had noticed.
+~ To teach city children how to cook fresh vegetables. // The teacher noticed a gap in their knowledge of how vegetables grow.
 - The school cafeteria needed vegetables. // The radish salad was a result, not the reason.
 x City children already knew how to grow vegetables. // What she noticed was that they did not.
 ^ она заметила, что многие городские дети не знают, как растёт морковь
 ? [detail] What went wrong for the seventh grade?
 + They overwatered the cucumbers. // «Так часто поливал огурцы, что они погибли».
-~ Their cucumbers died, unlike the third grade's radishes. // True, but the report says why: too much water.
+~ They gave the strawberries too much water. // They overwatered cucumbers. Strawberries belonged to the fifth grade.
 - Birds ate what they had planted. // That happened to the fifth-graders' strawberries.
 x Nothing: they grew the most of all. // The biggest harvest was the third-graders' radishes.
 ^ Седьмой класс так часто поливал огурцы, что они погибли
 ? [purpose] What is the fall fair for?
 + To buy a greenhouse for growing vegetables in winter. // «Купить теплицу, чтобы работать и зимой».
-~ To raise money to support the school garden. // True, but what it will buy, and why, is said.
+~ To pay for a greenhouse to raise seedlings for spring. // The stated goal is to grow vegetables through the winter.
 - To sell the garden's vegetables to the students' families. // The radishes went into a salad for the cafeteria; the fair is to raise money.
 x To close the school garden for the winter. // The aim is to keep working in winter.
 ^ на вырученные деньги купить теплицу, чтобы работать и зимой
@@ -122,19 +122,19 @@ x To close the school garden for the winter. // The aim is to keep working in wi
 * грибник — mushroom picker; сутки — twenty-four hours; спасатель — rescuer; заблудиться — to lose one's way; супруги — husband and wife; тревога — alarm; участвовать — to take part; доброволец — volunteer; пропавший — missing; вертолёт — helicopter; рассчитывать — to count on; овраг — ravine; пострадавший — victim; удовлетворительно — satisfactorily; опускаться — to fall; отмечать — to note; поступить — to act; костёр — campfire; развести — to light (a fire); пенсионер — retiree; около — about (with a number); Лесной — Lesnoy (a district); заметившая — who noticed; поняв — having realized; шестидесяти — sixty
 ? [detail] How did the search begin?
 + A neighbor noticed their house was dark that evening. // «Тревогу подняла соседка, заметившая вечером, что в их доме не горит свет».
-~ Someone from the village raised the alarm. // True, but the report says who it was and what she noticed.
+~ A neighbor saw lights burning in the house all night. // The house was unusually dark that evening.
 - The couple phoned for help from the forest. // They had no telephone with them.
 x A helicopter crew spotted the smoke of their fire. // The helicopter did not find them, and the search began with the neighbor.
 ^ Тревогу подняла соседка, заметившая вечером, что в их доме не горит свет
 ? [detail] What actually led the searchers to the couple?
-+ A volunteer's dog, not the helicopter. // «Не вертолёт, как рассчитывали, а собака одного из добровольцев».
-~ One of the search groups, on Monday morning. // True, but the group was led there by a volunteer's dog.
++ A dog belonging to a volunteer. // «Не вертолёт, как рассчитывали, а собака одного из добровольцев».
+~ A police officer's search dog. // The dog that led the group belonged to a volunteer.
 - The helicopter, which spotted their fire on Monday morning. // The helicopter is exactly what did not help.
 x The couple's telephone signal. // They had not taken a telephone.
 ^ помог не вертолёт, как рассчитывали, а собака одного из добровольцев
 ? [infer] Why do the rescuers approve of what the couple did?
 + Staying put by a fire kept them warm and in one place. // «Остановились и развели костёр», on nights of four degrees.
-~ They lit a fire on nights that fell to four degrees. // True, but that is half of it; they also stopped walking.
+~ They stayed by their fire and called in their position. // Staying put helped, but they had no telephone.
 - They stayed near the village, where the search began. // They stopped where they were, nine kilometers from the village.
 x They split up to look for the road. // They stayed together and stopped walking.
 ^ поняв, что заблудились, они остановились и развели костёр
@@ -149,19 +149,19 @@ x They split up to look for the road. // They stayed together and stopped walkin
 * электробус — electric bus; заменить — to replace; дизельный — diesel; маршрут — route; мэрия — mayor's office; загрязнён — polluted; узкий — narrow; втрое — three times; обслуживание — upkeep, maintenance; обходиться — to cost; расчёт — calculation; окупиться — to pay for itself; сомневаться — to doubt; учитывать — to take into account; батарея — battery; отопление — heating; салон — passenger compartment; подзарядка — recharging; зарядный — charging; стоянка — stop, halt; прежний — former, the same; критик — critic; стоить — to cost; уже — already
 ? [main] What is the report mainly about?
 + The costs and drawbacks of introducing electric buses downtown. // Most of the report weighs the price, the batteries and the winter range.
-~ The replacement of diesel buses on two routes by twenty electric buses. // True, but that is the news itself; most of the report is about costs and difficulties.
+~ Early results from the electric buses already serving the center. // The debate concerns a proposed change and its projected costs.
 - The cut in downtown fares that electric buses will bring. // «Цена билета останется прежней».
 x The proposed tram line through the narrow downtown streets. // The streets are too narrow for a tram.
 ^ С сентября в городе начнут работать первые двадцать электробусов | Критики сомневаются в этой цифре | Есть и другая трудность
 ? [cause] Why do critics doubt the eight-year figure?
 + New batteries will be needed in six or seven years. // «Расчёт не учитывает…».
-~ An electric bus costs three times as much as a diesel one. // True, but the price is in the calculation; what the critics say it leaves out is the batteries.
+~ Battery replacement falls due just after the eighth year. // Six or seven years puts this cost before the predicted break-even point.
 - Upkeep costs three times as much, so it can never pay off. // Three times is the purchase price; upkeep is about half.
 x The calculation already includes new batteries. // That is exactly what it leaves out.
 ^ расчёт не учитывает, что батареи придётся менять уже через шесть-семь лет
 ? [cause] Why are charging stations needed at the ends of the routes?
-+ In winter the heating cuts a bus's range by a third. // «Электробус проезжает без подзарядки на треть меньше».
-~ The buses cannot always get through a whole day's work on a single charge of the battery. // True, but the report says when and why.
++ Winter heating reduces range by a third. // «Электробус проезжает без подзарядки на треть меньше».
+~ Heating leaves a third of the normal range. // A loss of one third leaves two thirds available.
 - The diesel depots are too far from the routes. // Depots are not mentioned; the reason is the shorter range in winter.
 x The buses run only in summer. // The difficulty described is a winter one.
 ^ электробус проезжает без подзарядки на треть меньше | Поэтому на конечных остановках построят зарядные станции
@@ -178,37 +178,37 @@ x The buses run only in summer. // The difficulty described is a winter one.
 * экзотика — something exotic; опробовать — to try out; сфера — field, sphere; реклама — advertising; опрос — survey; впечатляюще — impressively; производительность — productivity; сотрудник — employee; увольняться — to resign; вывод — conclusion; сократить — to cut; объём — volume; совещание — meeting; новизна — novelty; привычный — habitual; перенести — to carry over; нанимать — to hire; дополнительный — additional; труд — work, labor; профсоюз — labor union; промышленный — industrial; предприятие — enterprise; осторожно — with caution; опасаться — to fear; обернуться — to turn into; смена — shift; впустую — to no purpose; руководитель — manager; признать — to admit; значительный — considerable; эксперимент — experiment; четырёхдневный — four-day; проведённого — conducted; сложнее — harder; не стоит — it is not worth it; час — hour; им — to them; дело — work, the job
 ? [main] What is the author's overall conclusion?
 + It works where much time was being wasted anyway. // The last paragraph.
-~ The four-day week works in some places and not in others. // True, but the author says what distinguishes them.
+~ It works best in firms willing to cut the volume of work. // The examples cut wasted time while keeping the workload.
 - It has proved itself and should be brought in everywhere. // The author warns against hurrying to conclusions.
 x The four-day week lowers productivity. // In three firms out of four it did not fall.
 ^ Она работает там, где значительная часть рабочего времени и так тратилась впустую
 ? [detail] Why does the author distrust the survey's impressive results?
 + The firms volunteered, cut meetings instead of work and lack long-term results. // The three points of the second paragraph.
-~ The firms volunteered, so they were better prepared for the switch than most. // True, but that is one of the author's three reasons.
+~ The sample was random, but firms cut meetings and reported only short-term gains. // The changes and timing fit. The companies chose to take part, which skews the sample.
 - The firms gave false answers, making their reports on productivity unreliable. // The answers are not questioned; what they prove is.
 x Productivity fell at three in four firms, outweighing the reported benefits. // It did not fall in three out of four.
 ^ в эксперименте участвовали фирмы, которые сами этого хотели | почти все они сократили не объём работы, а число совещаний | никто не проверял, что будет через пять лет
 ? [cause] Why is the idea hard to apply to a hospital, a factory or a store?
 + They would have to hire more people, which costs money. // «Им пришлось бы нанимать дополнительных людей».
-~ Their results depend on how many hours people spend at work. // True, but the author goes on to what follows: more staff, and so more money.
+~ They would need to hire more people even if they reduced opening hours. // The author assumes that coverage has to continue across the existing hours.
 - Their employees do not want a shorter week. // What employees want is not discussed.
 x They can simply close an extra day, as tech firms do. // The text says they cannot.
 ^ результат зависит от времени, проведённого на рабочем месте | им пришлось бы нанимать дополнительных людей
 ? [detail] What do the industrial labor unions fear?
 + That four days will become four ten-hour shifts. // «Четыре дня обернутся четырьмя сменами по десять часов».
-~ That the change will work against the workers. // True, but they name the form it would take.
+~ That four shorter shifts will be followed by compulsory weekend work. // Their fear concerns longer shifts within the four days.
 - That wages will be cut by a fifth. // Wages are not mentioned.
 x That factories will close on Fridays. // The author's point is that a factory cannot close for an extra day.
 ^ они опасаются, что четыре дня обернутся четырьмя сменами по десять часов
 ? [infer] What does the last sentence suggest about managers?
 + They may not admit how much time is wasted. // «Готовы ли руководители это признать».
-~ Their readiness to admit it will decide where the short week can work. // True, but the sentence says what they would have to admit: wasted time.
+~ They may be unaware of how much time they waste. // The ending asks about willingness to acknowledge waste. It does not establish ignorance.
 - They are the chief supporters of the short week. // Nothing says so; their readiness is put in doubt.
 x They have already admitted it and acted on it. // Whether they are ready to is left as a question.
 ^ готовы ли руководители это признать
 ? [tone] How would you describe the article's tone?
 + Measured: it weighs the results against their limits. // It grants the survey's figures, then sets out what they do not prove.
-~ Cautious about drawing conclusions from the survey. // True, but that is the second paragraph; the article also grants what the short week can do.
+~ Optimistic, with minor reservations about applying it elsewhere. // The article gives reasons the results may be specific to certain workplaces.
 - Enthusiastic: it urges firms to try the short week. // It warns: «торопиться с выводами не стоит».
 x Hostile: it calls the short week harmful. // It says the short week works in some places.
 ^ Однако торопиться с выводами не стоит | Она работает там, где значительная часть рабочего времени и так тратилась впустую
@@ -225,37 +225,37 @@ x Hostile: it calls the short week harmful. // It says the short week works in s
 * утренник — children's performance; происходящее — what is happening; принято — it is customary; наоборот — the other way around; запоминать — to commit to memory; сохранена — stored; снимок — snapshot; расписка — signed receipt for something handed over, claim slip; сдано на хранение — handed in for safekeeping; кадр — frame, shot; пересматривать — to look through again; возразить — to object; пылиться — to gather dust; плёнка — film; достойный — worthy; мгновение — moment; усилие — effort; затеваться — to be undertaken; призывать — to call for; поза — pose; съёмка — filming; присутствие — being present; отпасть — to drop away; экран — screen; психолог — psychologist; дело обстоит — things stand; полка — shelf; оставлять — to leave; занятие — occupation, activity; сделанных — taken (of pictures); заданный — put (of a question); двоих — the two (of them)
 ? [main] What is the essay's central claim?
 + Taking pictures excuses us from remembering. // «Они разрешают себе не запоминать».
-~ People photograph too much and look too little. // True, but the essay explains what the photographing does to memory.
+~ We reach for a camera after a memory begins to fade. // Taking the picture itself can weaken the impulse to remember.
 - People photograph because they fear forgetting, and it works. // That is the accepted view which the author turns around.
 x A photograph helps us remember an event better. // What is known to be stored is remembered worse.
 ^ они разрешают себе не запоминать | Снимок работает как расписка
 ? [vocab] What does the comparison of a snapshot with «расписка» convey?
 + Memory treats the event as stored and lets go of it. // «Событие сдано на хранение, и память считает себя свободной».
-~ That a photograph is a record that the event took place. // True, but the image is about what the record does to memory.
+~ The image serves as a cue that keeps the memory active. // The receipt signals that storage has been delegated. Memory can stand down.
 - That a photograph is proof that one was really there. // The receipt here is for something put into storage, not proof of attendance.
 x That photographs have to be paid for. // The essay's point is that frames are now free.
 ^ событие сдано на хранение, и память считает себя свободной | с этой распиской потом почти никто не приходит
 ? [purpose] Why does the author bring in the objection about family albums?
 + To explain how selecting a shot on film exercised memory. // «Этот вопрос, заданный себе, и был работой памяти».
-~ To describe the changes in photography since the days of film. // True, but the comparison is there to meet an objection.
+~ To argue that revisiting a printed photo strengthened memory. // The work took place while deciding whether to spend a frame, before printing.
 - To concede that little has changed in how people take photographs. // «Но альбом был тонким» begins the reply.
 x To show that family albums got more attention than phones do. // The albums «пылились на полках».
 ^ прежде чем нажать на кнопку, приходилось решать, достойно ли мгновение одного из тридцати шести кадров | Этот вопрос, заданный себе, и был работой памяти
 ? [vocab] What does «вопрос отпал» mean in the third paragraph?
 + Nobody needs to ask it anymore. // Frames are free, so there is no choice to make.
-~ Free frames changed how people take pictures. // True, but the phrase says more: the question is not asked at all.
+~ People save the decision for later. // Free frames remove the need to make that choice.
 - It was answered once and for all. // Nothing answered it; free frames made it unnecessary.
 x It became harder to answer. // It is not asked at all.
 ^ Теперь кадры бесплатны, вопрос отпал
 ? [tone] Why does the author say that leaving the telephone at home «было бы позой»?
 + The author wants people to notice their habits without making a show of it. // «Достаточно заметить…» follows at once.
-~ The author wants people to keep using their phones. // True, but the word «поза» dismisses the gesture as showy.
+~ The author sees going without a phone as an effective public example. // Calling the gesture a pose casts doubt on the value of that display.
 - The author admits to filming everything and would feel hypocritical without a phone. // Nothing of the kind is said.
 x The author wants concert organizers to ban everyone from filming instead. // The author asks for no ban at all.
 ^ Я не призываю оставлять телефон дома; это было бы позой | Достаточно заметить, что съёмка и присутствие — занятия разные
 ? [infer] What does the final question about the child's first step imply?
 + Maybe only the phone truly saw it. // «Кто из них двоих… действительно видел».
-~ That filming and watching are different things. // True, and stated a sentence earlier; the question draws the uncomfortable conclusion.
+~ The parents saw the step more clearly through the screen. // The question casts doubt on whether the parents really witnessed it.
 - That the video of the first step will be a poor one. // The video is called «прекрасное».
 x That parents should not be in the room at such a moment. // Being present is exactly what the author values.
 ^ кто из них двоих — он сам или его телефон — действительно видел, как это произошло

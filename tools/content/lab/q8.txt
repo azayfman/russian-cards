@@ -2,7 +2,7 @@
 = The shirt costs twelve dollars, and the tie eight. Ivan has twenty dollars.
 ? Can Ivan buy both things?
 + Yes: together they cost exactly twenty dollars.
-~ He has more than either thing costs.
+~ Yes, with two dollars left over.
 - No: he needs two dollars more.
 x No: with twenty dollars he can afford only the tie.
 ! Twelve plus eight is twenty, which is what he has, with nothing left over.
@@ -11,16 +11,16 @@ x No: with twenty dollars he can afford only the tie.
 = "Do you have brown boots?" "No, only black ones." "Thank you, I already have black ones."
 ? Why does the customer not buy anything?
 + He wants brown boots but they have only the black kind he already owns.
-~ The store cannot supply the kind of boots he wants.
+~ He wants black boots but already has the brown pair.
 - He would buy the black boots if he could afford them.
 x The store has sold out of boots in every color.
 ! The store has black ones only; his last line explains why those are no use to him. Price is never mentioned.
 
 [detail] Магазин работает во вторник, в сре'ду и в четверг. В понедельник и в воскресенье он закрыт.
 = The store is open on Tuesday, Wednesday and Thursday. On Monday and on Sunday it is closed.
-? On which days is the store said to be closed?
+? When would you definitely find the store closed?
 + On Monday and on Sunday.
-~ On two days of the week only.
+~ On Sunday and Tuesday.
 - On Tuesday and on Thursday.
 x On Wednesday.
 ! «В понедельник и в воскресенье он закрыт». Tuesday, Wednesday and Thursday are working days.
@@ -29,7 +29,7 @@ x On Wednesday.
 = Anna is buying the light-blue dress. The red dress is beautiful too, but very expensive.
 ? Why is Anna not buying the red dress?
 + It costs too much.
-~ She has chosen another one.
+~ She likes blue better.
 - It is not beautiful.
 x The store does not have it.
 ! «Тоже красивое, но очень дорогое»: she likes it, and the price decides.
@@ -38,34 +38,34 @@ x The store does not have it.
 = "How much are these trousers?" "Fifteen dollars." "And those?" "Those cost ten, but they are very big."
 ? What is the drawback of the cheaper trousers?
 + They are too big.
-~ They do not fit.
+~ They are too small.
 - They cost fifteen dollars.
 x They are an ugly color.
 ! «Те стоят десять, но они очень большие»: cheaper, but the size is wrong. Fifteen is the price of the first pair.
 
 [ref] Это мой свитер, а это твоя куртка. Она новая и модная.
 = This is my sweater, and this is your jacket. It is new and fashionable.
-? What is new and fashionable?
-+ The jacket.
-~ Something to wear.
-- The sweater.
-x Both.
+? Which item is described as new and fashionable?
++ The other person's jacket.
+~ The speaker's jacket.
+- The speaker's sweater.
+x Both sweaters.
 ! «Она новая» is feminine, like «куртка»; «свитер» is masculine.
 
 [detail] — Покажите, пожалуйста, это пальто. — Зелёное? — Нет, коричневое. — Пожалуйста. Оно стоит двадцать долларов.
 = "Show me that overcoat, please." "The green one?" "No, the brown one." "Here you are. It costs twenty dollars."
-? Which coat does the customer want to see?
-+ The brown one.
-~ An overcoat.
-- The green one in the window.
-x A sports coat.
-! «Зелёное? — Нет, коричневое». The coat is a «пальто», not a «пиджак».
+? Which coat is finally shown and how much does it cost?
++ The brown one at twenty dollars.
+~ The brown one priced at twelve dollars.
+- The green one for twenty dollars.
+x The green one priced at twelve dollars.
+! «Нет, коричневое» corrects the color to brown. «Двадцать» means twenty dollars.
 
 [seq] В понедельник Анна купила брюки, во вторник — ботинки, а в субботу — платье.
 = On Monday Anna bought pants, on Tuesday boots, and on Saturday a dress.
 ? What did Anna buy last?
 + A dress, on Saturday.
-~ Something to wear.
+~ A dress on Tuesday.
 - Pants, on Monday.
 x Boots, on Saturday.
 ! «В понедельник… во вторник… а в субботу — платье»: Saturday is the last day named.
@@ -74,7 +74,7 @@ x Boots, on Saturday.
 = "How much is this tie?" "Eleven dollars." "And that one, the yellow one?" "It is cheap: seven dollars."
 ? How much more does the first tie cost than the yellow one?
 + Four dollars.
-~ A few dollars.
+~ Three dollars.
 - Seven dollars.
 x Eighteen dollars.
 ! Eleven minus seven is four. Seven is the yellow tie's own price, and eighteen the two together.
@@ -83,7 +83,7 @@ x Eighteen dollars.
 = "What color is your dress?" "Light blue." "And the shoes?" "The shoes are white."
 ? What color is the dress?
 + Light blue.
-~ Not white, like the shoes.
+~ Dark blue.
 - White.
 x Yellow.
 ! «Какого цвета…? — Голубого»: the answer keeps the form of the question. White is the color of the shoes.

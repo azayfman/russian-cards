@@ -10,31 +10,31 @@
 * перекрёсток — intersection; столкнуться — to collide; легковой автомобиль — passenger car; мотоцикл — motorcycle; травма — injury; утверждать — to maintain, claim; неизвестно откуда — from nowhere; обратное — the opposite; светофор — traffic light; свидетель — witness; продавщица — saleswoman; киоск — kiosk; удар — impact; пешеход — pedestrian; переход — crossing; видеорегистратор — dashboard camera
 ? [infer] Whose account does the pedestrian's testimony support?
 + The car driver's, indirectly. // If the pedestrian crossing Mira Street had red, traffic along Mira Street, the car's road, had green.
-~ The car driver's. // True, but the support is an inference from the pedestrian's own light.
+~ The driver's, from seeing the driver's signal. // The pedestrian's own signal provides indirect evidence.
 - The motorcyclist's, since the pedestrian says that he himself saw a green light at the time. // The pedestrian saw red for himself.
 x Neither: the pedestrian saw only the impact. // That was the saleswoman.
 ^ Пешеход, который ждал у перехода через улицу Мира, по которой ехал автомобиль, помнит, что для него горел красный
 ? [purpose] Why are the police looking for dashboard cameras?
 + The witnesses cannot resolve the conflicting accounts. // One witness saw only the impact; the other's evidence is indirect.
-~ They need more evidence about the accident. // True, but the text shows why what they have is not enough.
+~ To identify the pedestrian who left the scene. // The police need evidence to decide between incompatible accounts.
 - They suspect the traffic light was faulty. // The light «работает нормально».
 x They want to fine drivers who passed without stopping. // They are asking for help, not threatening.
 ^ Водитель утверждает, что ехал на зелёный свет | Мотоциклист говорит обратное
 ? [detail] What did the saleswoman see?
 + Only the moment of impact. // «Видела только сам удар».
-~ The accident, from her kiosk. // True, but the limit of what she saw is the point.
+~ The impact and the moment just before it. // She saw the collision itself, too late to resolve the signals.
 - Which light was on for the car. // She saw nothing before the impact.
 x Nothing: she was inside the kiosk. // She saw the impact.
 ^ Продавщица из киоска видела только сам удар
 ? [purpose] Why does the report say that the traffic light works normally?
 + To rule out a fault in the light. // With a sound light, one of the two accounts must be wrong.
-~ To give the full facts. // True, but this fact has a job: it leaves only human error.
+~ To confirm the light changed exactly as the driver said. // A working light rules out a fault without identifying who had green.
 - To blame the motorcyclist. // The report blames no one.
 x To show the light had just been repaired. // No repair is mentioned.
 ^ Светофор на этом перекрёстке работает нормально
 ? [detail] Who was hurt, and how?
 + The motorcyclist, in the leg. // «С травмой ноги».
-~ One of the two people involved, in the leg. // True, but the report says which of the two.
+~ The motorcyclist injured an arm. // The injury was to his leg.
 - The driver of the car. // He was not hurt.
 x The pedestrian at the crossing. // He was a witness only.
 ^ Мотоциклиста с травмой ноги увезли в больницу
@@ -51,31 +51,31 @@ x The pedestrian at the crossing. // He was a witness only.
 * вождение — driving; попытка — try, attempt; ворота — gate; ручного тормоза — the parking brake; инструктор — instructor; вздохнуть — to sigh; выбежать — to run out; резко — sharply; экзаменатор — examiner; уронить — to drop; тормозить — to brake; хотеть как лучше — to mean well; именно — precisely; привыкать — to get used to; сдала — passed (a test); пока — (пока не) until; третьим разом — the third time
 ? [infer] Why did her husband's words make her sure she would pass?
 + They showed how dependent she would stay. // «Я же тебя везде вожу»; «именно после этих слов я поняла, что сдам».
-~ They made her more determined to pass the test. // True, but the reason lies in what he said about driving her everywhere.
+~ He promised to drive her less often. // The prospect of having to keep relying on him motivated her.
 - They calmed her nerves. // They were a suggestion to give up.
 x He promised that he would help her prepare for it every evening after work. // He suggested not taking the test.
 ^ Но именно после этих слов я поняла, что сдам
 ? [cause] Why did she fail the second time?
 + She braked too hard for a dog. // «Так тормозить тоже нельзя».
-~ Because of a dog that ran onto the road. // True, but the fault was in how she stopped.
+~ She braked too late for a dog. // Excessive force was the issue with braking.
 - She hit the dog. // She stopped in time.
 x She forgot the parking brake. // That was the first try.
 ^ Я остановилась так резко, что экзаменатор уронил ручку
 ? [tone] What does the last paragraph suggest about her husband?
 + He accepts her driving despite his unease. // He sits silent and says he is getting used to it.
-~ He lets her drive. // True, but his silence and his remark say more.
+~ He is finally comfortable with her driving. // His behavior shows acceptance with some anxiety left.
 - He is too angry to ride with her at the wheel. // He sits beside her.
 x He still does all the driving himself. // She drives herself.
 ^ Муж сидит рядом и молчит | Говорит, что привыкает
 ? [num] How far does she drive on a Saturday visit, there and back?
 + Four hundred kilometers. // Two hundred each way.
-~ Several hundred kilometers. // True, but the figure can be worked out.
+~ Three hundred kilometers. // Two hundred each way makes four hundred.
 - Two hundred kilometers. // That is one way only.
 x Forty-six kilometers. // Forty-six is her age.
 ^ двести километров в одну сторону
 ? [detail] What went wrong on the first try?
 + She left the parking brake on. // «Забыла снять машину с ручного тормоза».
-~ She made a mistake at the very start. // True, but the text names it.
+~ She released the brake too soon. // She failed to release it.
 - She drove into the gate. // She never reached the gate.
 x The instructor shouted at her from the first minute to the last. // He only sighed.
 ^ забыла снять машину с ручного тормоза

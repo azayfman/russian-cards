@@ -1,62 +1,62 @@
 [detail] — Здравствуйте! Как вас зовут? — Меня зовут Анна. — Вы доктор? — Нет, я медсестра. Доктор — Иван.
 = "Hello! What is your name?" "My name is Anna." "Are you a doctor?" "No, I am a nurse. The doctor is Ivan."
-? Who is the doctor?
-+ Ivan.
-~ Someone other than Anna.
-- Anna, the speaker.
-x Nobody here is a doctor.
+? What are Ivan's and Anna's jobs?
++ Ivan is the doctor and Anna works as a nurse.
+~ Anna and Ivan both work as nurses.
+- Anna is the doctor and Ivan is the nurse.
+x Both Ivan and Anna are doctors.
 ! Anna answers «нет» for herself and then names Ivan.
 
 [detail] — Где ваш ключ? — Ключ тут. — А где ваша книга? — Книга дома.
 = "Where is your key?" "The key is here." "And where is your book?" "The book is at home."
-? Where is the book?
-+ At home.
-~ Not with its owner at the moment.
-- Right here with the key.
-x The speaker has no book.
+? Which description matches both belongings?
++ The key is here and the book is at home.
+~ The book and the key are both at home.
+- The key is at home and the book is here.
+x Both items are here.
 ! Two things, two places: the key is «тут», the book is «дома».
 
 [infer] Это капитан Орлов. Он лётчик. А это майор Белов. Он инженер. Командир — майор.
 = This is Captain Orlov. He is a pilot. And this is Major Belov. He is an engineer. The commander is the major.
-? What is the commander's profession?
-+ He is an engineer.
-~ He is not the pilot.
-- He is a pilot.
-x He is a doctor.
+? Which description identifies the commander?
++ Major Belov, an engineer.
+~ Captain Orlov, an engineer.
+- Major Belov, a pilot.
+x Captain Orlov, a pilot.
 ! The commander is the major, the major is Belov, and Belov is an engineer.
 
 [detail] — Это ваша газета или ваш журнал? — Это журнал. Газета там.
 = "Is this your newspaper or your magazine?" "This is the magazine. The newspaper is over there."
-? What is the thing they are looking at?
-+ A magazine.
-~ Something to read.
-- A newspaper.
-x A book.
+? What is here, and what is farther away?
++ This is the magazine. The paper is farther away.
+~ Both publications are over there.
+- The magazine is over there and this is the paper.
+x Both are newspapers, one here and one over there.
 ! «Это журнал» answers the either-or question; the newspaper is «там».
 
 [detail] — Как ваша фамилия? — Смирнов. — Какое ваше звание? — Сержант. — А это ваш командир? — Да, это лейтенант Козлов.
 = "What is your last name?" "Smirnov." "What is your rank?" "Sergeant." "And is this your commander?" "Yes, this is Lieutenant Kozlov."
-? What is Smirnov's rank?
-+ Sergeant.
-~ Lower than his commander's.
-- Lieutenant.
-x Private.
+? Which name and rank go together?
++ Sergeant Smirnov.
+~ Sergeant Kozlov.
+- Lieutenant Smirnov.
+x Private Kozlov.
 ! «Какое ваше звание? — Сержант». Lieutenant is the rank of his commander, Kozlov.
 
 [detail] — Это ваш учебник? — Нет, это не мой учебник. Мой тут. — А это? — Это мой карандаш.
 = "Is this your textbook?" "No, this is not my textbook. Mine is here." "And this?" "This is my pencil."
 ? What does the speaker say is his?
-+ This textbook and the pencil.
-~ A pencil.
-- The textbook he is asked about first.
-x Nothing at all.
++ The pencil and another book.
+~ The first textbook and the pencil.
+- Only the first book.
+x Both books but no pencil.
 ! «Это не мой учебник. Мой тут» and «Это мой карандаш»: two things are his, but not the first textbook.
 
 [infer] — Ты студент? — Нет, я не студент. Я морпех. — А где твой институт? — Мой институт? Это казарма.
 = "Are you a student?" "No, I am not a student. I am a marine." "And where is your institute?" "My institute? It's the barracks."
 ? What does the marine mean by his last answer?
 + The barracks are where he learns now.
-~ He is not at an institute.
+~ He lives in the barracks while attending the institute.
 - He studies at an institute next to the barracks.
 x He is a student at a military institute.
 ! He has just said «я не студент… я морпех». Calling the barracks «мой институт» makes them his school.
@@ -65,7 +65,7 @@ x He is a student at a military institute.
 = "Where are my key and my folder?" "The key is here, and the folder is over there." "And my magazine?" "The magazine is over there too."
 ? What is over there?
 + The folder and the magazine.
-~ The folder.
+~ The key and the magazine.
 - The key.
 x All three: the key, the folder and the magazine.
 ! «Ключ тут» keeps the key here; «папка там» and «журнал тоже там» put the other two over there.
@@ -73,8 +73,8 @@ x All three: the key, the folder and the magazine.
 [ref] — Это ваш командир? — Нет, это наш доктор. Наш командир — полковник Орлов. — А где он? — Он там.
 = "Is this your commander?" "No, this is our doctor. Our commander is Colonel Orlov." "And where is he?" "He is over there."
 ? Who is over there?
-+ Colonel Orlov is the commander.
-~ A military officer.
++ Colonel Orlov, their commander.
+~ Colonel Orlov and the doctor together.
 - The doctor.
 x Nobody is there.
 ! «А где он? — Он там»: «он» is the commander just named, Colonel Orlov. The doctor is the one in front of them.
@@ -83,7 +83,7 @@ x Nobody is there.
 = "Are you a pilot?" "No, I am a mechanic." "And your commander?" "He is a pilot." "And you, private first class?" "Me? I am not a pilot. I am a mechanic."
 ? Who in the conversation is a pilot?
 + The commander.
-~ Neither of the men who answer about themselves.
+~ The commander and the private first class.
 - The first man who answers.
 x All three of them.
 ! «Нет, я механик» and «я не лётчик» rule out the two who speak about themselves; «А ваш командир? — Он лётчик».

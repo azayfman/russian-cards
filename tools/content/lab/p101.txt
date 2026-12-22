@@ -12,31 +12,31 @@
 * инвалидная коляска — wheelchair; доступен — accessible; колясочник — wheelchair user; маршрут — route; пандус — ramp; крутой — steep; прохожий — passer-by; по счёту — in order, in number; на себя — towards oneself; формально — formally; принять — to approve, accept; видимо — evidently; мэрия — mayor's office; объект — facility; соответствовать нормам — to comply with the standards; общественная организация — association, NGO; комиссия — commission; пешеход — pedestrian; отнять — to take (time); крутить колесо — to turn the wheel
 ? [main] What did the experiment show?
 + Standards met on paper aren't enough. // «Формально всё есть»; the ramp too steep, the door that cannot be opened.
-~ The city is hard for wheelchair users to get around. // True, but the report's point is the gap between compliance and use.
+~ The buildings failed to meet the written rules. // Official compliance still left obstacles in actual use.
 - The city's ramps are all too steep to use. // The clinic's ramp was a good one; the trouble there was the door.
 x The city is fully accessible. // A twenty-minute journey took three hours.
 ^ Формально всё есть | Но никто из этих людей, видимо, не пробовал им пользоваться
 ? [detail] What was wrong at the clinic?
 + A door he couldn't open alone. // The door opens toward you; one hand cannot hold it while the other wheels.
-~ The entrance was not thought through. // True, but the text says exactly where it fails.
+~ He could not reach the door. // He reached it but needed help to open it.
 - The ramp was too steep to climb alone. // That was the ramp at his own building; the clinic's ramp was good.
 x The clinic was closed. // He reached the door.
 ^ В поликлинике пандус был хороший, но за ним шла дверь, которая открывается на себя
 ? [infer] How does the reply from the mayor's office relate to Somov's finding?
 + It proves his point. // «Все объекты соответствуют нормам» against «формально всё есть»: meeting the standards is exactly the problem he describes.
-~ It does not answer his criticism. // True, but it also illustrates the formal approach he criticizes.
+~ It rebuts his finding with an inspection of actual access. // The appeal to official standards illustrates the gap he describes.
 - It disproves it, since the standards are met. // He never said they were not met; compliance on paper is his complaint.
 x It promises to rebuild the ramps. // No promise is made.
 ^ В мэрии ответили, что все объекты соответствуют нормам
 ? [purpose] What is the aim of the association's proposal?
 + To have buildings tested by a real user before approval. // A person in a wheelchair on the approving commission.
-~ To include a wheelchair user on the commission that approves buildings. // True, but that is what is proposed, not what it is for: a real test before approval.
+~ A wheelchair user should check sites after approval. // The proposed trial would be part of the approval process.
 - To give wheelchair users jobs in the mayor's office. // The point is the test, not employment.
 x To close buildings that have steep ramps. // Nothing about closing is proposed.
 ^ включать в комиссию, которая принимает здание, хотя бы одного человека на коляске
 ? [num] How much longer did the journey take him than it takes a pedestrian?
 + Two hours and forty minutes longer. // Three hours against twenty minutes.
-~ Many times longer. // True, but the figures give the difference.
+~ Two hours and twenty minutes. // The difference between the two trips is 160 minutes.
 - Forty minutes longer. // Forty minutes was the wait for a suitable bus.
 x Twenty minutes longer. // Twenty minutes is the pedestrian's whole journey.
 ^ Дорога, которая у пешехода занимает двадцать минут, отняла у него три часа

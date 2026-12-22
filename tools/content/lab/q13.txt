@@ -2,7 +2,7 @@
 = The film starts at seven o'clock. We are going to the cinema at six, because first we want to buy tickets.
 ? Why are they going an hour early?
 + They still have to buy tickets.
-~ They want to be there in good time.
+~ To collect tickets they already paid for.
 - The film starts at six o'clock sharp.
 x They want to eat first.
 ! «Потому что сначала хотим купить билеты». The film is at seven.
@@ -11,7 +11,7 @@ x They want to eat first.
 = On Saturday Ivan plays soccer, and on Sunday he rests at home. His wife says that on Sunday he is resting from Saturday.
 ? What is the wife's remark?
 + A joke: his day of sport tires him so much that he needs a day to recover.
-~ A comment on his weekend.
+~ She jokes that he needs Sunday to prepare for a day of sport.
 - A complaint that he never rests, not even on a Sunday.
 x Praise for his soccer.
 ! «Отдыхает от субботы» treats the day of leisure as hard work that calls for rest.
@@ -20,7 +20,7 @@ x Praise for his soccer.
 = My brother often flies to Moscow. But today he is not flying: he is going by train.
 ? How is the brother traveling today?
 + By train, unlike his usual trips.
-~ Not in his usual way.
+~ By train as usual.
 - By plane to Moscow, as he always does.
 x He is not traveling anywhere today.
 ! «Часто летает» is the habit; «сегодня… не летит: он едет на поезде» is today's exception.
@@ -28,8 +28,8 @@ x He is not traveling anywhere today.
 [detail] Дети плавают в бассейне, а бабушка пьёт чай в кафе и смотрит на них в окно.
 = The children are swimming in the pool, and Grandmother is drinking tea in the café and watching them through the window.
 ? What is Grandmother doing?
-+ Drinking tea and watching the children.
-~ Sitting in the café.
++ Watching the children through a café window over tea.
+~ Having tea at the pool's edge as she watches them.
 - Swimming in the pool with the children instead of having tea.
 x Resting at home while the children swim.
 ! Two verbs for her: «пьёт чай» and «смотрит на них». The children are the swimmers.
@@ -38,7 +38,7 @@ x Resting at home while the children swim.
 = "At what time do you have lunch?" "At one. And you?" "I do not have lunch. I drink coffee all day."
 ? What do we learn about the person who asked first?
 + He skips lunch and lives on coffee through the day.
-~ He has no lunch hour.
+~ He delays lunch until after his afternoon coffee.
 - He eats at one just like the other speaker.
 x He does not drink coffee.
 ! «Я не обедаю» answers the question, and the next sentence says what he has instead.
@@ -47,43 +47,43 @@ x He does not drink coffee.
 = We have two tickets to the theater for five o'clock. It is now half past four, and Masha is still at home.
 ? What is the speaker worried about?
 + They may be late with half an hour left and Masha still at home.
-~ They have very little time left before the performance.
+~ They have half an hour to get there and Masha has only just left.
 - They have failed to get tickets for the performance.
 x The performance started at half past four and they missed the opening.
 ! «Половина пятого» is 4:30, half an hour before five, and «ещё дома» is the problem.
 
 [num] Поезд в Москву идёт пять часов. Мы едем утром, в восемь.
 = The train to Moscow takes five hours. We are leaving in the morning, at eight.
-? When will they be in Moscow?
+? When should someone meet their train in Moscow?
 + At one in the afternoon.
-~ Some time in the afternoon.
+~ At noon.
 - At five.
 x At eight in the evening.
 ! Eight plus five hours is one o'clock in the afternoon. Five is the length of the trip.
 
 [detail] В выходные Олег летает на вертолёте, а его жена плавает в бассейне.
 = On weekends Oleg flies a helicopter, and his wife swims in the pool.
-? What does Oleg's wife do on weekends?
-+ She swims in the pool.
-~ Something sporty.
-- She flies a helicopter.
-x She stays at home with the children.
-! «Его жена плавает в бассейне»; the helicopter is Oleg's.
+? How do Oleg and his wife spend weekends?
++ He flies a helicopter and she swims.
+~ He flies and she takes a flight lesson.
+- She flies the helicopter and he swims.
+x Both stay home.
+! «Его жена плавает в бассейне» identifies his wife as the swimmer. Oleg flies the helicopter.
 
 [num] — Который час? — Два часа. — А игра во сколько? — В пять.
 = "What time is it?" "Two o'clock." "And what time is the game?" "At five."
 ? How long is it until the game?
 + Three hours.
-~ A few hours from now.
+~ Four hours.
 - Two hours.
 x Five hours.
 ! It is two o'clock and the game is «в пять»: five minus two is three. Two is the time now.
 
 [detail] Летом мы везде ездим на велосипеде, а зимой — на автобусе.
 = In summer we go everywhere by bicycle, and in winter by bus.
-? How do they get around in winter?
-+ By bus.
-~ Not by bicycle.
-- By bicycle.
-x On foot.
+? How does their transportation change with the seasons?
++ Summer by bike, winter by bus.
+~ They take the bus in both seasons.
+- They cycle in winter and take the bus in summer.
+x They walk in both seasons.
 ! «А зимой — на автобусе». The bicycle is for the summer.

@@ -2,7 +2,7 @@
 = Dynamo won three matches, lost two and drew one. A win brings three points, a draw one.
 ? How many points does the team have?
 + Ten.
-~ More than nine.
+~ Eleven.
 - Nine.
 x Six points.
 ! Three wins give nine points and the draw one more. Nine leaves out the draw.
@@ -11,16 +11,16 @@ x Six points.
 = The coach said: "In spite of the victory, I am not pleased. We cannot play like that in the final."
 ? What does the coach think?
 + The team must play better than it did in this win to take the final.
-~ The coach is unhappy with the way the team played.
+~ He wanted a better result despite being happy with the play.
 - The team lost the game because of its poor performance.
 x He is pleased with both the result and the play.
 ! «Несмотря на победу» confirms the win; the second sentence looks ahead to the final. The team did not lose.
 
 [detail] Оля занимается плаванием четыре раза в неделю, а её брат Дима — только раз в неделю, зато каждый день бегает.
 = Olya swims four times a week, and her brother Dima only once a week, but then he runs every day.
-? Who trains more often in all?
+? Who trains more often overall, and on what schedule?
 + Dima: he runs every day and swims once a week as well.
-~ Dima, because of his running.
+~ Dima, who swims every day and runs weekly.
 - Olya, because she goes swimming four times every single week.
 x They train equally often.
 ! «Только раз в неделю» is about swimming alone; «зато каждый день бегает» changes the total. Olya leads only in the pool.
@@ -29,16 +29,16 @@ x They train equally often.
 = The match began an hour late: the national team's bus was stuck in traffic.
 ? Why did the match start late?
 + The team bus was stuck in traffic.
-~ One of the teams arrived late.
+~ Traffic held up the officials' bus.
 - The stadium itself was not ready for the players in time.
 x The fans were late getting to the stadium.
-! The colon gives the cause. "One of the teams arrived late" is true but does not say why.
+! The words following the colon explain the delay. It was the team's bus that got stuck in traffic.
 
 [vocab] Он умеет кататься на коньках, но сегодня не может: лёд ещё слишком тонкий.
 = He knows how to skate, but today he can't: the ice is still too thin.
 ? What do «умеет» and «не может» tell us together?
 + He knows how to skate but cannot skate today.
-~ He will not be skating today.
+~ He can skate but the ice has already melted.
 - He has not yet learned to skate.
 x He does not feel like skating.
 ! «Уметь» is knowing how; «мочь» is being able to on this occasion. The thin ice, not his skill or his wishes, is what stops him.
@@ -47,7 +47,7 @@ x He does not feel like skating.
 = At twelve Igor took up boxing, at eighteen he became city champion, and at twenty-five a coach at his first school.
 ? What did Igor do thirteen years after taking up boxing?
 + He became a coach at the school where he had started.
-~ He began working as a coach.
+~ He began coaching at a new boxing school.
 - He won the city championship and then the regional title.
 x He gave up sport.
 ! Twelve plus thirteen is twenty-five. The championship came six years after he began.
@@ -56,25 +56,25 @@ x He gave up sport.
 = "We lost five–nothing." "Well then, at least now we know how not to play."
 ? How does the second speaker take the defeat?
 + With rueful humor.
-~ He tries to see something useful in it.
+~ With genuine relief.
 - He is angry with the team.
 x He thinks they played well and were only unlucky this time.
 ! «Ну что ж, зато…» accepts the bad news and turns it into a joke at their own expense. There is no anger, and no claim that they played well.
 
 [ref] Лена и Катя играли в финале. Она выиграла первую партию, но потом устала, и чемпионкой стала Катя.
 = Lena and Katya played in the final. She won the first game but then tired, and Katya became champion.
-? Who won the first game?
-+ Lena.
-~ A player in the final.
-- Katya, who went on to become champion.
-x Neither of them.
+? How did the opening game compare with the final result?
++ Lena won the opener, Katya took the title.
+~ Lena took the opener and went on to win the title.
+- Katya won the opener and the title.
+x Katya won first but Lena took the title.
 ! The sentence sets «она» against «Катя»: she won the first game, yet Katya became champion. So «она» is the other one, Lena.
 
 [main] Раньше Виктор Иванович был известным спортсменом. Теперь ему семьдесят, но он до сих пор раз в неделю играет в хоккей и говорит, что спорт — единственное лекарство, которое ему нужно.
 = Viktor Ivanovich used to be a well-known athlete. Now he is seventy, but he still plays hockey once a week and says that sport is the only medicine he needs.
 ? What is the main point?
 + At seventy a former athlete still plays and credits sport for his health.
-~ Viktor Ivanovich still plays hockey.
+~ He credits past training for his health but has stopped playing.
 - Viktor Ivanovich is still a professional athlete and still competes at seventy.
 x He gave up sport on his doctor's advice.
 ! «Раньше… теперь… до сих пор» carries the point: age has not stopped him, and he explains why. «Был» puts his career in the past.
@@ -83,7 +83,7 @@ x He gave up sport on his doctor's advice.
 = Only those who took first or second place will go to the competition. Our team took third.
 ? What follows?
 + Our team will not go to the competition.
-~ Our team did not finish in the first two.
+~ Our team advances only if the runner-up withdraws.
 - Third place qualifies our team as a reserve.
 x Our team has qualified.
 ! «Только те, кто…» shuts out third place. A reserve place is not mentioned anywhere.
@@ -92,7 +92,7 @@ x Our team has qualified.
 = The sports club "Sila" invites children from six to twelve. Classes in swimming, boxing and track and field three times a week. The first class is free.
 ? What is this text for?
 + To draw children into the club, with a free first class as an inducement.
-~ To announce the club's classes for children.
+~ To recruit children by offering a free first month.
 - To announce a competition for children, with prizes for all of the winners.
 x To say that all the classes are free.
 ! «Приглашает» is the purpose; the free first class is the hook. Only the first class is free.
@@ -101,7 +101,7 @@ x To say that all the classes are free.
 = Sergei always wanted to become a pilot but became a coach: at school he boxed and suffered an eye injury.
 ? Why did Sergei not become a pilot?
 + An eye injury from boxing closed that path to him.
-~ His health did not allow it.
+~ He injured his eye while learning to fly.
 - He came to like boxing more than flying.
 x He failed his exams.
 ! The colon gives the cause, and it is specific: the eye. «Всегда хотел» shows that his wish never changed.
@@ -110,7 +110,7 @@ x He failed his exams.
 = Twenty people took part in the race. Oleg came in eighth.
 ? How many runners finished behind Oleg?
 + Twelve.
-~ More than half of them.
+~ Thirteen.
 - Eight, the same as his place.
 x Seven, as he came eighth.
 ! Twenty less the eight who finished up to and including Oleg leaves twelve. Seven finished ahead of him.
@@ -119,7 +119,7 @@ x Seven, as he came eighth.
 = Our team lost 1:2, but after the match the fans applauded for a long time. It was the young team's first game against the champion, and until the last minute nobody knew who would win.
 ? Why did the fans applaud after a defeat?
 + The young team gave the champion a real fight.
-~ They liked how their team played.
+~ The young champions nearly beat a more experienced team.
 - They thought the referee had been unfair to their team.
 x Their team had won.
 ! A narrow defeat by the champion, undecided «до последней минуты», is worth applauding. Nothing is said about the referee.
@@ -128,7 +128,7 @@ x Their team had won.
 = The champion did not come to the start, and not because of an injury: the day before she had quarreled with her coach.
 ? Why did the champion not race?
 + Because of a quarrel with her coach.
-~ For a personal reason.
+~ Her coach withdrew her over a fitness concern.
 - Because of an injury she had in training.
 x Because the race itself was canceled.
 ! «Не из-за травмы» removes the expected reason; the colon gives the real one.
@@ -137,7 +137,7 @@ x Because the race itself was canceled.
 = The pool is open to everyone from six to eight in the morning and from seven to ten in the evening. During the day the national team trains there.
 ? When does the national team train?
 + Between eight a.m. and seven p.m.
-~ In the daytime.
+~ From seven in the morning until eight at night.
 - Early in the morning, before the public comes.
 x From seven to ten in the evening, with everyone else.
 ! «Днём» is the team's time: the public has the early morning and the evening, and the hours between belong to the team.
@@ -146,7 +146,7 @@ x From seven to ten in the evening, with everyone else.
 = "I run every morning." "Really? I have never once seen you." "I run to work. I am late."
 ? What is the joke?
 + His only running is rushing to work when he is late.
-~ He has no real experience as an athlete.
+~ He uses his daily training run to get to work on time.
 - He keeps his sports training a secret from everyone.
 x He avoids going to work altogether.
 ! «Бегаю» first sounds like exercise; the last line shows it is a dash for the office.
@@ -155,25 +155,25 @@ x He avoids going to work altogether.
 = The first half ended with the score at 0:2. In the second our team scored three goals, and the opponents none.
 ? What was the final score?
 + 3:2 to our team.
-~ A narrow win for our team.
+~ 3:2 to the other side.
 - 3:0 to our team in the end.
 x 0:2 to the opponents.
 ! Our nought plus three is three; the opponents' two plus none is two.
 
 [vocab] Матч закончился вничью: один — один.
 = The match ended in a draw: 1:1.
-? What does «вничью» mean?
-+ Neither side won.
-~ Both teams scored.
-- Our side won.
-x The match was abandoned.
+? How did the match end?
++ Each side scored once and they tied.
+~ They played to a draw without scoring.
+- Our team finished ahead.
+x Play was called off.
 ! «Вничью» is a draw, and the equal score after the colon shows it.
 
 [main] Многие начинают заниматься спортом первого января и бросают в феврале. Тренеры говорят: лучше двадцать минут каждый день, чем два часа раз в месяц.
 = Many people take up sport on the first of January and give it up in February. Coaches say: better twenty minutes every day than two hours once a month.
 ? What is the coaches' advice?
 + Regular short exercise beats rare long sessions.
-~ Exercise should be regular.
+~ Long sessions work better if done every week.
 - Train for two hours at a time, but only once a month.
 x Start on the first of January, as everyone does.
 ! «Лучше… чем…» compares the two and chooses the daily twenty minutes.

@@ -10,25 +10,25 @@
 * распродажа — sale; как обычно — as usual; цена — price; принимать — to accept; банковская карта — bank card; мода — fashion
 ? [detail] What is cheaper during the sale?
 + Shirts and ties only. // Pants and suits «стоят как обычно».
-~ Some of the clothes, for two days. // True, but the ad says which.
+~ Shirts and suits. // Ties join shirts in the sale. Suits stay at full price.
 - Everything in the store. // Pants and suits are not reduced.
 x Pants and suits. // Those cost the usual price.
 ^ все рубашки стоят десять долларов | Брюки и костюмы стоят как обычно
 ? [infer] A customer comes on Tuesday. What will a shirt cost him?
 + The usual price. // «Во вторник цены старые»: the sale is over.
-~ More than it cost on Sunday. // True, but the ad says exactly: the old price.
+~ Five dollars. // Five is the weekend price of a tie. Tuesday brings normal prices back.
 - Ten dollars. // That is the weekend price.
 x Nothing at all: the store is closed on Tuesdays. // It is closed on Monday, not Tuesday.
 ^ Во вторник цены старые
 ? [detail] On which days does the sale run?
 + Saturday and Sunday. // First line of the offer; by Tuesday the prices are the old ones.
-~ For two days of the week. // True, and the ad names them.
+~ Sunday and Monday. // Monday is the closing day. The sale starts on Saturday.
 - From Saturday right through to Tuesday. // On Monday the store is closed, and on Tuesday prices are back to normal.
 x On Monday. // The store is closed then.
 ^ В субботу и в воскресенье все рубашки стоят десять долларов
 ? [detail] How can a customer pay?
 + In dollars or by bank card. // «Мы принимаем доллары и банковские карты».
-~ In more than one way. // True, but the ad names the two.
+~ In rubles or by bank card. // Cards are accepted alongside dollars. The notice says nothing about rubles.
 - Only in cash. // Cards are accepted too.
 x Only by card. // Dollars are accepted too.
 ^ Мы принимаем доллары и банковские карты

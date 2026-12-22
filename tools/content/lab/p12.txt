@@ -12,25 +12,25 @@
 * находиться — to be located; гостиница — hotel; пробка — traffic jam; пешком — on foot; прямо — straight; направо — to the right; напротив — across from; вход — entrance; встретиться — to meet; билет — ticket
 ? [infer] What is the trade-off between the two ways of getting there?
 + The bus gets you there slowly. The faster metro leaves you a walk. // Both are described in the third paragraph.
-~ Both routes offer an advantage at the cost of some inconvenience. // True, but the note says which.
+~ The metro is quicker, but both routes end with a walk. // Only the metro option requires the extra walk.
 - The bus is faster and cheaper. It also stops at the museum. // The bus is slow because of traffic jams.
 x The metro takes you all the way to the door of the museum. // There is a ten-minute walk from the station.
 ^ Автобус идёт от гостиницы до музея, но едет долго | На метро быстрее, но от станции нужно идти пешком десять минут
 ? [cause] Why is Oleg not traveling with Tom?
 + He is at work until two. // «Я работаю до двух».
-~ He is busy at work today. // True, but the note says until when.
+~ His shift starts at two. // Two is when he finishes work.
 - He does not want to see the museum. // He bought the tickets and will meet Tom there.
 x He has no ticket. // He has already bought the tickets.
 ^ Я не могу поехать с тобой: я работаю до двух
 ? [detail] How will Tom recognize the museum?
 + Look for a big white building across from the park. // Last sentence of the third paragraph.
-~ Look for the building's distinctive appearance and location. // True, but the note describes both.
+~ A white building just inside the park. // The park is across from the museum.
 - Look for a small building in the middle of the park. // It is big and stands across from the park.
 x Look for the building right next door to the hotel. // It is a bus or metro ride away.
 ^ Музей — большое белое здание напротив парка
 ? [detail] What is the plan for meeting?
 + At the entrance at three; he has the tickets. // «У входа в три часа. Билеты я уже купил».
-~ At the museum in the afternoon with the tickets. // True, but the place and time are exact.
+~ Meet at the entrance at two, tickets in hand. // Oleg gets off work at two. The meeting is an hour later.
 - At the hotel at two to pick up the tickets. // Two is when Oleg finishes work.
 x At the metro station at three with the tickets. // The meeting place is the museum entrance.
 ^ Давай встретимся у входа в три часа

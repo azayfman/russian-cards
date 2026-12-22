@@ -10,31 +10,31 @@
 * решить — to decide; сначала — first, at first; остальной — the rest of, remaining; мамин — Mom's; увидеть — to catch sight of
 ? [detail] Why did the two pairs of gloves fail?
 + The first pair was too expensive and the second was the wrong size. // The first pair cost 4,000 rubles against a budget of 3,000. The cheaper pair was unavailable in Mom's size.
-~ The first pair was too expensive and the second was the wrong color. // The first pair was over budget. The problem with the second was its size. Color matters later with the scarf.
+~ The first pair cost too much and the cheaper one was the wrong color. // Price ruled out the first pair. The cheaper pair was unavailable in Mom's size.
 - The first pair was the wrong size and the second was too expensive. // These are the two obstacles in reverse order. The cheaper pair was offered after the price problem.
 x The first pair was the wrong color and the second was the wrong size. // The second pair did not fit. Nothing says the color of the first was wrong.
 ^ стоили четыре тысячи | не было маминого размера
 ? [infer] What became of the brother's objection to the scarf?
 + It was answered: hers is old and the wrong color. // The narrator agrees she has one («Есть…») and then gives two reasons why a new one still makes sense.
-~ It was half accepted: yes, Mom has a scarf. // True, but the narrator goes on to say why a new one still makes sense.
+~ The old scarf is worn out and too short. // The second objection is to its color.
 - He did not want to spend the money, so they bought none. // His point was that she has one already. Money is not his argument.
 x He wanted to buy a cake instead. // The cake was bought with what was left, after the scarf.
 ^ серый и старый
 ? [num] How much money was left for the cake?
 + 1,200 rubles. // They had 3,000 and the scarf cost 1,800.
-~ Less than the scarf had cost. // True, 1,200 is less than 1,800, but the text lets you work out the exact sum.
+~ 1,800 rubles. // That is the price paid. Subtract it from the 3,000 available.
 - 2,000 rubles. // That would mean a scarf for 1,000. «Тысячу восемьсот» is 1,800.
 x Nothing: the scarf took all they had. // They bought a cake «на остальные деньги», so money was left.
 ^ У нас было три тысячи | тысячу восемьсот
 ? [seq] When do they mean to buy the gloves?
 + In winter, when the sales are on. // The last sentence gives both the season and the occasion.
-~ Later, not for this birthday. // True, but the text is more exact than "later".
+~ In winter, before prices come down. // They intend to wait for the sales.
 - On Saturday, for the birthday. // Saturday is the birthday; the gloves are put off.
 x Never: they have given the idea up. // «Мы купим» is a plain promise.
 ^ Перчатки мы купим маме зимой
 ? [main] Which sentence sums the story up best?
 + A failed plan led them to a gift that suited their mother better. // It covers the plan, the obstacle, the new choice and the ending.
-~ A brother and sister bought their mother a scarf and a cake for her birthday. // All true, but it leaves out the change of plan, which is what the story is about.
+~ They chose a scarf to match the one their mother already owned. // The old scarf's color was precisely what they wanted to change.
 - They chose a scarf because gloves cost too much before the winter sales. // Price stopped one pair and size the other; and the scarf was chosen for its color, not only as a cheaper item.
 x They could not agree on a present and bought only a cake. // They agreed on the scarf and bought both.
 ^ Мы купили шарф, а на остальные деньги — торт | Перчатки мы купим маме зимой, когда будет распродажа
@@ -51,25 +51,25 @@ x They could not agree on a present and bought only a cake. // They agreed on th
 * уважаемый — respected, dear (in a formal greeting); процент — percent; получить — to receive; принимать — to accept; наличные — cash; внимание — attention; обычный — usual, ordinary
 ? [detail] Where is the biggest discount?
 + On men's jackets. // Thirty percent, the highest figure in the notice.
-~ In the men's department. // The right floor, but suits in that department get only ten percent.
+~ On men's suits. // The same department offers a smaller reduction on suits.
 - On fur coats and sheepskin coats. // Those get twenty percent.
 x In the children's department. // «В детском отделе скидки нет.»
 ^ скидка на куртки — тридцать процентов
 ? [infer] A customer comes on Saturday with nothing but a bank card. What happens?
 + She faces regular prices and cannot pay by card. // Two separate rules hit her: the sale ended on Friday, and cards are not accepted.
-~ She does not get the sale prices that day. // True, but it is the smaller of her two problems.
+~ She loses the discount but can still use her card. // Ordinary prices apply and the store does not accept cards.
 - She can still get the discount if she pays in cash. // Cash solves the payment, not the date: on Saturday prices are normal.
 x She pays less than she would have on Friday. // The opposite: Friday was the last day of lower prices.
 ^ в субботу и воскресенье цены будут обычные | Банковские карты мы не принимаем
 ? [purpose] Why does the notice mention Saturday and Sunday?
 + To warn that the sale ends before the weekend. // «Внимание» introduces a limit on the offer.
-~ To say what prices will be on Saturday and Sunday. // True, but it misses that this is a warning attached to the sale.
+~ To mark the last two days of the sale. // The offer ends on Friday.
 - To say that the store is closed on the weekend for inventory. // Prices «будут обычные»: the store is open.
 x To announce an extra weekend discount. // The weekend has no discount at all.
 ^ Внимание: в субботу и воскресенье цены будут обычные
 ? [detail] What does a customer in the children's department get?
 + Free children's gloves, but no discount. // Both halves are in the same sentence.
-~ A gift of some kind. // True, and incomplete: the notice says what the gift is and what is not offered.
+~ Free gloves and the sale discount. // Children's gloves are a gift, but the prices stay unchanged.
 - Children's gloves at a reduced price, two pairs for the price of one. // The gloves are free; nothing there is reduced.
 x Twenty percent off. // That is the women's department.
 ^ В детском отделе скидки нет
@@ -90,31 +90,31 @@ x Twenty percent off. // That is the women's department.
 * вещь — item, thing; вернуть — to return; в течение — within; чек — receipt; вид — condition, appearance; ярлык — label; след — trace, sign; бельё — underwear; носки — socks (без следов носки: with no signs of wear); наличные — cash; скидка — discount; обменять — to exchange; размер — size; оплата — payment; достаточно — enough
 ? [infer] A jacket bought at 70% off is too small. Which remedy does the store offer?
 + An exchange for another size. // The rule is «только обменять на другой размер». A cash refund is excluded.
-~ A chance to ask about other sizes. // It is possible to ask, but the store promises a specific remedy.
+~ A swap for a different style. // The offered exchange concerns size.
 - A refund within fourteen days. // The general return rule excludes items discounted by more than half.
 x No remedy for any discounted item. // An exchange is permitted.
 ^ Вещи, купленные со скидкой больше пятидесяти процентов, не возвращаются | Их можно только обменять на другой размер
 ? [infer] A customer has lost her receipt but paid by card. Can she return a dress bought five days ago?
 + Yes: the bank's payment message replaces the receipt. // «Этого достаточно».
-~ Yes, if she can prove the purchase. // True, and the rules say what counts as proof.
+~ Yes, if she gets a replacement receipt from the store. // The payment message from her bank is already sufficient.
 - No: without a receipt nothing is accepted in any circumstances. // The last paragraph makes an exception.
 x No: five days is too late. // The limit is fourteen days.
 ^ Покажите сообщение от банка об оплате — этого достаточно
 ? [detail] Which things can never be returned?
 + Underwear and socks. // «Бельё и носки вернуть нельзя».
-~ Certain personal items. // True, and they are named.
+~ Underwear and shoes. // Socks are excluded. Unworn shoes can qualify for a return.
 - All footwear. // Only footwear already worn outdoors is refused.
 x Jackets and coats. // Only items bought at more than half off are excluded, and they can be exchanged.
 ^ Бельё и носки вернуть нельзя
 ? [detail] How quickly is the money returned?
 + Cash at once; card within three days. // Fourth paragraph.
-~ It depends on how the customer paid. // True, and both cases are stated.
+~ Cash today, card the next day at latest. // A card refund may take three days.
 - Within fourteen days in every case, whatever the way of payment. // Fourteen days is the time allowed for the return itself.
 x Money is never returned. // It is, unless the discount was above fifty percent.
 ^ Если вы платили картой, деньги вернутся на карту в течение трёх дней | Если наличными — получите их сразу
 ? [infer] Why would shoes be refused although they were bought only yesterday?
 + Because they have been worn outdoors. // The time limit is not the only condition.
-~ Because they are no longer as they were when bought. // True, and the rules give the particular case.
+~ They were tried on indoors. // Outdoor wear is what disqualifies the shoes.
 - Because footwear has a shorter time limit. // The limit is the same; the condition is what matters.
 x Because the receipt is missing. // A bank message would do.
 ^ Обувь, которую уже носили на улице, мы не принимаем

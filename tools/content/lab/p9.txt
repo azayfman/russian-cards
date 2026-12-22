@@ -14,25 +14,25 @@
 * группа — group; француз — Frenchman; нормально — normal; сначала — at first; почти — almost; наш — our; по-русски — in Russian; по-английски — in English
 ? [infer] Why does Sam call it good that his host family speaks no English?
 + He has to use Russian at home too. // «И это хорошо: дома я тоже слушаю и говорю по-русски».
-~ It helps his Russian. // True, but the text says how.
+~ He can practice English with them after class. // The family's lack of English makes Russian necessary.
 - He does not like speaking English at all. // Nothing suggests that.
 x The family is teaching him English at home in the evenings. // They speak no English.
 ^ Они не говорят по-английски, и это хорошо
 ? [detail] How has Sam's understanding changed?
 + From little to almost everything. // «Сначала… мало, а сейчас… почти всё».
-~ It has improved since he came to Moscow. // True, but the text gives both ends.
+~ From very little to about half. // He now understands almost everything.
 - He still understands little. // That was at first.
 x He understood everything from the very first day. // He began by understanding little.
 ^ Сначала я понимал мало, а сейчас уже понимаю почти всё
 ? [infer] What does the teacher think of the students' slow answers?
 + He considers them normal at this stage. // «Он говорит, что это нормально».
-~ He is willing to accept the slow replies. // True, and his word for it is «нормально».
+~ He expects faster replies even from beginners. // He sees slow answers as natural at their level.
 - He is angry that the students take so long. // He calls them normal.
 x He avoids asking the students questions. // He asks very fast.
 ^ Он говорит, что это нормально
 ? [detail] Who is in Sam's group?
 + Americans, English people and a single Frenchman. // Third sentence.
-~ Students from several countries. // True, but they are named.
+~ Americans with one Englishman and several French students. // The single student mentioned is French.
 - Only Americans, all of them from the same university. // There are English people and a Frenchman too.
 x Russians. // The Russians are his host family and his teacher.
 ^ В нашей группе американцы, англичане и один француз

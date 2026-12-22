@@ -44,8 +44,31 @@ for (const p of passages) {
     ok([...ROLES].every(r => q.c[r] && q.c[r].t && q.c[r].why), `${q.where}: needs + ~ - x, each with a // reason`);
     ok(q.e.length && q.e.every(e => text.includes(key(e))), `${q.where}: every ^ quote must be in the passage`);
     ok(!/[а-яё]'/i.test(q.q + Object.values(q.c).map(c => c.t + c.why).join(' ')), `${q.where}: stress apostrophe outside the passage text`);
-    const ts = Object.values(q.c).map(c => c.t.toLowerCase());
+    const ts = Object.values(q.c).map(c => c.t.toLowerCase().replace(/[.!?]$/, ''));
+    ok(!/^true\b.*\bbut\b/i.test(q.c['~']?.why), q.where + ': the near miss needs a specific error, not a true summary');
     ok(new Set(ts).size === 4, `${q.where}: two choices have the same text`);
+  }
+}
+
+// A level can span several source files. Check the exact prompts, answer roles and
+// feedback in the same order that build_lab.py packs them for offline use.
+const byFile = new Map();
+for (const p of passages) {
+  const file = p.f.match(/^[ple]x?\d+p?/)[0] + '.json';
+  if (!byFile.has(file)) byFile.set(file, []);
+  byFile.get(file).push(p);
+}
+for (const [file, source] of byFile) {
+  const { items } = JSON.parse(readFileSync(join(root, 'data', 'lab', file), 'utf8'));
+  ok(items.length === source.length, file + ': passage count differs from source');
+  for (const [i, p] of source.entries()) {
+    const questions = items[i]?.q || [];
+    ok(questions.length === p.qs.length, p.where + ': question count differs from offline bank');
+    for (const [j, q] of p.qs.entries()) {
+      const choices = [...ROLES].map(r => [q.c[r]?.t, q.c[r]?.why]);
+      ok(questions[j]?.[1] === q.q && JSON.stringify(questions[j]?.[2]) === JSON.stringify(choices),
+        q.where + ': prompt, choices or review differ from offline bank');
+    }
   }
 }
 

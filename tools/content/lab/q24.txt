@@ -2,7 +2,7 @@
 = The key is not under the doormat, as before, but behind the plant that stands to the left of the door.
 ? Where is the key now?
 + Behind the plant to the left of the door.
-~ Somewhere near the door.
+~ Behind the plant on the right.
 - Under the doormat.
 x Inside the apartment.
 ! «Не… а…» replaces the old place with the new one. The doormat is where it used to be.
@@ -11,7 +11,7 @@ x Inside the apartment.
 = First the appetizers are put on the table, then the hot dish, and the pie and tea when the guests can no longer eat.
 ? When is the pie served?
 + Last, when everyone is full.
-~ At the end of the meal.
+~ After the appetizers and before the main dish.
 - Together with the hot dish, in the middle of the meal.
 x Before the appetizers.
 ! Three stages in order; the pie belongs to the third, and the joke is that by then no one has room.
@@ -20,7 +20,7 @@ x Before the appetizers.
 = "Are you leaving already? It's only ten o'clock!" "Thank you, everything was wonderful, but we have to get up early tomorrow."
 ? What is happening?
 + The guests leave early with a polite excuse.
-~ The guests have to get up early tomorrow morning.
+~ They offer a polite excuse for arriving late.
 - The guests did not enjoy the evening and are saying so openly.
 x The hosts want the guests to go.
 ! The host protests («уже?», «ещё только»); the guests praise the evening and explain. Nothing suggests they were unhappy.
@@ -29,7 +29,7 @@ x The hosts want the guests to go.
 = We invited twelve people. Everyone came except two, but Oleg came with his brother, whom we had not invited.
 ? How many guests came?
 + Eleven.
-~ Fewer than were invited.
+~ Twelve.
 - Ten.
 x Thirteen.
 ! Twelve minus two is ten, plus the uninvited brother makes eleven. Ten leaves the brother out.
@@ -38,7 +38,7 @@ x Thirteen.
 = We were an hour late for the visit: first we spent a long time looking for a present, and then we went into the wrong building.
 ? Why were they late?
 + They spent too long choosing a gift and then went into the wrong building.
-~ They ran into trouble on the way to the celebration.
+~ They found the right building but lost time choosing the wrong gift.
 - They forgot the address of the building they were going to.
 x They deliberately left home an hour later than planned.
 ! Both causes follow the colon, joined by «сначала… а потом». Entering the wrong building is not the same as forgetting the address.
@@ -47,25 +47,25 @@ x They deliberately left home an hour later than planned.
 = The hostess said: "Eat, eat, or I'll be offended!" and gave me a third piece of pie.
 ? What is the hostess's manner?
 + She presses her guest warmly to eat more.
-~ She wants her guest to eat more.
+~ She warmly asks him to save room for the next course.
 - She is offended that he is not eating.
 x She is annoyed that he eats so much.
 ! «А то я обижусь» is a friendly threat, and the third piece shows he is already eating plenty. She is not really offended.
 
 [ref] Нина познакомила Олю со своим братом. Через год она вышла за него замуж.
 = Nina introduced Olya to her brother. A year later she married him.
-? Who did Olya marry a year after the introduction?
-+ Nina’s brother.
-~ Someone she met through Nina.
-- Nina’s husband.
-x Her own brother.
+? Which account fits the introduction and wedding?
++ Olya married Nina's brother a year later.
+~ Olya married Nina's brother two years later.
+- Olya married Nina's husband a year later.
+x Nina married Olya's brother a year later.
 ! «Со своим братом» refers to Nina’s own brother. She introduces him to Olya, who later marries him.
 
 [vocab] Расскажи всё по порядку: кто пришёл первым, кто потом?
 = Tell me everything in order: who came first, who after that?
 ? What does «по порядку» ask for?
 + The events one after another, in the order they happened.
-~ A detailed account.
+~ The events ranked by importance.
 - A neat and tidy account, written out carefully without mistakes.
 x A short account.
 ! The questions after the colon explain it: first, then next. «Порядок» can also mean tidiness, but not in this phrase.
@@ -74,7 +74,7 @@ x A short account.
 = In Russia people do not go visiting empty-handed. Flowers for the hostess, candy for the children or a cake for tea: a small present is always needed.
 ? What is the main point?
 + A guest in Russia is expected to bring a small gift.
-~ Russians bring flowers, candy or cake when they visit.
+~ A host is expected to give each guest a small present.
 - Guests must bring expensive presents.
 x Russians do not really like to have visitors at home.
 ! The first sentence states the rule; the second gives examples. «Небольшой» rules out expensive.
@@ -83,7 +83,7 @@ x Russians do not really like to have visitors at home.
 = Three photographs used to hang above the sofa, and now there are two. Between them is a pale patch on the wall.
 ? What has happened?
 + The middle photograph has been taken down.
-~ One photograph is missing.
+~ One of the outside photographs was removed.
 - A new photograph has been hung between the other two.
 x A third photograph has been added to the wall.
 ! Three became two, and the pale patch «между ними» shows which one went: the one in the middle.
@@ -92,7 +92,7 @@ x A third photograph has been added to the wall.
 = Dear neighbors! On Saturday we are having a housewarming and have invited guests. There will be music until eleven. If it gets too loud, come over: there is room at the table for everyone!
 ? What is this note for?
 + To warn the neighbors about a noisy party and soften it with an invitation.
-~ To tell the neighbors about Saturday's party.
+~ To invite the neighbors to help keep the noise down during the party.
 - To invite the neighbors to come to the party as its main and most welcome guests.
 x To complain about noisy neighbors.
 ! The guests are already invited; the neighbors are told about the music and the hour it stops. The invitation comes only «если будет слишком громко».
@@ -101,7 +101,7 @@ x To complain about noisy neighbors.
 = The guests were met by the grandmother. She said that the parents would be back soon: they had gone out to the store for bread.
 ? Where are the parents?
 + They have stepped out to buy bread and will be back soon.
-~ They are not at home.
+~ One went for bread while the other stayed home.
 - They went to the store with the guests.
 x They are away, and the grandmother went for bread.
 ! «Они» after the colon is the parents, and «скоро придут» says the absence is short. The grandmother stayed to meet the guests.
@@ -110,7 +110,7 @@ x They are away, and the grandmother went for bread.
 = The hostess offered the guest tea for the third time. The guest looked at his watch for the third time.
 ? What is going on?
 + The guest wants to leave, and the hostess keeps trying to make him stay.
-~ The guest is in a hurry.
+~ The hostess is ready to leave and the guest offers more tea.
 - The guest is very thirsty.
 x The hostess wants the guest to go, and the guest keeps finding reasons to stay.
 ! Each offer of tea is answered by a look at the watch: one pulls towards staying, the other towards the door.
@@ -119,7 +119,7 @@ x The hostess wants the guest to go, and the guest keeps finding reasons to stay
 = We bought a cake of twelve pieces. There were eight guests, and each ate one. In the morning there was not a piece in the refrigerator.
 ? How many pieces were left when the guests had each had theirs?
 + Four.
-~ A few.
+~ Three.
 - None at all.
 x Eight.
 ! Twelve less the eight that the guests ate leaves four. By morning those four had gone as well, which is the joke: someone in the house finished them.
@@ -128,7 +128,7 @@ x Eight.
 = All the stores were already closed, so we came visiting without flowers.
 ? Why did they bring no flowers?
 + The stores had already closed.
-~ They could not buy any.
+~ The flower shops had not opened yet.
 - They had forgotten all about them.
 x The hosts do not like flowers.
 ! «Так что» makes the closed stores the reason. Nothing suggests they forgot.
@@ -137,7 +137,7 @@ x The hosts do not like flowers.
 = Come at seven. Building fifteen, third entrance, fifth floor. The elevator is not working, but the view from the window is splendid.
 ? What should the guests be prepared for?
 + Climbing to the fifth floor on foot.
-~ An elevator that is out of order today.
+~ Walking up to the fourth floor.
 - A long wait for the elevator on the first floor.
 x A first-floor apartment.
 ! «Пятый этаж» and «лифт не работает» together mean stairs; the view is offered as consolation.
@@ -146,7 +146,7 @@ x A first-floor apartment.
 = "Thank you, everything was delicious! Especially the bread." "I bought the bread in a store."
 ? Why is the exchange awkward?
 + The guest singled out for praise the one thing the hostess had not made.
-~ The compliment missed its mark.
+~ He praised the bread as the only thing she had made.
 - The hostess baked the bread herself.
 x The guest disliked the bread.
 ! «Особенно хлеб» was meant kindly; her reply shows that everything she actually cooked came second.
@@ -155,7 +155,7 @@ x The guest disliked the bread.
 = The guests arrived at six, sat down at the table at seven, and at nine began to sing. The neighbors knocked on the wall at eleven.
 ? How long had the singing gone on when the neighbors knocked?
 + Two hours.
-~ Quite a while.
+~ Three hours.
 - Five hours.
 x Four hours.
 ! From nine to eleven is two hours. Five hours counts from the guests' arrival.
@@ -164,7 +164,7 @@ x Four hours.
 = "Come in, take your coats off, make yourselves at home," said the hostess.
 ? What does «чувствуйте себя как дома» mean?
 + Be at ease here, as you would be in your own home.
-~ You are welcome.
+~ Treat the place as your own for the rest of your stay without asking.
 - Go back to your own home, where you will feel better.
 x Tell me how you feel.
 ! It is the set phrase of a host welcoming guests; the invitations before it point the same way.
@@ -173,7 +173,7 @@ x Tell me how you feel.
 = People here drop in "for a minute" and stay until midnight. The hosts say: "Oh come, it is still early," and are all the while longing for bed. Everyone understands everything, and nobody leaves.
 ? What is the point of this description?
 + Politeness makes guests and hosts say the opposite of what they mean, and both sides know it.
-~ Visits last longer than planned.
+~ Both sides speak politely, but the hosts take the guests' wish to leave literally.
 - Hosts sincerely want their guests to stay until midnight, and the guests sincerely want to leave.
 x Guests always leave after one minute.
 ! «На минутку» against midnight, «ещё рано» against «хотят спать», and then «все всё понимают».

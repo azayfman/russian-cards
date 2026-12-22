@@ -10,31 +10,31 @@
 * разбудить — to wake; соседский — the neighbor's; лаять — to bark; двор — yard; крыльцо — porch; подниматься — to rise; дойти — to reach; собирать вещи — to pack; холм — hill; сад — garden; отремонтировать — to repair; с тех пор — since then; кормить — to feed
 ? [cause] Why were the villagers unprepared, although they had been warned?
 + They thought their street was too high. // «Наша улица высоко, до нас не дойдёт. Поэтому вещи никто не собирал».
-~ They did not take the warnings seriously. // True, but the text gives their reason.
+~ They expected the water to stop at the next village. // Their confidence rested on the elevation of their own street.
 - Nobody had told them the river was rising. // The radio had spoken of it for two days.
 x The flood came in the middle of the day, while most of them were away at work. // It came at night.
 ^ наша улица высоко, до нас не дойдёт
 ? [infer] What does the last sentence tell us?
 + The street is grateful to the dog. // The dog raised the alarm; now everyone feeds it.
-~ The neighbors look after the dog now. // True, but the story shows why.
+~ The neighbors resent the dog's noise. // Their reaction to the warning is gratitude.
 - The dog's owner moved away from the village for good soon after the flood. // Nothing says the neighbor left.
 x The dog was lost in the flood. // It is fed «с тех пор».
 ^ А собаку соседа с тех пор кормит вся улица
 ? [seq] What did the family do in the first ten minutes?
 + Brought the children and cat to school with their documents. // One sentence gives it all: documents, children, the cat, and the school on the hill.
-~ Left the house and headed for higher ground together. // True, but the text says what they took and where they went.
+~ They took their documents to school and left the cat behind. // The family brought the cat along with the children.
 - Loaded their belongings into the car before leaving. // «Вещи никто не собирал», and no car is mentioned.
 x Stayed on the porch to wait for someone to help them. // They left at once.
 ^ мы взяли документы, детей и кота и поднялись на холм к школе
 ? [detail] What did they find in the morning?
 + The garden almost gone. // «От нашего сада осталось только несколько деревьев».
-~ Serious damage. // True, but the text says to what.
+~ The garden was completely washed away. // The description leaves a little of the garden intact.
 - Their house washed away. // The house was later repaired, so it stood.
 x Everything exactly as it had been the evening before. // The garden was destroyed.
 ^ от нашего сада осталось только несколько деревьев
 ? [num] How many people had reached the school before this family?
 + About a hundred. // «Человек сто»: the number after the noun means «about».
-~ Many of the neighbors. // True, but a figure is given.
+~ Just over a hundred. // «Человек сто» gives no direction for rounding.
 - Exactly one hundred. // The word order «человек сто» makes it approximate.
 x No one: they were the first. // «Там уже было…»
 ^ Там уже было человек сто
@@ -51,31 +51,31 @@ x No one: they were the first. // «Там уже было…»
 * при этом — for all that; останавливаться — to stop; падать — to fall; и то — and even then; младший — junior; выключать — to switch off; мотор — engine; завестись — to start (of an engine); наоборот — on the contrary; комар — mosquito; превращаться — to turn into; грязь — mud; привыкать — to get used to; студёный — icy cold
 ? [infer] It is minus fifty outside. What happens at the school?
 + Lessons go on for everyone. // The school closes only below minus fifty-two, and then only for the juniors.
-~ The school is open. // True, but the text lets us say for whom.
+~ Only older students have classes. // The cutoff for younger students is below minus fifty-two.
 - The school is closed for all classes. // Minus fifty is not below minus fifty-two.
 x Only the junior classes stay at home. // That happens only below minus fifty-two.
 ^ Школу закрывают, только когда температура падает ниже минус пятидесяти двух
 ? [cause] Why are engines left running all winter?
 + A stopped engine won't start again. // «До весны он уже не заведётся».
-~ Because of the extreme cold in winter. // True, but the text says what the cold would do.
+~ Restarting takes a full hour. // The concern is being unable to restart at all.
 - To keep the garages warm. // Garages are not mentioned.
 x Because gasoline is so cheap there that nobody bothers to save it. // The price of gasoline is not mentioned.
 ^ если мотор остановится, до весны он уже не заведётся
 ? [infer] Which season do the villagers prefer, and why?
 + They like winter's quiet beauty and freedom from mosquitoes. // Summer is what they «любят меньше всего».
-~ They would choose the winter months over the summer. // True, but the question also asks why.
+~ Winter for its peace and beauty despite the mosquitoes. // The absence of mosquitoes is part of winter's attraction.
 - They prefer summer because the weather is finally warm. // Summer is the season they like least.
 x They dislike both seasons and want to leave the village. // Nothing suggests they want to leave.
 ^ это время жители любят меньше всего | Зимой у нас чисто, тихо и красиво
 ? [tone] What is the tone of the teacher's last two sentences?
 + Dry humor about frost and mosquitoes. // The two sentences mirror each other: a year was enough for the frost, thirty were not enough for the mosquitoes.
-~ He finds the mosquitoes worse than the cold. // True, but he says it as a joke.
+~ A serious warning to prepare for mosquito season. // The teacher jokes about choosing between two seasonal hardships.
 - Bitter complaint about life in the village. // He has just called winter clean, quiet and beautiful.
 x Pride in having beaten the mosquitoes. // «Не привык».
 ^ К комарам я не привык за тридцать
 ? [num] How far apart are the hottest and coldest temperatures mentioned?
 + Ninety degrees. // From minus sixty to plus thirty.
-~ Much more than fifty degrees. // True, but the figures allow an exact answer.
+~ Eighty degrees. // The range must include the full distance on each side of zero.
 - Seventy-five degrees. // That uses the usual minus forty-five, not the lowest figure.
 x Thirty degrees. // That is the summer temperature alone.
 ^ было и минус шестьдесят | бывает плюс тридцать

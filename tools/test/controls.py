@@ -349,9 +349,14 @@ def text_tools(browser,url):
         tap(pg,'closeSheet')
         tap(pg,'labGo','[data-m=quick]:not([data-hear])')
         tap(pg,'labStress')
-        tap(pg,'labStrike','[data-i="1"]')
-        tap(pg,'labPick','[data-i="0"]')
+        # Roles are shuffled on screen. Check a near miss through the real controls.
+        slot=inspect(pg,'return lab.labTest.ls().cur.order.indexOf(1)')
+        tap(pg,'labStrike',f'[data-i="{(slot+1)%4}"]')
+        tap(pg,'labPick',f'[data-i="{slot}"]')
+        assert not pg.locator('#lch .rl').count()
         tap(pg,'labQCheck')
+        assert 'Near miss' in pg.locator('#lch .you .r1').text_content()
+        assert inspect(pg,'return lab.labTest.ls().score')==0
         tap(pg,'labEn')
         assert pg.locator('#len').is_visible()
         tap(pg,'labCont')
@@ -389,11 +394,13 @@ def read_passages(browser,url):
             tap(pg,'labJump')
             tap(pg,'labTop')
             assert control(pg,'labSubmit').is_disabled()
-            count=inspect(pg,state+'return s.pick.length')
-            for q in range(count):
-                tap(pg,'labPick',f'[data-q="{q}"][data-i="0"]')
+            slots=inspect(pg,state+'return s.ord.map((order,i)=>order.indexOf(i===0?1:0))')
+            for q,slot in enumerate(slots):
+                tap(pg,'labPick',f'[data-q="{q}"][data-i="{slot}"]')
             tap(pg,'labSubmit')
             tap(pg,decision)
+            assert '1 near miss' in pg.locator('#lbody .pscore').text_content()
+            assert pg.locator('#pq0 .you .why').text_content()==inspect(pg,state+'return s.P.q[0][2][1][1]')
             assert inspect(pg,state+'return s.en')==(decision=='labEnYes')
             tap(pg,'labEnTog')
             tap(pg,'labEv')

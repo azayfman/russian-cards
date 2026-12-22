@@ -10,25 +10,25 @@
 * бассейн — swimming pool; открываться — to open; никого — no one; спать — to sleep; любимый — favorite; велосипед — bicycle; сначала — first; ждать — to wait; наконец — finally; отдохнуть — to rest
 ? [tone] What is the tone of the last sentence?
 + Joking: work will be his rest. // «В понедельник на работе я наконец отдохну».
-~ Tired, after a full day off. // True, but he says it as a joke.
+~ A joke about needing a day off after work. // He treats Monday's work itself as the break.
 - Serious: he prefers his work to the time he spends with the family. // The whole account is affectionate.
 x Angry at having to work on Monday. // He looks forward to Monday, jokingly.
 ^ в понедельник на работе я наконец отдохну
 ? [cause] Why does he go to the pool at eight?
 + It has just opened and is empty. // «В это время там никого нет».
-~ He likes to swim early, before the family is up. // True, but the text says what is good about that hour: it is empty.
+~ He can finish before the pool opens to everyone else. // It is open to everyone but still empty.
 - He has to be at work by ten. // He does not work on Sunday.
 x His children swim there at that time. // They are still asleep at ten.
 ^ он открывается в восемь, и в это время там никого нет
 ? [infer] How does the family settle three different wishes in the park?
 + Everyone gets a turn. // The sentence beginning «Поэтому»: soccer, then the movies, while the wife rests in a café.
-~ They do several things one after another. // True, but the text shows that each wish is met.
+~ They alternate weekends. // They fit the activities into the same outing.
 - They do only what the son wants. // The movies and the café follow.
 x They go home. // They do all three things.
 ^ сначала мы играем в футбол, потом идём в кино, а жена отдыхает в кафе и ждёт нас
 ? [detail] Which hour of the day does he like best?
 + The hour at home with coffee and a book. // «Это мой самый любимый час».
-~ An hour in the morning. // True, but he says which: the quiet hour at home.
+~ The quiet hour reading in the café. // The favorite hour is at home. The café belongs to the park outing.
 - The swim at eight, when the pool is empty. // He enjoys it, but calls another hour his favorite.
 x The trip to the movies with his daughter. // The movies are his daughter's wish.
 ^ Я пью кофе и читаю, и это мой самый любимый час

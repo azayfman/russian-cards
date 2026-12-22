@@ -1,26 +1,26 @@
 [seq] Сначала мы поедем на поезде в Москву и будем там три дня. Оттуда мы полетим в Со'чи, а из Со'чи поплывём на теплоходе в Крым.
 = First we will go by train to Moscow and spend three days there. From there we will fly to Sochi, and from Sochi we will sail to Crimea by ship.
-? How will the travelers reach Sochi?
+? How will they get to Sochi, and after how long in Moscow?
 + By plane from Moscow, after three days there.
-~ By plane.
-- By ship from Moscow.
-x By train from Crimea, after three days spent there.
-! «Оттуда» points back to Moscow and «полетим» means flying. The ship comes later, from Sochi on to Crimea. "By plane" is true but leaves out where from and when.
+~ By air after two days in Moscow.
+- By ship after three days in Moscow.
+x By train after two days in Moscow.
+! «Оттуда» points back to Moscow, where they spend three days. «Полетим» means they fly. They take a ship later, from Sochi to Crimea.
 
 [infer] — Ты откуда? — От врача. — А куда? — В аптеку, а потом домой: мне надо полежать.
 = "Where are you coming from?" "From the doctor's." "And where to?" "To the pharmacy, and then home: I need to lie down for a while."
 ? What do we learn about the second speaker?
 + He saw a doctor and will rest after the pharmacy.
-~ He is on his way to the pharmacy.
+~ He went to the pharmacy before seeing the doctor.
 - He will go back to see the doctor again after he has been to the pharmacy.
 x He works at a pharmacy.
-! «От врача» is where he has been, «в аптеку, а потом домой» is the order of what comes next. "On his way to the pharmacy" is true but covers one step of three.
+! «От врача» tells you where he has been. «В аптеку, а потом домой» puts the pharmacy between his visit to the doctor and his return home.
 
 [num] Отпуск у Игоря — четыре недели. Полторы недели он был у родителей в деревне, а оттуда поехал на море.
 = Igor has four weeks of leave. He spent a week and a half with his parents in the village, and from there he went to the sea.
 ? How much of his leave is left for the sea?
 + Two and a half weeks at most.
-~ Whatever remained after the village.
+~ Two weeks and a day at most.
 - A week and a half, the same as in the village.
 x Four weeks.
 ! Four weeks minus one and a half leaves two and a half. A week and a half is the time in the village, not at the sea.
@@ -29,7 +29,7 @@ x Four weeks.
 = In summer it is too hot, in winter too cold, and in spring she has a lot of work. That is why Vera Ivanovna goes on vacation only in the fall.
 ? Why does Vera Ivanovna take her vacation in the fall?
 + Every other season has a drawback.
-~ She does not like great heat in summer.
+~ She is too busy in summer and finds spring too hot.
 - Fall is the cheapest season for traveling.
 x She loves the summer heat of the south.
 ! «Поэтому» ties her choice to all three reasons before it. Heat alone is one of them. Cost is never mentioned.
@@ -38,7 +38,7 @@ x She loves the summer heat of the south.
 = The hotel "Sever" is by the station but far from the sea. The hotel "Yug" stands by the sea, but from it to the town center is an hour and a half by bus.
 ? What is the drawback of the hotel "Yug"?
 + The center is ninety minutes away by bus.
-~ It is not in the center of town.
+~ It takes an hour and a half to reach the station by bus.
 - It is a long way from both the sea and the train station.
 x It is a long way from the sea and the beach.
 ! «Стоит у моря» is its advantage; the «но» that follows gives the price of that: the long bus ride. Far from the sea is the other hotel.
@@ -47,7 +47,7 @@ x It is a long way from the sea and the beach.
 = "A business trip again? You have only just come back!" "Never mind, in a month there is the vacation, and we will go to the sea."
 ? How does the second speaker answer the complaint?
 + He comforts her by pointing to the vacation ahead.
-~ He takes the trip calmly.
+~ He promises a seaside vacation as soon as this trip ends.
 - He promises that there will be no more business trips.
 x He is every bit as upset about the new trip as she is.
 ! «Ничего, зато…» brushes the bad news aside and offers something good in its place. He promises a vacation, not an end to the trips.
@@ -56,7 +56,7 @@ x He is every bit as upset about the new trip as she is.
 = The picture hangs above the sofa, and the clock by the door. Grandmother says that Grandfather bought it, and that the neighbors gave them as a present.
 ? What did the neighbors give?
 + The clock by the door.
-~ A present for the home.
+~ The clock above the sofa.
 - The picture above the sofa.
 x The sofa.
 ! «Её» is feminine singular, so it is the picture; «их» is plural, and «часы» is always plural. Grammar alone tells which is which.
@@ -65,25 +65,25 @@ x The sofa.
 = The entrance to the museum is from Mira Street, and the exit is onto the square. The tourists have been standing at the exit for half an hour and do not understand why the door is shut.
 ? What are the tourists doing wrong?
 + They are waiting at the exit when the way in is on Mira Street.
-~ They are waiting outside the museum.
+~ They are waiting on Mira Street at the door marked exit.
 - They came at a time when the museum is closed.
 x They are waiting at the entrance on Mira Street.
 ! The first sentence separates «вход» and «выход»; the second puts the tourists at the «выход». Nothing says the museum is closed, only that this door is.
 
 [vocab] — Давай посидим в кафе. — Давай, но недолго: через час мой поезд.
 = "Let's sit in a café for a bit." "Let's, but not for long: my train is in an hour."
-? What does «посидим» suggest here?
-+ Spending a short while there.
-~ Going to the café.
-- Sitting there for the whole hour until the train.
-x Working in the café for an hour.
-! The prefix «по-» on «сидеть» means "for a little while", and «недолго» confirms it. They will go to the café, but that is not what the prefix adds.
+? How long do they intend to stay in the café?
++ For a short time before the train.
+~ For most of the hour before the train.
+- Until the train leaves.
+x For an hour after the train arrives.
+! The prefix «по-» in «посидим» suggests a short stay. «Недолго» confirms it. An hour is how long they have until the train.
 
 [main] Зимой Олег ездит в горы, весной — на Байкал, летом плавает на лодке по Волге, а осенью летает на юг, на море. Дома он бывает редко.
 = In winter Oleg goes to the mountains, in spring to Lake Baikal, in summer he sails a boat on the Volga, and in the fall he flies south to the sea. He is seldom at home.
 ? What is the main point about Oleg?
 + He travels all year and is seldom home.
-~ He goes somewhere different in each season.
+~ He spends the year traveling but comes home every weekend.
 - He travels only when he is on his vacation.
 x He likes to spend all of his free time quietly at home.
 ! The list of seasons leads up to the last sentence, which states the point. "Somewhere different in each season" is the list without its conclusion. Vacation is not mentioned.
@@ -92,7 +92,7 @@ x He likes to spend all of his free time quietly at home.
 = Dear passengers! The train from Kazan will arrive not at ten o'clock but at eleven thirty. The exit to the city is through the second floor of the station.
 ? Why was this announcement made?
 + To say that the Kazan train is late and to show the way out of the station.
-~ To give the new arrival time of a train.
+~ To report a delay on the train leaving for Kazan and direct travelers to the exit.
 - To tell passengers that the train to Kazan leaves on time at half past eleven.
 x To say that the train from Kazan has been canceled.
 ! Two pieces of information: «не в десять, а в одиннадцать тридцать» and «выход в город». The train is «из Казани», arriving, not leaving for Kazan.
@@ -101,7 +101,7 @@ x To say that the train from Kazan has been canceled.
 = From our house to the lake it is a kilometer and a half if you walk through the forest, and four if you drive by road. In summer we go there on foot, and in winter by car.
 ? How far do they travel to the lake in winter?
 + Four kilometers, by road.
-~ Further than they go in summer.
+~ Four kilometers through the forest.
 - A kilometer and a half, through the forest.
 x They do not go to the lake in winter.
 ! Winter means the car, and the car means the road: four kilometers. The forest path is the summer walk.
@@ -110,7 +110,7 @@ x They do not go to the lake in winter.
 = The plane did not take off: a strong wind and snow were coming from the north. The passengers sat in the airport all night and flew only in the morning.
 ? Why did the passengers spend the night at the airport?
 + Wind and snow from the north kept the plane on the ground.
-~ Their flight did not leave on time.
+~ Wind and snow forced them to land there during the night.
 - The airport was closed for the winter.
 x They missed their plane.
 ! The colon introduces the cause: «с севера шёл сильный ветер и снег». The late flight is the result, not the reason.
@@ -119,7 +119,7 @@ x They missed their plane.
 = Marina writes to a friend: "Everything is wonderful here: the sea, the sun, pleasant neighbors. Only for the third day now I have wanted to go home."
 ? What does the last sentence show?
 + Though all is fine, she misses home.
-~ She has been there for at least three days.
+~ She wants to go home because the weather has spoiled her stay.
 - She dislikes the neighbors, the food and the weather.
 x She wants to stay there a good deal longer.
 ! «Только вот» turns against the praise before it. Nothing is wrong with the place; she simply wants to be home.
@@ -128,7 +128,7 @@ x She wants to stay there a good deal longer.
 = The commander said: "First we go north as far as the river, there we turn east, and in two hours we will be at the bridge."
 ? Where will the group end up?
 + At a bridge, east of the place where they reach the river.
-~ Somewhere to the east.
+~ At the bridge west of where they reach the river.
 - At the river itself, after about two hours' walk to the north.
 x Back where they started.
 ! North to the river comes first; then «на восток»; the bridge is the end point. The river is only the turning place.
@@ -137,7 +137,7 @@ x Back where they started.
 = The train takes a day and a half to reach the sea. We leave on Monday morning.
 ? When will they arrive?
 + On Tuesday evening.
-~ On Tuesday, the next day.
+~ Tuesday morning.
 - On Monday evening, the same day.
 x On Wednesday morning.
 ! A day from Monday morning is Tuesday morning; half a day more is Tuesday evening.
@@ -146,7 +146,7 @@ x On Wednesday morning.
 = "How was the vacation?" "Excellent. It rained for three days, then I fell ill, and at the end our suitcase was stolen."
 ? What does «отлично» mean in this reply?
 + It is an ironic way to describe a bad vacation.
-~ The speaker means something other than the literal word.
+~ It praises the trip despite a disappointing start.
 - The speaker really did have an excellent vacation.
 x The speaker did not go on vacation.
 ! Everything listed after «отлично» is a misfortune, so the word can only be ironic.
@@ -155,25 +155,25 @@ x The speaker did not go on vacation.
 = We went to the lake not by car but on bicycles: the road through the forest is too narrow.
 ? Why did they not go by car?
 + The forest road is too narrow for a car.
-~ The road through the forest is not suitable.
+~ The road through the forest is closed for repairs.
 - They have no car.
 x The lake is so close that a car is not needed.
 ! The colon introduces the reason. They chose bicycles over the car, so a car existed.
 
 [detail] Автобус от вокзала до гостиницы идёт сорок минут, а пешком через парк можно дойти за пятнадцать.
 = The bus from the station to the hotel takes forty minutes, while on foot through the park one can get there in fifteen.
-? Which is the quicker way from the station to the hotel?
-+ Walking through the park.
-~ The way that avoids the bus.
-- Taking the bus.
-x They take about the same time.
-! Fifteen minutes on foot against forty by bus.
+? What advantage does the route through the park offer?
++ Walking saves twenty-five minutes.
+~ Walking saves fifteen minutes.
+- The bus saves twenty-five minutes.
+x The journey takes the same time either way.
+! The bus takes forty minutes. Subtract the fifteen minutes it takes to walk through the park and you save twenty-five minutes.
 
 [detail] Мы заказали номер с видом на море, но окна выходили на стоянку. Администратор извинился и на следующий день дал нам номер на десятом этаже, с балконом и видом на море.
 = We had booked a room with a sea view, but the windows looked out on the parking lot. The manager apologized and the next day gave us a room on the tenth floor, with a balcony and a view of the sea.
 ? What did the hotel do about the mistake?
 + It moved them the next day to a sea-view room with a balcony.
-~ The manager said he was sorry.
+~ It gave them a balcony and sea view that same evening.
 - It gave them their money back for the first night.
 x Nothing: they stayed in the first room.
 ! «На следующий день дал нам номер… с видом на море» puts it right. An apology came first; money is never mentioned.
@@ -182,7 +182,7 @@ x Nothing: they stayed in the first room.
 = In the vacation photograph Dad is standing by the sea in a suit, with a telephone. Mom says that he worked there too.
 ? What does the photograph show about Dad's vacation?
 + He kept working even on his seaside vacation.
-~ He looked out of place on the beach.
+~ He finished his work before leaving for the seaside.
 - He spent his entire vacation swimming in the sea.
 x He did not go on vacation at all.
 ! A suit and a phone on the beach, and Mom's «и там работал», where «и» means «even there».
@@ -191,7 +191,7 @@ x He did not go on vacation at all.
 = The letter from Grandmother is lying on the table, and the postcard from a friend is hanging on the wall. Mom read it in the morning.
 ? What did Mom read in the morning?
 + The letter from Grandmother.
-~ Something that was sent to them.
+~ A letter from the friend who sent the postcard.
 - The postcard from a friend on the wall.
 x The newspaper.
 ! «Его» is neuter, like «письмо»; «открытка» is feminine and would be «её».
@@ -200,7 +200,7 @@ x The newspaper.
 = We were in the mountains for a short time, only a day and a half, but managed to see a great deal.
 ? What does «успели увидеть очень много» tell us?
 + In spite of the short time they got to see a lot.
-~ They saw many things.
+~ They managed to see a lot by extending their stay.
 - They did not have time to see anything at all there.
 x They stayed for a long time.
 ! «Успеть» is to manage in the time available; «но» sets it against «недолго».
@@ -209,7 +209,7 @@ x They stayed for a long time.
 = Some people on vacation want to lie by the sea and do nothing. Others want to see five cities in two weeks. Both kinds are resting, only in different ways.
 ? What is the main idea?
 + People rest differently, and both ways count.
-~ People spend their vacations in different ways.
+~ Travel makes a better break than lying on the beach.
 - Lying by the sea is the only real rest.
 x Seeing five cities in two weeks cannot really be called a vacation.
 ! «Отдыхают и те и другие» grants both; «просто по-разному» names the difference without ranking them.
@@ -218,7 +218,7 @@ x Seeing five cities in two weeks cannot really be called a vacation.
 = Dear guests! Breakfast is from seven to ten in the restaurant on the first floor. Please leave your room key with the receptionist when you go out.
 ? What are guests asked to do when they go out?
 + Leave the room key at reception.
-~ Not to take the key with them.
+~ Leave the key at the desk when checking out only.
 - Have breakfast before seven.
 x Leave the key in the restaurant downstairs.
 ! «Оставляйте у администратора, когда уходите». The restaurant is where breakfast is served.

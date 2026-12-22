@@ -3,7 +3,7 @@
 A reader who notices that the best answer is usually the longest choice, or the second longest, can score well
 without reading. This lists, for the passage and quick-read sources in tools/content/lab, where the best answer (+)
 falls when the four choices are ranked by length (1 the longest, 4 the shortest), how often + and the tempting - are
-the two longest, and how often the weaker ~ is the shortest. By chance each rank would be 25%, the two longest
+the two longest, and how often the near miss ~ is the shortest. By chance each rank would be 25%, the two longest
 being + and - about 17%; "always pick the second longest" scores the share of + at rank 2.
 
   python tools/lab_lengths.py                 the shares for every file

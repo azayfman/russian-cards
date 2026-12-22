@@ -10,31 +10,31 @@
 * повар — cook; зал — dining room; принести — to bring; директор — manager; подойти — to come up to; честный — honest; решить — to decide; ждать — to wait; столик — small table
 ? [cause] Why did the main course take an hour?
 + The kitchen had only one cook that day. // The waitress gives exactly this reason.
-~ Something was wrong in the kitchen that night. // True, but the text says what.
+~ The only cook arrived an hour late. // The kitchen was short of staff. The hour measures the wait.
 - The waitress had too many tables to serve. // She blames the kitchen, not her tables: only one cook.
 x The waitress forgot the order. // She explains the delay; nothing was forgotten.
 ^ на кухне сегодня только один повар
 ? [detail] What did they pay for in the end?
 + The appetizer and the water. // The last paragraph says so in these words: «только за закуску и воду».
-~ Less than they had first ordered. // True, but the text names the items.
+~ The starter and the main course. // Water was charged along with the appetizer. The main dish was waived.
 - Everything except the dessert. // The fish was taken off the bill as well.
 x Nothing: the whole meal was on the house. // They did pay for two things.
 ^ Мы заплатили только за закуску и воду
 ? [infer] What does «но не в субботу» tell us?
 + He blames the problems on visiting on Saturday. // The only reason to rule out Saturday is yesterday's experience.
-~ Next time the writer will pick a different day of the week. // True, but it does not say why.
+~ He expects the same trouble on every visit. // Saturday is specifically singled out as the day to avoid.
 - The restaurant is closed on Saturdays. // They ate there on one.
 x The writer recommends Saturday as the best day to go. // The opposite.
 ^ но не в субботу
 ? [tone] What is the writer's verdict on the restaurant?
 + Favorable: good cooking, honest people. // «Кухня здесь хорошая, а люди честные», and he means to return.
-~ Mixed: disappointing service, but a few good points. // True as a list of events, but the writer does reach a conclusion, and it is a good one.
+~ Good food, but he doubts the manager's honesty. // The way they handled the problem earned his trust.
 - Negative: the service was slow, the fish cold. // Those are the faults, yet he forgives them.
 x Delighted: from start to finish, everything was excellent. // Only the beginning was.
 ^ Кухня здесь хорошая, а люди честные
 ? [seq] When did the manager come to the table?
 + After they asked for the check. // «Мы попросили счёт, и директор сам подошёл».
-~ Toward the end of the meal. // True, but the text names the exact moment.
+~ As the main course arrived. // The request for the bill came first.
 - While they were waiting for the main course. // During the wait only the waitress spoke to them.
 x As soon as they arrived. // At the start they met the waitress.
 ^ Мы попросили счёт, и директор сам подошёл к нашему столику
@@ -51,31 +51,31 @@ x As soon as they arrived. // At the start they met the waitress.
 * яйцо — egg; мука — flour; ложка — spoon, spoonful; смешать — to mix; добавить — to add; добавлять — to add; понемногу — little by little; тесто — batter; сковорода — frying pan; сторона — side; наливать — to pour; печь — to fry (pancakes); тонкий — thin; сметана — sour cream; конец — end; бабушкин — Grandma's
 ? [seq] What is mixed first?
 + The eggs, the salt and the sugar. // «Сначала смешайте яйца, соль и сахар.»
-~ The eggs, before the milk. // True, but two more things go in with them.
+~ The eggs, sugar and flour. // Salt goes in at this stage. Flour comes later.
 - The milk and the flour, with a spoon. // Those come afterwards.
 x The oil. // The oil goes in last.
 ^ Сначала смешайте яйца, соль и сахар
 ? [detail] How is the flour to be added?
 + A little at a time, not all at once. // «Понемногу — не всю сразу».
-~ After the milk. // True, but the recipe is particular about the manner, not just the order.
+~ In two large portions. // The recipe calls for gradual additions.
 - All at once, straight after the eggs. // This is what the recipe warns against.
 x At the very end, together with the oil. // The oil is last; the flour comes before it.
 ^ муку добавляйте понемногу — не всю сразу
 ? [cause] Why should little batter go into the pan?
 + The pancakes are meant to be thin. // The reason stands right after the colon.
-~ Too much batter would spoil the pancakes. // True, but the text says in what way.
+~ To keep the pancakes small in diameter. // The intended difference is thickness.
 - Thick pancakes take too long to cook. // Cooking time is not the reason given.
 x The frying pan is small. // The size of the pan is not mentioned.
 ^ блины должны быть тонкие
 ? [detail] What has to happen before the cooking begins?
 + It must stand for half an hour. // «Тесто должно постоять полчаса.»
-~ The batter has to be fully mixed first. // True, but there is one more step after mixing.
+~ It must stand for fifteen minutes. // Half an hour is thirty minutes.
 - The batter has to stand in the cold overnight. // Half an hour, not a night.
 x The frying pan has to cool. // The pan must be hot.
 ^ Тесто должно постоять полчаса
 ? [detail] What does the last paragraph advise?
 + Eat them hot, with a topping. // Both the temperature and the choices are given: butter, caviar or sour cream.
-~ To eat them with butter, caviar or sour cream. // True, but the first word of the advice is «горячими».
+~ Serve warm after the topping cools. // The recommendation is to eat the pancakes hot.
 - To let them cool so that the butter does not melt. // Cold pancakes are said to be less tasty.
 x To keep them for the next day. // Nothing is said about keeping them.
 ^ Ешьте блины горячими
@@ -96,31 +96,31 @@ x To keep them for the next day. // Nothing is said about keeping them.
 * полкило — half a kilo; свежий — fresh; привезти — to bring (by vehicle); гость — guest; забыть — to forget; угол — corner; зайти — to drop in; кондитерскую — pastry shop; сдача — change; пожалуйста — please
 ? [detail] What should Sasha buy if the store has no fresh fish?
 + A chicken instead. // «Если рыбы не будет, купи курицу».
-~ Something else for the main dish. // True, and the note says what.
+~ Chicken along with frozen fish. // Chicken replaces the missing fish.
 - Frozen fish from the freezer. // The note names chicken as the substitute.
 x Nothing in its place. // A substitute is named.
 ^ Если рыбы не будет, купи курицу
 ? [cause] Why are vegetables not on the list?
 + Mom brought some from the country. // «Мама вчера привезла из деревни».
-~ There are already vegetables at home. // True, and the note says where they came from.
+~ Mom is buying them on her way back from work. // She already brought vegetables from the country.
 - The guests will bring them. // The guests bring the wine.
 x Nobody in the family eats vegetables, so they are never bought. // They have a fresh supply.
 ^ Овощи не покупай: мама вчера привезла из деревни
 ? [infer] What is the most important item, to judge by the note?
 + The cake gets two reminders in the note. // «И не забудь торт!» and «торт должен быть».
-~ Something to serve at the end of supper. // True, but the note names it, and insists on it twice.
+~ The cake, the only item mentioned just once. // The repeated reminder is what makes the cake stand out.
 - The fish she wants for the meal. // The fish can be replaced by chicken.
 x The wine to go with the meal. // The wine is not to be bought at all.
 ^ И не забудь торт | торт должен быть
 ? [infer] What is happening this evening?
 + Guests are coming to supper. // The shopping is «к ужину», and «гости» will bring the wine.
-~ A special supper. // True, and the note says who is coming.
+~ They are going out to supper as guests. // They are expecting company at home.
 - Olya's mother is moving in. // She only brought vegetables.
 x Sasha and Olya are eating out. // Everything is being bought for supper at home.
 ^ Вина тоже не надо, его принесут гости
 ? [detail] Where and by when should the cake be bought?
 + The bakery by the metro, before seven. // The corner store's cakes are bad.
-~ At a proper bakery. // True, and the note gives its place and hours.
+~ At the bakery by the metro before eight. // The deadline is seven.
 - At the Produkty on the corner. // Its cakes are called bad.
 x Anywhere, at any time. // The note is specific on both points.
 ^ Зайди в кондитерскую у метро, только помни, что она работает до семи

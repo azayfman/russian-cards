@@ -1,44 +1,44 @@
 [detail] Дом номер восемь — библиотека. Дом номер девять — кинотеатр. Больница — дом номер десять.
 = Building number eight is the library. Building number nine is the cinema. The hospital is building number ten.
-? What is at number nine?
-+ The cinema.
-~ A public building.
-- The library.
-x The hospital.
+? How do the three addresses run from eight to ten?
++ Library, cinema, hospital.
+~ Library, hospital, cinema.
+- Cinema, library, hospital.
+x Hospital, cinema, library.
 ! Each number has its building: eight the library, nine the cinema, ten the hospital.
 
 [ref] — Это ваши книги? — Нет, не мои. Это их книги. Мои книги дома.
 = "Are these your books?" "No, not mine. They are their books. My books are at home."
 ? Whose books are these?
-+ They belong to other people, "them".
-~ Not the speaker's.
++ They all belong to other people.
+~ Some belong to the speaker and some to others.
 - The speaker's own, bought for the course.
 x Nobody's.
-! «Не мои» and then «их книги»: the speaker's own books are at home.
+! «Не мои» rules out the speaker's books. Those are at home. «Их книги» identifies the whole set here as theirs.
 
 [num] Здесь два госпиталя и одна больница. Библиотека тоже одна.
 = There are two military hospitals and one civilian hospital here. There is also one library.
 ? How many buildings are mentioned in all?
 + Four.
-~ More than three.
+~ Five.
 - Three.
-x Two hospitals.
-! Two plus one plus one. Three forgets that there are two military hospitals.
+x Two.
+! Two military hospitals, one civilian hospital and one library make four buildings.
 
 [infer] — Где офицер? — Он здесь. — А его водитель? — Водитель там, где машина. А машина — дома.
 = "Where is the officer?" "He is here." "And his driver?" "The driver is where the car is. And the car is at home."
-? Where is the driver?
-+ At home, with the car.
-~ Not here.
-- Here, with the officer.
-x Nobody knows.
+? Where are the driver and the car?
++ Both at home.
+~ The driver is home and the car is here.
+- Both here with the officer.
+x The car is at home and the driver is here.
 ! The driver is where the car is, and the car is at home.
 
 [detail] — Скажите, пожалуйста, где почта? — Почта прямо. Слева школа, а справа театр.
 = "Tell me, please, where is the post office?" "The post office is straight ahead. On the left is a school, and on the right a theater."
 ? What is on the right?
 + The theater.
-~ Not the school.
+~ The theater and the school.
 - The school building.
 x The post office.
 ! «Слева школа, а справа театр». The post office is «прямо».
@@ -47,7 +47,7 @@ x The post office.
 = "What is your address?" "Mira Street, building seven." "And his address?" "Also Mira Street, but building ten."
 ? Where does the second man live?
 + Mira Street, building ten.
-~ On Mira Street.
+~ Mira Street, number eleven.
 - Mira Street, building seven.
 x Building ten, on another street.
 ! «Тоже улица Мира» gives the same street, and «но дом десять» the other number. Seven is the speaker's own building.
@@ -56,7 +56,7 @@ x Building ten, on another street.
 = This is Anna, the teacher, and this is Ivan, the officer. Her car is here, and his is over there.
 ? Whose car is over there?
 + Ivan's, the officer's.
-~ A man's.
+~ Ivan's, the teacher's.
 - Anna's, the teacher's.
 x Neither of them has a car.
 ! «Её» is Anna, so her car is here; «его» is Ivan, and his car is over there.
@@ -65,25 +65,25 @@ x Neither of them has a car.
 = "Tell me, please, is this the movie theater?" "No, this is a theater. The movie theater is over there, on the left." "Thank you." "You're welcome."
 ? What was the first speaker looking for?
 + The movie theater, over there on the left.
-~ A place in the city.
+~ The movie theater on the right.
 - The theater, which is right here.
 x The library.
 ! He asks «это кинотеатр?» and is told it is a theater. The movie theater is «там, слева».
 
 [detail] — Скажите, пожалуйста, это дом номер семь? — Нет, это дом номер пять. Дом номер семь там, справа.
 = "Tell me, please, is this building number seven?" "No, this is building number five. Building number seven is over there, on the right."
-? Which building are they standing at?
-+ Number five.
-~ Not the one the speaker is looking for.
-- Number seven.
-x Number two next door.
+? Which directions fit the correction?
++ Five here, seven to the right.
+~ Five, with seven on the left.
+- Seven here, five to the right.
+x Five to the right of number two.
 ! «Нет, это дом номер пять». Number seven, the one he asks about, is «там, справа».
 
 [detail] — Скажите, пожалуйста, какой ваш номер? — Два, ноль, семь, девять. — А его номер? — Его номер: два, ноль, семь, восемь.
 = "Tell me, please, what is your number?" "Two, zero, seven, nine." "And his number?" "His number is two, zero, seven, eight."
 ? How does his number differ from the speaker's?
 + The final digit is eight instead of nine.
-~ It is not quite the same number.
+~ The eight replaces the seven.
 - Both numbers have exactly the same digits.
 x All the digits in the two numbers differ.
 ! The first three digits, «два, ноль, семь», are the same in both; then «девять» against «восемь».

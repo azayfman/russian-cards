@@ -8,25 +8,25 @@
 * курсант — cadet; преподаватель — teacher; текст — text; оба — both; правильно — correctly, the right thing; наш — our; по-русски — in Russian
 ? [detail] What are the narrator's strong and weak points?
 + He speaks well and writes badly. // «Я говорю хорошо, но пишу плохо».
-~ He is better at some things than at others. // True, but the text says which.
+~ He speaks well but reads badly. // Writing is the skill he calls weak.
 - He understands everything but speaks badly. // That is Tom.
 x He writes well and speaks badly. // The other way around.
 ^ А я говорю хорошо, но пишу плохо
 ? [detail] How do the two friends study at home?
 + One learns words, the other reads magazines. // «Я учу слова… Том не учит слова: он читает русские журналы».
-~ The narrator learns words; Tom does something else. // True, but the text says what Tom does: he reads magazines.
+~ One learns words, the other reads textbooks. // Tom reads magazines at home.
 - Both learn words. // Tom does not.
 x Neither of them does any work at home; they study only in class. // Both study.
 ^ Том не учит слова: он читает русские журналы
 ? [detail] What does the teacher think of their methods?
 + She approves of both. // «Мы оба делаем правильно».
-~ She does not criticize them. // True, but she goes further and approves.
+~ She approves only of Tom's. // «Оба» includes both friends.
 - She tells Tom to learn words too. // She says both are right.
 x She thinks both are wrong. // «Правильно».
 ^ Ирина Петровна говорит, что мы оба делаем правильно
 ? [detail] What language is used in class by the teacher?
 + Russian only. // «Она говорит только по-русски».
-~ The language being taught. // True, and «только» adds that she uses no other.
+~ Russian except for explanations. // «Только» leaves no exception for explanations.
 - Russian and English. // «Только по-русски».
 x English. // She speaks only Russian.
 ^ Она говорит только по-русски
