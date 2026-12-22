@@ -9,7 +9,8 @@ import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, plain, norm, headword, dkey, 
 import { gradeSentence, tokens as toks, equivalent } from './grading.js';
 import { trLabRow } from './translate.js';
 import { S, ST, META, save, setS, logDay, idbGet, idbSet } from './store.js';
-import { REV, THEM0, CUSTOM0, lessonName, CARDS, D, loadDict } from './data.js';
+import { REV, THEM0, CUSTOM0, lessonName, CARDS, D, DICT, loadDict } from './data.js';
+import { explainChoice } from './form-names.js';
 import { levels, stage, moveStage, creditTyped, explain, hintKind, studyRule } from './adaptive.js';
 import { track, undoTrack, lemmaCard, evidence } from './learning.js';
 import { beginStep, answerStep, remaining, sample } from './checkpoint.js';
@@ -591,7 +592,7 @@ export const labRows = () => [
   tog('labHint', 'Dictionary form under the gap', 'Off leaves you to work out which word is missing'),
   seg('labRule', 'Explain the rule', '', [['wrong', 'When I miss'], ['always', 'Every time'], ['never', 'Never']]),
   tog('labTagFirst', 'Name the grammar point first', 'Shows what is being tested before you answer. Easier'),
-  tog('labRetry', 'Repeat misses in this round', 'A missed sentence comes back a few sentences later'),
+  tog('labRetry', 'Follow up misses in this round', 'Another sentence on the same rule comes a little later. With daily review of misses off, the missed one comes back instead'),
   tog('labSay', 'Read each sentence aloud', S.musicMode ? 'Paused by Music mode in Sound' : 'After you answer'),
   seg('labQN', 'Quick reads per round', '', [[5, '5'], [10, '10'], [15, '15'], [20, '20']]),
   seg('labQFeed', 'Quick reads: show the answer', '', [['each', 'After each one'], ['end', 'At the end']]),
@@ -852,7 +853,7 @@ async function resumeRound(o, fresh, current) {
   return q;
 }
 // ----- sentence drills
-async function startFill0(current, o = {}) { fixSet(); LOADERR = false;
+async function startFill0(current, o = {}) { fixSet(); LOADERR = false; loadDict().catch(() => { });      // the word tables name the form of a wrong choice; the round does not wait for them
   await labIndex();
   if (!current()) return;
   if (!IX.ok) { toast('Couldn’t load the texts', 'Check the connection and try again', 'info'); return; }
@@ -885,7 +886,7 @@ function showFill(same) {
   const choose = old ? old.choose : level ? level<=2 && it[5].length>0 :
     it[5].length > 0 && (!it[4] || isDash(it[3]) || it[5].some(isDash) || S.labInput === 'choose' || (S.labInput === 'mix' && rnd(2) === 0));
   const q = s.cur = { x, done: false, choose, key, level, prior, whole, fallback:!!deaf, heard:!!old?.heard, at: old ? old.at : Date.now(), opts: old ? old.opts : choose ? shuffle([it[3], ...it[5]]) : null }, short = choose && q.opts.every(o => plain(o).length <= 11);
-  const label=level ? level+'/6 · '+(deaf ? 'Fill the gap · ' + (noDict ? 'dictation is off' : 'dictation unavailable · no listening grade') : levels[level]) : S.labTagFirst ? esc(x.tag[1]) : lname(x.n) + (x.again ? ' · once more' : x.due ? ' · back again' : '');
+  const label=level ? level+'/6 · '+(deaf ? 'Fill the gap · ' + (noDict ? 'dictation is off' : 'dictation unavailable · no listening grade') : levels[level]) + (x.follow ? ' · same rule' : '') : S.labTagFirst ? esc(x.tag[1]) : lname(x.n) + (x.again ? ' · once more' : x.follow ? ' · same rule, new sentence' : x.due ? ' · back again' : '');
   const prompt=whole && level===5 ? `<button class="chip" data-act="labDictPlay">${ic('speaker')}Play again</button>` : level===6 ? esc(it[6]) : gapH(it);
   lbody.innerHTML = `<div class="qcard lcard"><div class="qlabel">${label}</div><div class="lsent ru" id="lsent">${prompt}</div>${hint ? `<div class="lhint ru">(${ruH(it[4])})</div>` : ''}${level>=3 && !whole && (isDash(it[3]) || it[5].some(isDash)) ? '<button class="chip" data-act="labEmpty">No word needed</button>' : ''}<div class="len" id="len"${en ? '' : ' hidden'}>${esc(it[6])}</div></div>` +
     (choose ? `<div class="opts${short ? ' two' : ''}">${q.opts.map((o, i) => `<button class="opt ru" data-act="labPick" data-i="${i}"><kbd>${i + 1}</kbd><span>${isDash(o) ? '— <small>no word</small>' : ruH(o)}</span></button>`).join('')}</div>`
@@ -914,6 +915,18 @@ export const judgeWhole = (value, choices, dictation = false) => gradeSentence(v
 const tokEq = (u,e) => equivalent(u,e,S.yoEqual);
 // The learner's sentence with the words the course's version does not have underlined.
 function wordDiff(val, model) { const left = toks(model); return String(val).trim().split(/\s+/).map(w => { const t = toks(w)[0], k = t == null ? -1 : left.findIndex(x => tokEq(t, x)); if (k >= 0) { left.splice(k, 1); return esc(w); } return t == null ? esc(w) : `<u>${esc(w)}</u>`; }).join(' '); }
+// What was picked and what the sentence needs, named from the word tables: '' when they cannot say.
+function whyNot(x, val, choose) {
+  const it = x.it, e = DICT && explainChoice({ picked: val, answer: it[3], hint: it[4], sentence: it[2], tag: x.tag[0] }, DICT, D.verbs); if (!e) return '';
+  const w = t => `<span class="ru">${ruH(t)}</span>`, needs = !e.need ? '' : ` ${!e.after ? 'This sentence needs' : e.either ? `Here ${w(e.after.toLowerCase())} takes` : `After ${w(e.after.toLowerCase())} you need`} the ${esc(e.need)}.`;
+  return `<small class="lwhy">You ${choose ? 'picked' : 'wrote'} ${w(String(val).trim())}: ${esc(e.picked)}.${needs}</small>`;
+}
+// Another sentence on the rule just missed: one not in this round, new if there is one. A sentence missed before waits for its own day.
+function follower(x) {
+  const s = LS, d = FILES[x.f]; if (!d || !S.labSched || s.opts.redo || s.opts.ids) return null;
+  const inRound = new Set(s.q.filter(y => y.f === x.f).map(y => y.it[0])), seen = seenOf(x.f), pool = d.items.filter(it => it[1] === x.it[1] && !inRound.has(it[0]) && !missOf(x.f).has(it[0]));
+  const it = shuffle(pool.filter(it => !seen.has(it[0])))[0] || shuffle(pool)[0]; return it ? { f: x.f, n: x.n, it, tag: x.tag, follow: true } : null;
+}
 function fillDone(val, giveUp) {
   const s = LS, q = s?.cur; if (!q || q.done || q.whole && q.level===5 && !q.heard) return; const x = q.x, it = x.it;
   if (!giveUp && !q.choose && !String(val).trim()) { try { $('#ltin').focus(); } catch (e) { } return; }
@@ -933,17 +946,24 @@ function fillDone(val, giveUp) {
   markSeen(x.f, id); if (first) { (LB.tag[tk(x.n, x.tag[0])] ??= [0, 0])[gram ? 0 : 1]++; (s.byTag[x.tag[0] + '|' + x.n] ??= [x.tag[1], 0, 0])[gram ? 1 : 2]++; }      // a retry is not fresh evidence about the point
   q.prevDue = LB.due[x.f + ':' + id] ? LB.due[x.f + ':' + id].slice() : null; q.wasWrong = s.wrongIds.has(x.f + id);
   if (!gram) { setMiss(x.f, id, true); s.wrongIds.add(x.f + id); s.missed.set(x.f + id, x); if (S.labSched) LB.due[x.f + ':' + id] = [dn() + IVL[0], 0]; } else if (!s.wrongIds.has(x.f + id)) schedRight(x.f, id);
-  const d = today(); if (first) { d[0]++; if (ok) d[1]++; s.n1 = (s.n1 || 0) + 1; if (ok) s.r1 = (s.r1 || 0) + 1; } tally(ok, ok ? (q.choose ? 5 : 8) : 1); persist();      // n1, r1: the round's first attempts, which its score is made of
+  const d = today(); if (first) { d[0]++; if (ok) d[1]++; if (x.follow) { if (ok) s.f1 = (s.f1 || 0) + 1; } else { s.n1 = (s.n1 || 0) + 1; if (ok) s.r1 = (s.r1 || 0) + 1; } } tally(ok, ok ? (q.choose ? 5 : 8) : 1); persist();      // n1, r1: the round's first attempts, which its score is made of; f1: follow-up sentences got right, outside that score
   $('#lsent').innerHTML = gapH(it, it[3], gram ? 'ok' : 'no'); if (q.level || S.labEn !== 'never') $('#len').hidden = false;
   if (q.choose) $$('.opt', lbody).forEach((b, k) => { b.classList.add(nm(q.opts[k]) === nm(it[3]) ? 'ok' : q.opts[k] === val ? 'no' : 'dim'); b.disabled = true; });
   else { const inp = $('#ltin'); inp.readOnly = true; inp.classList.add(ok ? 'ok' : 'no'); try { inp.blur(); } catch (e) { } const k = $('.kbd', lbody); k && k.remove(); }
   const model = q.whole ? ruH(q.model || fullText(it)) : isDash(it[3]) ? 'no word goes here' : ruH(it[3]), mine = q.whole ? wordDiff(val, q.model) : esc(String(val).trim());
   const note = how === 'order' ? `<small>Another accepted order · <span class="ru">${model}</span></small>` : '';
   const hint = !ok && !giveUp && q.assessment ? `<small>${esc(q.assessment.hint)}</small>` : '';
-  $('#lfb').innerHTML = `<div class="res ${ok ? 'ok' : 'no'}" id="lres"><b${ok ? ' class="ru"' : ''}>${ok ? ruH(PRAISE[rnd(PRAISE.length)]) : giveUp ? 'Here it is' : form ? 'Target form found · retry the sentence' : 'Not quite'}</b>${hint}${ok ? note : `<span class="ans ru">${model}</span>`}${!ok && !giveUp && !q.choose ? `<small>You wrote: <span class="ru">${mine}</span></small>` : ''}</div>${rule ? `<div class="lrule"><b>${esc(x.tag[1])}</b>${mixH(studyRule(x.tag[0],x.n,x.tag[2]))}${explain(it[4],it[3],x.tag[0],x.n)}</div>` : ''}<button class="chip lsay" data-act="say" data-say="${esc(fullText(it))}" data-tts="1">${ic('speaker')}Hear the sentence</button>`;
+  const why = ok || giveUp || q.whole ? '' : whyNot(x, val, q.choose);
+  $('#lfb').innerHTML = `<div class="res ${ok ? 'ok' : 'no'}" id="lres"><b${ok ? ' class="ru"' : ''}>${ok ? ruH(PRAISE[rnd(PRAISE.length)]) : giveUp ? 'Here it is' : form ? 'Target form found · retry the sentence' : 'Not quite'}</b>${hint}${ok ? note : `<span class="ans ru">${model}</span>`}${why || (!ok && !giveUp && !q.choose ? `<small>You wrote: <span class="ru">${mine}</span></small>` : '')}</div>${rule ? `<div class="lrule"><b>${esc(x.tag[1])}</b>${mixH(studyRule(x.tag[0],x.n,x.tag[2]))}${explain(it[4],it[3],x.tag[0],x.n)}</div>` : ''}<button class="chip lsay" data-act="say" data-say="${esc(fullText(it))}" data-tts="1">${ic('speaker')}Hear the sentence</button>${!ok && x.n < THEM0 ? `<button class="chip lsay" data-act="grammar" data-n="${x.n}">${ic('book')}${lname(x.n)} grammar</button>` : ''}`;
   react(ok, $('.lcard', lbody)); if (S.labSay && !S.musicMode) setTimeout(() => { if (LS === s && s.cur === q) speak(fullText(it), { force: true, tts: true, automatic: true }); }, S.sfx && S.sfxAnswer !== false ? 380 : 0);      // the sentence waits for the answer sound to ring out
-  // A missed sentence comes back later in the round, but only with at least three others in between; near the end it waits in the summary.
-  const go = () => { if (LS !== s || s.cur !== q) return; s.go = null; x.tries = (x.tries || 0) + 1; if (!q.gram && S.labRetry && x.tries < 2 && s.q.length - s.pos - 1 >= 3) s.q.splice(Math.min(s.q.length, s.pos + 4 + rnd(3)), 0, Object.assign({}, x, { again: true })); else s.cleared++; s.pos++; showFill(); };
+  // After a miss another sentence on the same rule comes one or two sentences later: getting it right takes the rule, not the memory of
+  // the answer. The missed one returns on its own day. With no other sentence to ask, or no return days, it comes back in this round
+  // itself, with at least three others in between; near the end it waits in the summary.
+  const go = () => { if (LS !== s || s.cur !== q) return; s.go = null; x.tries = (x.tries || 0) + 1;
+    const next = !q.gram && S.labRetry && !x.again && !x.follow ? follower(x) : null;
+    if (next) s.q.splice(Math.min(s.q.length, s.pos + 2 + rnd(2)), 0, next);
+    else if (!q.gram && S.labRetry && !x.follow && x.tries < 2 && s.q.length - s.pos - 1 >= 3) s.q.splice(Math.min(s.q.length, s.pos + 4 + rnd(3)), 0, Object.assign({}, x, { again: true }));
+    else s.cleared++; s.pos++; showFill(); };
   if (ok && S.autoAdv && !rule && (!S.labSay || S.musicMode) && !note) { s.timer = setTimeout(go, Math.max(700, S.advMs)); lfoot.innerHTML = ''; }
   else { s.go = go; lfoot.innerHTML = `<div class="frow">${!ok && !giveUp && !q.choose ? '<button class="btn s" data-act="labOver">I was right</button>' : ''}<button class="btn p" data-act="labCont">Continue</button></div>`; if (!document.activeElement || document.activeElement.id !== 'ltin') try { $('[data-act=labCont]', lfoot).focus({ preventScroll: true }); } catch (e) { } requestAnimationFrame(() => { const r = $('#lfb'); r && r.scrollIntoView({ block: 'nearest', behavior: noMotion() ? 'instant' : 'smooth' }); }); }
 }
@@ -955,7 +975,7 @@ function fillOverride() {
   if (q.tracking) { undoTrack(q.tracking); track(lemmaCard(x.n,x.it[4]),q.tracking.skill,true,{topic:q.tracking.topic,aided:true}); }
   if (first) { answerStep(s.opts.today, itemId(x), false, true); answerStep(s.opts.today, itemId(x), true); }
   if (first && !q.gram) { const T = LB.tag[tk(x.n, x.tag[0])], b = s.byTag[x.tag[0] + '|' + x.n]; T[1]--; T[0]++; b[2]--; b[1]++; }
-  if (first) { d[1]++; s.r1 = (s.r1 || 0) + 1; } s.wrong--; s.right++; s.combo = (q.combo || 0) + 1; s.best = Math.max(s.best, s.combo);
+  if (first) { d[1]++; const k = x.follow ? 'f1' : 'r1'; s[k] = (s[k] || 0) + 1; } s.wrong--; s.right++; s.combo = (q.combo || 0) + 1; s.best = Math.max(s.best, s.combo);
   if (!q.gram) {
     if (q.wasWrong) { if (q.prevDue) LB.due[x.f + ':' + id] = q.prevDue; }      // it was missed earlier in this round: that miss stands
     else { s.missed.delete(x.f + id); s.wrongIds.delete(x.f + id); if (q.prevDue) LB.due[x.f + ':' + id] = q.prevDue; else delete LB.due[x.f + ':' + id]; schedRight(x.f, id); }
@@ -1371,12 +1391,12 @@ lbody.addEventListener('click', e => {
 
 // ----- the end of a round
 function finish() {
-  const s = LS; if (!s || s.fin) return; s.fin = true; s.go = null; clearTimeout(s.timer); spHalt(); stopSpeak(); const fill = s.mode === 'fill', tot = fill ? s.n1 || 0 : s.right + s.wrong, dur = (Date.now() - s.t0) / 1000, fixed = fill ? s.right - (s.r1 || 0) : 0;      // a sentence drill is scored on first attempts; one put right when it came back is said apart
+  const s = LS; if (!s || s.fin) return; s.fin = true; s.go = null; clearTimeout(s.timer); spHalt(); stopSpeak(); const fill = s.mode === 'fill', tot = fill ? s.n1 || 0 : s.right + s.wrong, dur = (Date.now() - s.t0) / 1000, fixed = fill ? s.right - (s.r1 || 0) - (s.f1 || 0) : 0;      // a sentence drill is scored on first attempts; one put right when it came back is said apart
   const acc = tot ? Math.round((fill ? s.r1 || 0 : s.score) / tot * 100) : 0, C = 2 * Math.PI * 62; $('#lprog').style.width = '100%'; flushLab();
   let detail = '';
   if (fill) {
-    const tags = Object.values(s.byTag).sort((a, b) => a[1] / (a[1] + a[2]) - b[1] / (b[1] + b[2])), early = s.opts.redo && !s.opts.due && S.labSched && Object.keys(LB.due).length;
-    detail = `${fixed > 0 ? `<p class="note">${plural(fixed, 'sentence')} put right when ${fixed > 1 ? 'they' : 'it'} came back in the round.</p>` : ''}${early ? `<p class="note">Going over them early does not move their return: each comes back on its own day to check it has stuck. ${esc(nextDue())}</p>` : ''}${tags.length > 1 ? `<div class="missed"><h2 class="sec"><span>By grammar point</span></h2><div class="grp">${tags.map(t => `<div class="row"><span>${esc(t[0])}</span><b>${t[1]} / ${t[1] + t[2]}</b></div>`).join('')}</div></div>` : ''}${s.missed.size ? `<div class="missed"><h2 class="sec"><span>To go over again</span></h2><div class="grp">${[...s.missed.values()].map(x => `<div class="phr open"><div class="ru">${gapH(x.it, x.it[3], 'ok')}</div><button class="spk" data-act="say" data-say="${esc(fullText(x.it))}" data-tts="1" aria-label="Listen">${ic('speaker')}</button><div class="en">${esc(x.it[6])} · ${esc(x.tag[1])}</div></div>`).join('')}</div></div>` : ''}`;
+    const tags = Object.entries(s.byTag).map(([k, t]) => [...t, ...k.split('|')]).sort((a, b) => a[1] / (a[1] + a[2]) - b[1] / (b[1] + b[2])), drill = t => `data-act="labGo" data-m="fill" data-tag="${esc(t[3])}" data-n="${t[4]}"${s.opts.adaptive ? ' data-adaptive="1"' : ''}`, weak = tags[0] && tags[0][2] ? tags[0] : null, early = s.opts.redo && !s.opts.due && S.labSched && Object.keys(LB.due).length;
+    detail = `${fixed > 0 ? `<p class="note">${plural(fixed, 'sentence')} put right when ${fixed > 1 ? 'they' : 'it'} came back in the round.</p>` : ''}${s.f1 ? `<p class="note">${plural(s.f1, 'new sentence')} right on a rule you had just missed.</p>` : ''}${weak ? `<div class="grp" style="margin-top:14px"><button class="row" ${drill(weak)}><span>Practice your weakest point<small>${esc(weak[0])} · ${lname(+weak[4])}</small></span>${ic('next')}</button></div>` : ''}${early ? `<p class="note">Going over them early does not move their return: each comes back on its own day to check it has stuck. ${esc(nextDue())}</p>` : ''}${tags.length > 1 ? `<div class="missed"><h2 class="sec"><span>By grammar point</span></h2><div class="grp">${tags.map(t => `<button class="row" ${drill(t)}><span>${esc(t[0])}</span><b>${t[1]} / ${t[1] + t[2]}</b></button>`).join('')}</div></div>` : ''}${s.missed.size ? `<div class="missed"><h2 class="sec"><span>To go over again</span></h2><div class="grp">${[...s.missed.values()].map(x => `<div class="phr open"><div class="ru">${gapH(x.it, x.it[3], 'ok')}</div><button class="spk" data-act="say" data-say="${esc(fullText(x.it))}" data-tts="1" aria-label="Listen">${ic('speaker')}</button><div class="en">${esc(x.it[6])} · ${esc(x.tag[1])}</div></div>`).join('')}</div></div>` : ''}`;
   } else {
     const c = [0, 1, 2, 3].map(r => s.ans.filter(a => a.role === r).length);
     detail = `<div class="missed"><div class="panel"><div class="lsplit"><i class="ok" style="flex:${c[0]}"></i><i class="mid" style="flex:${c[1]}"></i><i class="no" style="flex:${c[2]}"></i><i class="x" style="flex:${c[3]}"></i></div><div class="legend"><span><i style="background:var(--good)"></i>${c[0]} best</span><span><i style="background:var(--warn)"></i>${nearMisses(c[1])}</span><span><i style="background:var(--bad)"></i>${c[2]} tempting</span><span><i style="background:var(--faint)"></i>${c[3]} ruled out</span></div></div>
@@ -1408,7 +1428,7 @@ export const LAB_ACT = {
   labGuide() { sheet(`${sheetHead('Reading for the best answer', '')}${GUIDE}`, null, { push: sheetOpen() }); },
   labPickL(el) { const n = +el.dataset.n, set = new Set(S.labL); set.has(n) ? set.delete(n) : set.add(n); setS('labL', [...set]); sfx(set.has(n) ? 'on' : 'off'); hap(); scopeSheet(true); },
   labPickAll() { const all = lessonKeys('s'); setS('labL', all.every(n => S.labL.includes(n)) ? [] : all); sfx('seg'); hap(); scopeSheet(true); },
-  labGo(el) { const d = el.dataset, o = { only:d.only, ids:d.only?['s'+d.n+':'+d.only]:null, count:d.only?1:0, adaptive: !!d.adaptive, redo: !!d.redo, due: !!d.due, hear: !!d.hear, type:d.type, tag: d.tag || null, n: d.n ? +d.n : 0 }; return d.m === 'quick' ? startQuick(o) : startFill(o); },
+  labGo(el) { const d = el.dataset, o = { only:d.only, ids:d.only?['s'+d.n+':'+d.only]:null, count:d.only?1:0, adaptive: !!d.adaptive, redo: !!d.redo, due: !!d.due, hear: !!d.hear, type:d.type, tag: d.tag || null, n: d.n ? +d.n : 0 }; if (LS?.fin) closeSes(); return d.m === 'quick' ? startQuick(o) : startFill(o); },
   labRead(el) { fixSet(); const d = el.dataset; if (d.next) { const kind = d.kind === 'l' ? 'l' : 'p', fs = kind === 'l' ? [S.labLLevel] : S.labSrc === 'exam' ? [S.labLevel] : scopeLessons('p').map(String); for (const k of fs) { const u = (IX[kind][k] || []).find(p => !LB.pass[kind + k + ':' + p[0]]); if (u) return startDeep(kind + k, u[0], kind === 'p' && S.labHear); } return; } startDeep(d.f, d.id, d.f[0] === 'p' && S.labHear); },
   labRen() { const s = LS; if (!s || !s.fin || s.own || !s.P || !(s.P.en || []).length) return; REN = { P: s.P, pi: s.listen ? -1 : 0, mine: '', done: false }; sfx('open'); renSheet(); },      // a passage heard is summed up; one read is put into English a paragraph at a time
   labRenPick(el) { if (!REN) return; const i = clamp(+el.dataset.i | 0, -1, REN.P.ru.length - 1); if (i !== REN.pi) REN.mine = ''; REN.pi = i; REN.done = false; sfx('seg'); renSheet(true); },      // the same one again keeps what was written, to be revised
@@ -1502,7 +1522,7 @@ export const LAB_ACT = {
     save(); el.disabled = true; el.textContent = 'In my cards'; sfx('good'); hap('ok'); toast('Saved to your cards', `In the deck «${READ_DECK}», with its sentence`, 'check'); clearTimeout(glT); glT = setTimeout(() => hideGloss(!document.activeElement || document.activeElement===document.body || document.activeElement===el),1600);
   },
   labMore() { const s = LS; if (!s) return; const o = Object.assign({}, s.opts, { redo: false, due: false, today: false, only: null, ids: null, count: 0 }), m = s.mode; closeSes(); m === 'quick' ? startQuick(o) : startFill(o); },      // after the due round, More is an ordinary round
-  labRedo() { const s = LS; if (!s) return; const xs = shuffle([...s.missed.values()]); closeSes(); openSes('fill', { q: xs.map(x => Object.assign({}, x, { again: false, tries: 0 })), total: xs.length, opts: { redo: true, adaptive: s.opts.adaptive }, redraw: () => { if (LS.cur && !LS.cur.done) showFill(true); } }); showFill(); },
+  labRedo() { const s = LS; if (!s) return; const xs = shuffle([...s.missed.values()]); closeSes(); openSes('fill', { q: xs.map(x => Object.assign({}, x, { again: false, follow: false, tries: 0 })), total: xs.length, opts: { redo: true, adaptive: s.opts.adaptive }, redraw: () => { if (LS.cur && !LS.cur.done) showFill(true); } }); showFill(); },
 };
 labHooks.pass = () => LAB_ACT.labPass();
 // settings changed from inside a sheet of this section

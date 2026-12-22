@@ -21,6 +21,8 @@
 .lrule{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line);font:400 15px/1.45 var(--fb);animation:optIn .25s both;text-align:left}
 .lrule b{display:block;font:700 12px var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:4px}
 .lrule .ru{font:600 1.06em var(--fr)}
+#lab .res .lwhy{color:inherit;font-size:15px;line-height:1.45;margin-top:8px}
+#lab .lwhy .ru{font-weight:700}
 .lsay{display:flex;width:max-content;margin:10px auto 0}
 
 /* reading: a short text, a question, four choices */

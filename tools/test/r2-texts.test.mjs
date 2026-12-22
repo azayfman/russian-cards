@@ -164,15 +164,23 @@ if (ca && cb) { S.cur = 15; evidence().pairs = { [pairKey(ca.id, cb.id)]: [2, Da
   CONTRAST_ACT.confusions(); ok(/data-act="pairForget"/.test(html('#spc')) && (html('#spc').match(/pairForget/g) || []).length === 1, 'one Not a mix-up button, on the personal pair only');
   CONTRAST_ACT.pairForget({ dataset: { k: own.key } }); ok(!contrasts().some(p => !p.sentences) && !/pairForget/.test(html('#spc')), 'taken off the list, and the sheet redrawn'); S.cur = 38; }
 
-// 10. Rounds: a miss comes back three or more sentences later; 'I was right' undoes the miss, its count and its return day;
+// 10. Rounds: a miss is followed by a new sentence on its rule, or with daily review off comes back itself three or more later; 'I was right' undoes the miss, its count and its return day;
 // a quick-read round of one kind stays in it; a reading exam picks up with the same order and answers.
 labReset(); Object.assign(S, { labRetry: true, labSched: true, labInput: 'choose', labN: 10, labCount: false, autoAdv: false, cur: 18, labScope: 'cur', labCur: 0 });
 LAB_ACT.labGo({ dataset: { m: 'fill', n: '18' } }); await until(() => T.ls()); s = T.ls();
 let k = s.q.findIndex(x => x.it[5].length); if (k < 0) k = 0;
 { const x = s.q[k]; s.pos = k; T.fill(); s.shown = 0; const wrong = s.cur.opts.findIndex(o => o !== x.it[3]); LAB_ACT.labPick({ dataset: { i: String(wrong) } });
   ok(s.cur.done && !s.cur.ok && T.lb().miss['s18'] && T.lb().miss['s18'].includes(x.it[0]), 'a miss is recorded');
-  LAB_ACT.labCont(); const back = s.q.findIndex((y, i) => i > k && y.again && y.it[0] === x.it[0]); ok(back >= k + 4 || s.q.length - k - 1 < 3, 'it comes back three or more sentences later (' + (back - k) + ')'); }
+  const cleared = s.cleared, size = s.q.length; LAB_ACT.labCont(); const at = s.q.findIndex(y => y.follow), y = s.q[at];
+  ok(y && at > k && at <= k + 3 && y.tag[0] === x.tag[0] && y.it[0] !== x.it[0] && s.q.filter(z => z.it[0] === y.it[0]).length === 1, 'another sentence on the same rule follows');
+  ok(s.cleared === cleared && s.q.length === size + 1 && s.total === size && !s.q.some(z => z.again) && T.lb().due['s18:' + x.it[0]], 'the round keeps its length, and the missed sentence keeps its day');
+  s.pos = at; T.fill(); s.shown = 0; const answer = s.cur.x.it[3]; if (s.cur.choose) LAB_ACT.labPick({ dataset: { i: String(s.cur.opts.findIndex(o => o !== answer)) } }); else { node('#ltin').value = 'нетнет'; LAB_ACT.labCheck(); }
+  LAB_ACT.labCont(); ok(s.q.length === size + 1 && T.lb().due['s18:' + y.it[0]], 'a missed follow-up waits for its own day and calls for no other'); }
 closeAll();
+labReset(); S.labSched = false; LAB_ACT.labGo({ dataset: { m: 'fill', n: '18' } }); await until(() => T.ls()); s = T.ls();
+{ const x = s.q[0]; T.fill(); s.shown = 0; if (s.cur.choose) LAB_ACT.labPick({ dataset: { i: String(s.cur.opts.findIndex(o => o !== x.it[3])) } }); else { node('#ltin').value = 'нетнет'; LAB_ACT.labCheck(); }
+  LAB_ACT.labCont(); const back = s.q.findIndex((y, i) => i > 0 && y.again && y.it[0] === x.it[0]); ok(back >= 4 && !s.q.some(y => y.follow), 'with daily review off the missed sentence itself comes back, three or more later (' + back + ')'); }
+S.labSched = true; closeAll();
 labReset(); S.labInput = 'type';
 LAB_ACT.labGo({ dataset: { m: 'fill', n: '18' } }); await until(() => T.ls()); s = T.ls();
 { const i = s.q.findIndex(x => x.it[4] && !/—/.test(x.it[3])); s.pos = i; T.fill(); ok(!s.cur.choose, 'a typed sentence'); const x = s.cur.x, tk = '18:' + x.tag[0];
@@ -259,12 +267,14 @@ labReset(); labImport({ v: 1, seen: { s99: 'AAAA', s1: 'BBBB' }, miss: { s99: 'A
 T.dropGone(); const G = labExport();
 ok(!G.seen.s99 && !G.miss.s99 && !G.miss.h99 && !G.due['s99:AAAA'] && !G.pass['px9:DDDD'] && G.seen.s1 === 'BBBB', 'gone files lose their records; present ones keep theirs');
 
-// 19. A sentence round is scored on first attempts; a miss put right when it came back is said apart.
+// 19. A sentence round is scored on its own sentences; the follow-up to a miss is said apart, and each grammar point opens a round.
 labReset(); Object.assign(S, { labInput: 'choose', labRetry: true, labN: 10, autoAdv: false, labSched: true, labCount: false });
 LAB_ACT.labGo({ dataset: { m: 'fill', n: '18' } }); await until(() => T.ls()); s = T.ls();
 { let missed = false, guard = 0; const answer = right => { const q = s.cur, a = q.x.it[3]; s.shown = 0; if (q.choose) LAB_ACT.labPick({ dataset: { i: String(right ? q.opts.indexOf(a) : q.opts.findIndex(o => o !== a)) } }); else { node('#ltin').value = right ? a : 'нетнет'; LAB_ACT.labCheck(); } };
   while (!s.fin && guard++ < 40) { if (!s.cur || s.cur.done) { LAB_ACT.labCont(); continue; } const wrong = !missed && !s.cur.x.again; if (wrong) missed = true; answer(!wrong); if (!s.fin) LAB_ACT.labCont(); }
-  ok(s.fin && /90%/.test(html('#lbody')) && /10 sentences/.test(html('#lbody')) && /1 sentence put right when it came back/.test(html('#lbody')), 'nine of ten first time: 90%, ten sentences, one put right later'); }
+  ok(s.fin && /90%/.test(html('#lbody')) && /10 sentences/.test(html('#lbody')) && /1 new sentence right on a rule you had just missed/.test(html('#lbody')), 'nine of ten first time: 90%, ten sentences, one follow-up right');
+  const weak = /data-act="labGo" data-m="fill" data-tag="([^"]+)" data-n="(\d+)"><span>Practice your weakest point/.exec(html('#lbody')); ok(weak, 'the weakest point is offered');
+  LAB_ACT.labGo({ dataset: { m: 'fill', tag: weak[1], n: weak[2] } }); await until(() => T.ls() && T.ls() !== s); ok(T.ls().q.every(x => x.tag[0] === weak[1]), 'and opens a round on that point only'); }
 closeAll();
 
 console.log(`r2-texts: all ${n} checks passed`);
