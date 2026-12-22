@@ -1,4 +1,4 @@
-import { $, $$, esc, ic, ruH, shuffle, norm, plain, headword } from './util.js';
+import { $, $$, esc, ic, ruH, stH, shuffle, norm, plain, headword } from './util.js';
 import { CARDS } from './data.js';
 import { ST, S } from './store.js';
 import { evidence, forgetPair } from './learning.js';
@@ -36,7 +36,6 @@ export const PAIRS = [
 ];
 const vocab = () => Object.values(CARDS).filter(c => c.t === 'v' && !c.custom);
 const heads = c => plain(c.ru).split('/').map(x => norm(headword(x))).filter(Boolean);      // 'ходи́ть / идти́' has two words in it
-const stH = s => esc(s).replace(/([аеёиоуыэюяАЕЁИОУЫЭЮЯ])\u0301/g, '<span class="st">$1</span>').replace(/\u0301/g, '');      // a rule's Russian words with their stress shown the app's way
 const reach = () => { const n = S.cur || 0; return n >= 101 ? 99 : n; };      // thematic units come after the course's 38 lessons
 // The course card a built-in word belongs to: one whose own first word it is, else one whose text starts with it ('выходи́ть / вы́йти за́муж').
 const cardOf = (w, n, cards) => cards.find(c => c.n <= n && norm(headword(c.ru)) === norm(w)) || cards.find(c => c.n <= n && plain(c.ru).split('/').some(m => norm(m).trim().startsWith(norm(w))));

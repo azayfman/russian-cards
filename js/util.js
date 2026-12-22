@@ -84,6 +84,8 @@ export function ruH(s) {
       : m[0] === '(' && /[а-яё\u0301]$/i.test(str.slice(0, at)) && /^\([а-яё\u0301]{1,4}\)$/i.test(m) ? m : '<span class="gn">' + m + '</span>');
   return '<span class="ruw" lang="ru">' + h.replace(/([аеёиоуыэюяАЕЁИОУЫЭЮЯ])\u0301/g, '<span class="st">$1</span>').replace(/\u0301/g, '') + '</span>';
 }
+// An English note with Russian words in it: their stress is shown the app's way, and the note stays English for a screen reader.
+export const stH = s => esc(s).replace(/([аеёиоуыэюяАЕЁИОУЫЭЮЯ])\u0301/g, '<span class="st">$1</span>').replace(/\u0301/g, '');
 // Text to hand to a voice: no stress marks, no notes in brackets, no case labels, no ending lists («бе́лый, -ая, -ое, -ые»),
 // and no comma or question mark left stranded where a note was cut out. An ellipsis is a pause.
 const unNote = t => String(t ?? '').replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(NOTE, ' ')

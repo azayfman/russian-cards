@@ -27,6 +27,11 @@ export let AUDIO = { w: {}, credits: [] };
 let speechIndex, loadingAudio, haveRecordings = false;
 export let DICT = null;
 export const PRON = ['я', 'ты', 'он / она', 'мы', 'вы', 'они'], PSAY = ['я', 'ты', 'он', 'мы', 'вы', 'они'];
+// Short notes for course cards that are easily taken for each other, shown with the answer. The learner's own note is separate.
+export const CARD_NOTES = {
+  'v:17:горячее (n.)': 'A noun: the hot main dish of a meal, as on a menu. The adjective горя́чий means hot.',
+  'v:17:горячий': 'An adjective: hot. The noun горя́чее, as on a menu, means the main course.'
+};
 export const CUSTOM0 = 1000;            // lesson numbers from here up are the user's own decks
 export const THEM0 = 101;               // thematic units are lessons 101..109
 export const OR_N = 900;                // the lesson number every Dictionary word carries (js/orus.js): clear of lessons, thematic units and the user's decks

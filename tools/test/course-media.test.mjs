@@ -64,6 +64,13 @@ for (const c of cards) {
   }
   if (e && examples[k] && examples[k][0] === e[0]) shown.add(k);
 }
+// Built-in notes: each belongs to a real card and appears with the answer, never on the question side.
+const { stH } = await import('../../js/util.js');
+for (const [id, text] of Object.entries(DM.CARD_NOTES)) {
+  const c = DM.CARDS[id]; assert.ok(c, id + ' has a note but no card');
+  const [front, back] = faces(c), html = stH(text);
+  assert.ok(back.includes(html) && !front.includes(html), id + ' shows its note only with the answer');
+}
 // The news words (course.json "news") are cards once js/data.js builds them (byLn); until then their examples wait for them.
 const course = JSON.parse(read('data/course.json')), newsKeys = new Set();
 if (!DM.byLn) for (const [n, rows] of Object.entries(course.news || {})) for (const r of rows) newsKeys.add(n + ':' + norm(plain(headAcc(r[0])) || norm(r[0])));

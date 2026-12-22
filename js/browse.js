@@ -1,5 +1,5 @@
 // The Cards screen: search and filter every card, open one to see everything about it, add your own.
-import { $, $$, esc, ic, ruH, plain, norm, fmtDays, DAYMS, dstart, uid, ACU, daysBetween, plural } from './util.js';
+import { $, $$, esc, ic, ruH, plain, norm, fmtDays, DAYMS, dstart, uid, ACU, daysBetween, plural, stH } from './util.js';
 import { ST, S, META, save, readLog } from './store.js';
 import { D, CARDS, byL, byLx, deckCards, LESSONS, lessonName, lessonShort, lessonLabel, customDecks, isCustom, CUSTOM0, PRON, ruOf, sayOf, loadDict, DICT, addCustom, removeCustom, dropCustoms, searchCards, posName, genderName, audioFor, THEM0 } from './data.js';
 import { skillPanel, contextGap } from './coach.js';
@@ -8,7 +8,7 @@ import { sheet, sheetUpdate, cardActions, bulkCards, closeSheet, sheetOpen, toas
 import { SES, hooks, tinAttr } from './session.js';
 import { sfx, hap, hasWordAudio } from './audio.js';
 import { prepSentences, sentencesReady } from './drills.js';
-import { OR_N } from './data.js';
+import { OR_N, CARD_NOTES } from './data.js';
 import { orOn, orCards, orCardInfo } from './orus.js';
 import { renderVault } from './vault.js';
 
@@ -174,7 +174,7 @@ export async function openCard(id, keepScroll, o = {}) {      // o.dock: tapped 
     return `${sheetHead((c.custom || c.n === OR_N ? esc(lessonName(c.n)) : c.n >= THEM0 ? 'Thematic ' + (c.n - 100) : 'Lesson ' + c.n) + ' · ' + (c.news ? 'news word' : c.k === 2 ? 'come across' : c.t === 'v' ? posName(c.pos) : 'verb'))}
     <div class="panel" style="text-align:center;padding-top:22px"><div class="big ru" style="font-size:34px">${ruH(c.t === 'f' ? PRON[c.i] + ' ' + c.f : ruOf(c))}</div><div style="font:500 17px/1.35 var(--fb);color:var(--mute);margin-top:8px">${esc(c.en)}${c.t !== 'v' ? ' · ' + (c.vb.a === 'pf' ? 'perfective' : 'imperfective') : ''}</div>
      <div class="quick" style="justify-content:center;margin-top:14px"><button class="chip" data-act="say" data-say="${esc(say)}" data-force="1">${ic('speaker')}Listen</button><button class="chip" data-act="say" data-say="${esc(say)}" data-force="1" data-rate=".6">Slowly</button><button class="chip icon${s.st ? ' on' : ''}" data-act="cstar" data-id="${esc(id)}" aria-label="${s.st ? 'Starred' : 'Star'}" aria-pressed="${!!s.st}">${ic('star')}</button><button class="chip icon${s.fl ? ' on' : ''}" data-act="cflag" data-id="${esc(id)}" aria-label="${s.fl ? FLAGS[s.fl][0] + ' flag' : 'Flag'}" ${s.fl ? `style="background:${FLAGS[s.fl][1]};color:#fff"` : ''}>${ic('flag')}</button></div>
-     <p class="note" style="margin-top:10px">${native && S.native ? 'Native recording available' : S.native && hasWordAudio(say) ? 'Synthetic course voice' : 'Uses the device voice'}${c.seen && c.seen.length ? ' · came up in ' + c.seen.map(lessonShort).join(', ') : ''}</p></div>
+     <p class="note" style="margin-top:10px">${native && S.native ? 'Native recording available' : S.native && hasWordAudio(say) ? 'Synthetic course voice' : 'Uses the device voice'}${c.seen && c.seen.length ? ' · came up in ' + c.seen.map(lessonShort).join(', ') : ''}</p>${Object.hasOwn(CARD_NOTES, id) ? `<p class="note">${stH(CARD_NOTES[id])}</p>` : ''}</div>
     ${c.n === OR_N ? orCardInfo(c) : ''}
     ${c.t !== 'v' ? `<div class="mod">Forms</div><div class="panel">${verbTable(c.vb)}</div>` : ''}
     ${verbs.map(v => `<div class="mod"><span><span class="ru" style="text-transform:none;letter-spacing:0;font-size:15px">${ruH(D.verbs[v].i)}</span><span style="text-transform:none;letter-spacing:0;font-weight:500"> · ${aspName(D.verbs[v].a)}</span></span><button data-act="card" data-id="c:${esc(v)}">Open</button></div><div class="panel">${verbTable(D.verbs[v])}</div>`).join('')}

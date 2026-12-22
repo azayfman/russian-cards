@@ -4,10 +4,10 @@ import { audioPaper, testOutcome } from './assessment.js';
 import { voiceInfo } from './audio.js';
 import { lev, phraseSlip, spellingHint } from './spelling.js';
 // The study session: one engine, many modes. Each mode supplies show(card) and optional start().
-import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, clone, plain, norm, dkey, fmtSec, wait, sayClean, sayEn, DAYMS, dstart, dayAdd, NOTE } from './util.js';
+import { $, $$, esc, ic, ruH, clamp, rnd, shuffle, clone, plain, norm, dkey, fmtSec, wait, sayClean, sayEn, DAYMS, dstart, dayAdd, NOTE, stH } from './util.js';
 import { ST, S, META, save, flush, logDay, logReview, popLog, setS } from './store.js';
 import { D, CARDS, byL, deckCards, LESSONS, PRON, PSAY, ruOf, sayOf, spokenForms, tense, lessonShort, lessonName, isCustom, verbHome, posName, genderName, hasVocab } from './data.js';
-import { SRC, cardVersion } from './data.js';
+import { SRC, cardVersion, CARD_NOTES } from './data.js';
 import { evidence, pairKey, track, undoTrack, skillFor, selfRatedDrill, lemmaCard } from './learning.js';
 import { answerStep, sample, holdStep } from './checkpoint.js';
 import { matchStatus, longInterval, applySrs, nextState, ivlLabel, stat, reviewQueue, buildReview, orderCards, patchCard, markKnown, restoreCard, newLeft, bringBack, reschedule } from './srs.js';
@@ -284,7 +284,7 @@ export function faces(c) {
   const st = ST.cards[c.id] || {}, kind = c.k === 2 ? (c.news ? 'news word' : 'come across') : c.t === 'v' ? posName(c.pos) : 'verb';
   const tag = S.tag ? `<span class="tag">${lessonShort(c.n)} · ${kind}</span>` : '';
   const btns = say => `<div class="cbtns"><button class="star${st.st ? ' on' : ''}" data-act="star" aria-label="Star this card" aria-pressed="${!!st.st}">${ic('star')}</button>${say ? `<button data-act="say" data-say="${esc(say)}" aria-label="Listen">${ic('speaker')}</button>` : ''}</div>`;
-  const note = st.no ? `<div class="cnote">${esc(st.no)}</div>` : '';
+  const note = (Object.hasOwn(CARD_NOTES, c.id) ? `<div class="cnote">${stH(CARD_NOTES[c.id])}</div>` : '') + (st.no ? `<div class="cnote">${esc(st.no)}</div>` : '');
   if (c.t === 'v') {
     const X = S.cardExtras, word = X || twins().has(c.id) ? c.ru : plainRu(c.ru), labels = !X && word !== c.ru;      // labels: the entry carried English grammar labels, now shown with the answer
     const R = `<div class="big ru${longCls(word)}">${ruH(word)}</div>`, RF = `<div class="big ru${longCls(c.ru)}">${ruH(c.ru)}</div>`, E = `<div class="en${c.en.length > 46 ? ' long' : ''}">${esc(c.en)}</div>`;
