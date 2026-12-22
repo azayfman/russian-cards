@@ -1,4 +1,5 @@
 // Screens: Study (home), Course, and the sheets that hang off them (deck, lesson, themes, custom study).
+import { guideCard, guideButton } from './guide.js';
 import { $, $$, esc, ic, ruH, clamp, dkey, fmtN, fmtSec, plural, pct, plain, calendarKey, daysTo } from './util.js';
 import { ST, S, META, save, setS, logDay } from './store.js';
 import { D, CARDS, byL, byLx, byLn, deckCards, LESSONS, lessonName, lessonRu, lessonLabel, lessonShort, REV, customDecks, isCustom, THEM0, CUSTOM0, lessonCards, hasVocab, loadGrammar, verbHome } from './data.js';
@@ -93,6 +94,7 @@ export function renderHome() {
   const deckLine = `${S.lessons.length ? (rangeText(S.lessons) || '') + (S.lessons.some(isCustom) ? (rangeText(S.lessons) ? ' + ' : '') + 'My cards' : '') : 'No lessons chosen'} · ${S.status !== 'all' && statusName() ? `${statusOnly(deck)} of ${plural(deck.length, 'card')}, ${statusName().toLowerCase()} only` : plural(deck.length, 'card')}`;
   el.innerHTML = `<div class="top"><h1 class="ru" lang="ru">Русский<small class="ru">${ruH(hello)}</small></h1><button class="ibtn" data-act="globalSearch" aria-label="Search the course">${ic('search')}</button><button class="ibtn" data-act="themes" aria-label="Paintings">${ic('palette')}</button><button class="pill fire${L.n ? '' : ' off'}" data-act="tab" data-v="stats" aria-label="${st}-day streak">${ic('flame', 'fill')}${st}</button></div>
   ${plan ? todayCard(head) : `<section class="hero">${head}</section>`}${examH}
+  ${guideCard()}
   <div class="grp homerows" data-side>${quests.length && S.homeQuests && !S.focusMode ? `<button class="row" data-act="orders"><i class="lead">${ic('target')}</i><span>Today’s orders<small>${qn ? esc(qn.label) : 'All three done'}</small></span><b>${qd} of 3</b>${ic('next')}</button>` : ''}<button class="row" data-act="deck"><i class="lead">${ic('cards')}</i><span>Your deck<small>${deckLine}</small></span>${ic('next')}</button></div>
   ${S.homeModes || S.homeTrainers ? `<h2 class="sec"><span>Practice</span><button data-act="custom">Custom study</button></h2>` : ''}
   ${S.homeModes ? `<div class="mtiles">${MODE_INFO.map(m => `<button class="mtile" data-act="start" data-m="${m[0]}" title="${esc(m[2])}"><i>${ic(m[3])}</i><b>${m[1]}</b></button>`).join('')}</div>` : ''}
@@ -105,7 +107,7 @@ export function renderHome() {
 // ---------------------------------------------------------------- Course
 function orb(n, o, t) { const C = 2 * Math.PI * 23, m = t ? o.mature / t : 0, y = t ? (o.mature + o.young + o.learning + (o.prior || 0)) / t : 0; return `<span class="orb"><svg viewBox="0 0 54 54"><circle class="bg" cx="27" cy="27" r="23"/><circle class="fg2" cx="27" cy="27" r="23" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - y)}"/><circle class="fg" cx="27" cy="27" r="23" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - m)}"/></svg><b>${lessonLabel(n)}</b></span>`; }
 export function renderCourse() {
-  const el = $('#v-course'); let html = `<div class="top"><h1 class="ru">Course<small>Lesson ${lessonLabel(S.cur)} is your current lesson</small></h1><button class="ibtn" data-act="globalSearch" aria-label="Search the course">${ic('search')}</button><button class="ibtn" data-act="grammarIndex" aria-label="Grammar reference">${ic('book')}</button></div>`;
+  const el = $('#v-course'); let html = `<div class="top"><h1 class="ru">Course<small>Lesson ${lessonLabel(S.cur)} is your current lesson</small></h1><button class="ibtn" data-act="globalSearch" aria-label="Search the course">${ic('search')}</button><button class="ibtn" data-act="grammarIndex" aria-label="Grammar reference">${ic('book')}</button></div>${guideCard()}`;
   for (const [name, ls] of D.mods) {
     const real = ls.filter(n => hasVocab(n)); let all = [], done = 0; for (const n of real) { const cs = byL[n]; all = all.concat(cs); } const o = counts(all);
     html += `<div class="modhead"><h2>${name}</h2><small>${all.length ? pct(o.mature + o.young, all.length) + '% in review' + knownTxt(o, all.length) + ' · ' + plural(all.length, 'word') : ''}</small></div><div class="path">`;
@@ -133,7 +135,7 @@ export function lessonHub(n, opts = {}) {
   sheet(`${sheetHead(isCustom(n) ? esc(lessonName(n)) : rv ? 'Lesson ' + n + ' · Review' : (n >= THEM0 ? 'Thematic unit ' + (n - 100) : 'Lesson ' + n), '')}
   <div class="lhero"><h2>${rv ? 'Review of ' + rv[0] + '–' + rv[rv.length - 1] : esc(lessonName(n))}</h2>${lessonRu(n) && !rv ? `<div class="rut ru">${ruH(lessonRu(n))}</div>` : ''}
    <div style="margin-top:12px">${seg3(o, Math.max(1, cs.length))}</div><div class="legend"><span><i style="background:var(--good)"></i>${o.mature} long interval</span><span><i style="background:var(--young)"></i>${o.young} short interval</span><span><i style="background:var(--learn)"></i>${o.learning} learning</span><span>${o.new} new</span>${o.prior ? `<span><i style="background:${PRIOR}"></i>${o.prior} known before</span>` : ''}${o.susp ? `<span>${o.susp} suspended</span>` : ''}${T ? `<span>test best ${T.best}%</span>` : ''}</div>
-   <div class="cta" style="margin-top:14px"><button class="btn p" data-act="lStudy" data-n="${n}">${ic('play', 'fill')}Study</button><button class="btn s" data-act="lTest" data-n="${n}">${ic('clip')}Class test</button></div></div>
+   <div class="cta" style="margin-top:14px"><button class="btn p" data-act="lStudy" data-n="${n}">${ic('play', 'fill')}Study</button><button class="btn s" data-act="lTest" data-n="${n}">${ic('clip')}Class test</button></div>${guideButton(n)}</div>
   <div class="mtiles" style="margin-top:14px">
    <button class="mtile" data-act="lMode" data-n="${n}" data-m="cards" aria-label="Flashcards: ${plural(deckCards({ lessons: ls, types: { v: true } }).length, 'word')} in book order"><i>${ic('cards')}</i><b>Flashcards</b></button>
    <button class="mtile" data-act="lMode" data-n="${n}" data-m="learn" aria-label="Learn: multiple choice on this lesson"><i>${ic('list')}</i><b>Learn</b></button>

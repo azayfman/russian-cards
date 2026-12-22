@@ -1,0 +1,37 @@
+/* The guided lesson (js/guide.js): the same shell as a translation round */
+#gds{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;background:var(--ses);-webkit-backdrop-filter:blur(9px) saturate(1.1);backdrop-filter:blur(9px) saturate(1.1);animation:fadeIn .3s both;padding:calc(var(--st) + 8px) 0 0}
+#gds[hidden]{display:none}
+.focus #gds{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+#gdbody>*{flex-shrink:0}
+#gdfoot .kbd{margin:0 0 9px}
+.gdcard{margin-top:12px;text-align:left}
+.gdcard>div{flex:1;min-width:0}
+.gdcard .lead,.gdrow .lead b{color:var(--acc)}
+.gdmean{font:600 calc(21px*var(--fs))/1.35 var(--fb);margin-top:12px;overflow-wrap:anywhere}
+.gdpos,.gdforms small{color:var(--card-mute);font-size:14px}
+.gdforms{margin-top:10px;font:600 calc(18px*var(--fs))/1.4 var(--fr)}
+.gdforms small{display:block;font-family:var(--fb);font-weight:500}
+.gdnote{margin:12px 0 0;font:500 15.5px/1.45 var(--fb)}
+.gdex{margin-top:12px;text-align:center}
+.gdex b{display:block;font:600 calc(20px*var(--fs))/1.4 var(--fr)}
+.gdex small{display:block;margin:4px 0 10px;color:var(--mute);font-size:15px}
+.gdear .ic{width:44px;height:44px}
+.gdtop{text-align:center;padding:10px 0 12px}
+.gdgr>h3:first-child{margin-top:0}
+.gdline{font:600 calc(23px*var(--fs))/1.5 var(--fb);overflow-wrap:anywhere}
+.gdline.ru{font-family:var(--fr)}
+.gden{margin:10px 0 0;color:var(--card-mute);font-size:16px}
+.gdgap{display:inline-block;min-width:74px;padding:0 6px;border-bottom:2.5px solid var(--card-mute)}
+.gdgap.ok{border-color:var(--good)}
+.gdgap.no{border-color:var(--bad)}
+.gdslot,.gdtiles{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:14px}
+.gdslot{min-height:66px;padding:10px;align-items:center;border:1.5px dashed var(--line2);border-radius:16px;background:color-mix(in srgb,var(--panel) 55%,transparent)}
+.gdslot>small{color:var(--mute);font-size:15px}
+#gds .gdslot .chip,#gds .gdtiles .chip{min-height:46px;padding:8px 15px;font:600 calc(19px*var(--fs))/1.2 var(--fr)}
+#gds .chip:disabled{opacity:1}
+.gdover{display:flex;margin:12px auto 0}
+.gdend{text-align:center;padding:26px 0 10px}
+.gdend h2{font:700 28px/1.2 var(--fd)}
+.gdpct{display:block;margin:14px 0 2px;font:700 54px/1.1 var(--fd);color:var(--acc)}
+.gdgr summary{margin-top:14px;padding:10px 0;font:700 16px var(--fb);cursor:pointer}
+#gdlist .bar{margin-top:14px}

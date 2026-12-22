@@ -1,3 +1,4 @@
+import { mergeGuide } from './guide-plan.js';
 import { deferHandoff, ownsWriter } from './writer.js';
 import { mergeTrials } from './trial-model.js';
 import { dictionaryId } from './dictionary-ids.js';
@@ -184,6 +185,7 @@ function mergeCounters(m, replace) {
     }
     META.replies=[...all.values()].sort((a,b)=>b.at-a.at).slice(0,200);
   }
+  if (m.guide) META.guide=mergeGuide(META.guide,m.guide);
   for (const [k,r] of Object.entries(m.pace||{})) if (r.at>(META.pace?.[k]?.at||0)) (META.pace??={})[k]=r;
   META.xp = Math.max(META.xp || 0, m.xp || 0);
   for (const k in m.ach || {}) META.ach[k] = Math.min(META.ach[k] || 9e15, m.ach[k]);

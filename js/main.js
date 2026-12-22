@@ -40,6 +40,7 @@ import { remaining } from './checkpoint.js';
 import { stepTxt, isDocked, cancelPending, currentAction, whileLoading } from './ui.js';
 import { examCards } from './views.js';
 import { OR_ACT, orBoot, orExport, orImport, orReset } from './orus.js';
+import { GUIDE_ACT, guideHooks, guideBusy } from './guide.js';
 import { TR_ACT, trHooks, trBusy, trExport, trImport, translationReady } from './translate.js';
 
 // What went wrong, kept on this phone (the installed app has no console): the last 20 errors, under Settings, About, to copy.
@@ -589,14 +590,15 @@ const ACT = {
   },
 };
 Object.assign(ACT, NEWS_ACT, CONTRAST_ACT, COACH_ACT, LAB_ACT, ICON_ACT, TODAY_ACT);
-Object.assign(ACT, OR_ACT, TR_ACT, REPLY_ACT, TRIAL_ACT, KEYBOARD_ACT);
+Object.assign(ACT, OR_ACT, TR_ACT, REPLY_ACT, TRIAL_ACT, KEYBOARD_ACT, GUIDE_ACT);
 // Refresh once when a learning step becomes due, even if Study stays open.
 let dueTimer;
 window.addEventListener('rc-next-due', e => {
   clearTimeout(dueTimer);
   if (Number.isFinite(e.detail)) dueTimer = setTimeout(() => todayHooks.refresh(), Math.min(2147483000, Math.max(100, e.detail - Date.now() + 100)));
 });
-todayHooks.refresh = () => { if (TAB === 'home' && !SES && !labBusy() && !trBusy()) renderHome(); };
+guideHooks.refresh = () => { if (TAB === 'home') renderHome(); else if (TAB === 'course') renderCourse(); };
+todayHooks.refresh = () => { if (TAB === 'home' && !SES && !labBusy() && !trBusy() && !guideBusy()) renderHome(); };
 function onSet(k) {
   if (k === 'cur') mediaChanged('lesson');
   if (k === 'theme') mediaChanged('painting');
@@ -658,7 +660,7 @@ document.addEventListener('click', e=>{
 },true);
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
-  if (el) { if (el.disabled) return; const f = ACT[el.dataset.act]; if (f) { if (!el.closest('#ses,#lab,.row,.seg,.step,.tcard,.gb,.opt,.mt,.tl,.sy,.kbd,#tabs,.chip') && !['closeModal', 'quit', 'cont'].includes(el.dataset.act)) sfx('tap'); f(el, e); return; } }
+  if (el) { if (el.disabled) return; const f = ACT[el.dataset.act]; if (f) { if (!el.closest('#ses,#lab,#gds,.row,.seg,.step,.tcard,.gb,.opt,.mt,.tl,.sy,.kbd,#tabs,.chip') && !['closeModal', 'quit', 'cont'].includes(el.dataset.act)) sfx('tap'); f(el, e); return; } }
   if (e.target.id === 'sheet') { if (!$('#spc [data-act=wgo]')) closeSheet(); return; }      // a stray tap beside the welcome does not lose it
   if (e.target.closest('[data-no-flip]')) return;
   const fc = e.target.closest('#fc'), tin = $('#tin'); if (fc && SES && !SES.flipped && tin && !tin.readOnly && tin.value.trim() && (SES.mode === 'review' || SES.mode === 'cards')) return typeCheck();
@@ -771,7 +773,7 @@ document.addEventListener('click', () => persist(), { once: true, capture: true 
 function backupNag() {
   const last = Math.max(S.lastBackup || 0, +localStorage.getItem('rc-sync-date') || 0) || META.created || Date.now();
   if (!(S.backupDays > 0) || Object.keys(ST.cards).length <= 30 || Date.now() - last <= S.backupDays * DAYMS || S.backupNag === dkey()) return;
-  if (SES || sheetOpen() || !$('#modal').hidden || labBusy() || trBusy()) return;
+  if (SES || sheetOpen() || !$('#modal').hidden || labBusy() || trBusy() || guideBusy()) return;
   setS('backupNag', dkey());
   modal(`<div class="insig">${ic('shield')}</div><h2>Time for a backup</h2><p>Your progress lives only on this phone${S.lastBackup ? ', and the last backup is from ' + esc(new Date(S.lastBackup).toLocaleDateString()) : ''}. Keep a copy somewhere else, such as Files or an email to yourself.</p><button class="btn p full" data-act="exportNow">Export a backup</button><button class="btn s full" style="margin-top:8px" data-act="closeModal">Not now</button>`);
 }
@@ -838,7 +840,7 @@ async function boot() {
   // A home-screen app is rarely restarted: it comes back from the background, often on a new day. Bring the screen up to date then.
   // A new day seen while the learner is busy waits until nothing is open; the app also looks once a minute while it stays open.
   let day = dkey(), calendar = calendarKey(), away = null;
-  const studying = () => !$('#ses').hidden || labBusy() || trBusy() || document.body.classList.contains('gaze');
+  const studying = () => !$('#ses').hidden || labBusy() || trBusy() || guideBusy() || document.body.classList.contains('gaze');
   const rotate = async () => {
     const before = S.theme, mode = S.themeRotate;
     const saved = navigator.onLine === false ? await offlinePaintings() : null;

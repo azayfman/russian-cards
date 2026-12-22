@@ -11,6 +11,7 @@ import { SES, startSession, updHead } from './session.js';
 import { celebQ, lastRun, questEvent } from './game.js';
 import { labToday, labStart, labBusy } from './lab.js';
 import { trBusy, translateToday } from './translate.js';
+import { guideBusy } from './guide.js';
 import { modal, closeModal, toast, sheet, sheetUpdate, closeSheet, closeSheets, sheetHead, currentAction, whileLoading } from './ui.js';
 import { sfx, hap } from './audio.js';
 
@@ -239,7 +240,7 @@ function run() {
   const s = t.steps.find(x => !x.done);
   if (!s) { if (!t.fin) { t.fin = 1; save(); done(t); } return; }      // the last step was skipped: still close the day with its summary
   if (SES || labBusy()) return;
-  if (trBusy()) return;      // a translation round is on screen
+  if (trBusy() || guideBusy()) return;      // a translation round is on screen
   const skip = why => { t.updated = Date.now(); s.done = 1; s.res = why; save(); todayHooks.refresh(); run(); };
   const left = remaining(s);
   if (left && !left.length) return skip(`${s.correct} of ${s.count} right`);
@@ -264,7 +265,7 @@ function run() {
   if (s.k==='translate') { LIVE=s; return translateToday(s,f.lessons || REV(f.n) || [f.n]); }
   const current=currentAction();
   whileLoading(labToday(f.lessons),'Loading the next step…').then(i => {
-    if (!current() || saved()!==t || SES || labBusy() || trBusy()) return;
+    if (!current() || saved()!==t || SES || labBusy() || trBusy() || guideBusy()) return;
     if (!i) { toast('Couldn’t load the texts', 'Check the connection and try again', 'info'); sfx('err'); return; }
     LIVE = s;
     if (s.k === 'deep' || s.k === 'hear') { const p = s.passage || (s.k === 'deep' ? i.pass : i.hear); if (!p) return skip('Nothing unread was left'); s.passage = p; timeStep(s); save(); labStart(s.k, { ...p, step: s }); }
@@ -293,7 +294,7 @@ window.addEventListener('rc-closed', e => {
   const tick = () => {
     if (!current() || saved() !== t || t.steps.find(x => !x.done) !== nx) return;
     if (SES || labBusy()) return;      // “More” was tapped: carry on from the Study screen later
-    if (trBusy()) return;
+    if (trBusy() || guideBusy()) return;
     if (!$('#modal').hidden || celebQ.length) return setTimeout(tick, 400);      // a promotion or a streak comes first
     todayHooks.refresh(); if (!nx) { if (!t.fin) { t.fin = 1; save(); done(t); } return; }
     if (d.next && !t.notified) return run();      // 'Next step' on the summary already said where it goes: no second screen in between
@@ -320,7 +321,7 @@ export const TODAY_ACT = {
   todayStop() { closeModal(); sfx('tap'); todayHooks.refresh(); },
   // Do a later step now: it moves up to be the next one (no headphones on the bus, reading first). The plan is kept from then on.
   todayPick(el) {
-    if (SES || labBusy() || trBusy()) return;
+    if (SES || labBusy() || trBusy() || guideBusy()) return;
     const t=beginPlan(); if (!t) return;
     const i = +el.dataset.i, s = t.steps[i], at = t.steps.findIndex(x => !x.done); if (!s || s.done || at < 0 || i <= at) return;
     t.steps.splice(i, 1); t.steps.splice(at, 0, s); t.updated = Date.now(); save(); sfx('tap'); hap(); todayHooks.refresh();

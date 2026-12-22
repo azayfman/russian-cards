@@ -196,7 +196,7 @@ document.addEventListener('click', e => { const el = e.target.closest && e.targe
 
 // ----- overlays: what lies under the top one can be neither reached nor read (VoiceOver, Tab), and the focus goes into it and back
 // out again. The session and the Texts player take the focus here; a drawer does it itself (sheet, closeSheet).
-const LAYERS = ['#app', '#tabs', '#ses', '#lab', '#trs', '#sheet', '#modal'];      // bottom to top
+const LAYERS = ['#app', '#tabs', '#ses', '#lab', '#trs', '#gds', '#sheet', '#modal'];      // bottom to top
 const shown = id => { const e = $(id); return !!e && !e.hidden && !(id === '#sheet' && e.classList.contains('out')); };
 let topWas = null; const backTo = {};
 function layers() {
@@ -206,7 +206,7 @@ function layers() {
   document.documentElement.classList.toggle('held', !pane && (top === '#sheet' || top === '#modal'));      // the page under a drawer stays put (app.css)
   if (top === topWas) return; const up = LAYERS.indexOf(top) > LAYERS.indexOf(topWas), was = topWas; topWas = top;
   window.dispatchEvent(new CustomEvent('rc-layer',{detail:top}));
-  if (up && (top === '#ses' || top === '#lab' || top === '#trs' || top === '#modal')) {
+  if (up && (top === '#ses' || top === '#lab' || top === '#trs' || top === '#gds' || top === '#modal')) {
     const box = top === '#modal' ? $('#mbox') : $(top), a = document.activeElement; if (a && box && !box.contains(a)) backTo[top] = a;
     if (box && !box.contains(a)) { if (!box.hasAttribute('tabindex')) box.tabIndex = -1; try { box.focus({ preventScroll: true }); } catch (e) { } }
   } else if (!up && was && was !== '#sheet') {
@@ -305,7 +305,7 @@ onFx('bolt', () => thunder(1));
 // The same switch is available in all three session headers.
 export function stressPressed() {
   document.body.classList.toggle('stress-on', !!S.stress);
-  for (const q of $$('#qStress,#lStress,#trStress')) {
+  for (const q of $$('#qStress,#lStress,#trStress,#gdStress')) {
     q.setAttribute('aria-pressed', String(!!S.stress));
     q.classList.toggle('on', !!S.stress);
   }

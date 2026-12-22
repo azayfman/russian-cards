@@ -1,3 +1,4 @@
+import { saneGuide } from './guide-plan.js';
 import { mergeTrials } from './trial-model.js';
 import { ownsWriter, staleWriter } from './writer.js';
 // Settings, progress and persistence. Everything lives on the device:
@@ -165,6 +166,8 @@ export function saneMeta(m, own) {
     .filter(r=>r && num(r.at) && Number.isInteger(r.n) && r.n>0 && r.n<=109 && typeof r.speaker==='string'
       && Number.isInteger(r.plays) && r.plays>=0 && [-1,0,1].includes(r.detail) && [-1,0,1].includes(r.rated))
     .map(r=>({at:r.at,n:r.n,kind:r.kind==='clip'?'clip':'scenario',speaker:r.speaker.slice(0,100),fresh:!!r.fresh,plays:r.plays,detail:r.detail,rated:r.rated}));
+  delete o.guide;
+  if (isObj(m.guide)) o.guide=saneGuide(m.guide);
   delete o.pace;
   if (isObj(m.pace)) {
     o.pace={};

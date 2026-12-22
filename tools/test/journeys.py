@@ -504,6 +504,72 @@ def translation(browser,url):
         return 'Russian keys, retained draft, options, stress state, Enter, feedback, next and close'
 
 
+def guided_lesson(browser,url):
+    """One whole part by tap and keyboard, left in the middle and picked up again, with a miss that comes back."""
+    state="const g=(await import('./js/guide.js')).guideTest, s=g.state();"
+    with profile(browser,url) as pg:
+        def step(right=True):
+            kind=inspect(pg,state+'return s.q.kind')
+            if kind in ('mean','hear','word','fill'):
+                i=inspect(pg,state+'return s.q.opts.findIndex(o=>(o===s.q.ans)==='+('true' if right else 'false')+')')
+                pg.locator('[data-act=guidePick]').nth(i).click()
+            elif kind=='build':
+                if right:
+                    order=inspect(pg,state+"""const used=[];
+                      for (const w of (await import('./js/guide-plan.js')).tokens(s.q.it[2])) used.push(s.q.tiles.findIndex((x,j)=>x===w && !used.includes(j)));
+                      return used""")
+                    for i in order:
+                        pg.locator(f'#gdtiles [data-act=guideTile][data-i="{i}"]').click()
+                    key(pg,'guideCheck')
+                else:
+                    key(pg,'guideSkip')
+            elif kind in ('write','say'):
+                pg.locator('#gdin').fill(inspect(pg,state+"return s.q.it ? s.q.it[2] : s.L.words[s.q.w].ru.split(' / ')[0].replace(/\\s*\\(.*\\)/,'')") if right else 'неверно')
+                pg.locator('#gdin').press('Enter')
+            if kind not in ('meet','note'):
+                assert inspect(pg,state+'return s.q.done && s.q.ok')==right, kind
+            return kind
+        control=lambda name: pg.locator(f'[data-act="{name}"]:visible').first
+        control('guide').click()
+        pg.locator('#gdlist').wait_for()
+        control('guideGo').click()
+        pg.locator('#gdbody .gdq').wait_for()
+        assert pg.locator('#tabs').evaluate('el=>el.inert')
+        cards=inspect(pg,'return JSON.stringify(ST.cards)')
+        for _ in range(5):
+            step(); key(pg,'guideNext')
+        at=inspect(pg,state+'return s.i')
+        key(pg,'guideQuit')
+        until(pg,"document.querySelector('#gds').hidden && !document.querySelector('#tabs').inert")
+        assert inspect(pg,'return META.guide[18].now.i')==at
+        control('guide').click()
+        control('guideGo').click()
+        until(pg,"!document.querySelector('#gds').hidden")
+        assert inspect(pg,state+'return s.i')==at, 'the part starts where it was left'
+        kinds=set(); missed=set()
+        for _ in range(70):
+            if inspect(pg,state+'return s.fin'): break
+            again,kind=inspect(pg,state+'return [s.q.again,s.q.kind]')
+            wrong=kind in ('fill','build','say') and kind not in missed and not again
+            step(not wrong); kinds.add(kind)
+            if wrong: missed.add(kind)
+            if wrong and kind=='say':
+                control('guideOver').click()
+                assert inspect(pg,state+'return s.q.ok')
+            key(pg,'guideNext')
+        pg.locator('.gdend').wait_for()
+        right,asked,_=inspect(pg,'return META.guide[18].d[0]')
+        assert right==asked-2 and not inspect(pg,'return META.guide[18].now'), 'two misses, one answer counted as right'
+        assert {'meet','mean','word','note','fill','build','write','say'}<=kinds, kinds
+        assert inspect(pg,'return JSON.stringify(ST.cards)')==cards, 'card schedules stay as they were'
+        control('guideGo').click()
+        until(pg,"document.querySelector('#gdcount').textContent.startsWith('1/')")
+        assert inspect(pg,state+'return s.k')==1
+        pg.keyboard.press('Escape')
+        until(pg,"document.querySelector('#gds').hidden")
+        return 'A part from first word to last sentence, resumed in the middle, misses asked again, cards untouched'
+
+
 def forward_mock(browser,url):
     with profile(browser,url) as pg:
         tab(pg,'lab')
@@ -1576,7 +1642,7 @@ def main():
         read_passages, translate_tools, dictionary, drill_controls,
         model_controls, answers, find_course, card_list, personal_cards,
         sync_devices, recovery_buttons, paintings, launch_rotation, examples,
-        setup, slow_start, reply_recovery, translation, forward_mock,
+        setup, slow_start, reply_recovery, translation, guided_lesson, forward_mock,
         failed_recording, speech, music, voice_fallback, voice_pack, review,
         recorded_test, comparison,
     )
